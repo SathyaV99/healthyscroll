@@ -387,6 +387,15 @@
     const first = (x) => { if (!x) return NS; if (x.text) return x.text; const i = (x.items || [])[0]; return i ? (typeof i === "string" ? i : i.text) : NS; };
     return { what: first(sec("key term") || sec("goal") || sec("the trick") || sec("the problem")), when: NS, why: first(sec("why")), how: first(sec("steps") || sec("how to")), says: (v.fact && v.fact.text) || v.summary || v.title || NS };
   }
+  const ic = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const IC = {
+    what: ic('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'),
+    when: ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+    why: ic('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>'),
+    how: ic('<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'),
+    says: ic('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/>'),
+    true: ic('<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
+  };
   function qaHTML(v) {
     const q = qaOf(v), act = actualOf((v.score || {}).claims), web = v.web || (v.ai && v.ai.web) || null;
     const SRC = {}; ((web && web.sources) || []).forEach((x) => (SRC[x.n] = x));
@@ -397,9 +406,9 @@
     const webMore = web ? ((web.details || []).length ? `<h3 class="qa-title">More from the web</h3><ul class="qa-details">${web.details.map((d) => `<li>${esc(d.text)} ${cite(d)}</li>`).join("")}</ul>` : "") +
       (web.sources.length ? `<h3 class="qa-title">Sources</h3><ol class="qa-srcs">${web.sources.map((x) => `<li value="${x.n}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a> <span class="muted small">${esc(new URL(x.url).hostname.replace(/^www\./, ""))}</span></li>`).join("")}</ol>` : "") : "";
     return `<section class="qa"><h3 class="qa-title">Quick answers</h3>
-      ${row("?", "What is it?", q.what)}${row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', "When?", q.when)}${row("!", "Why?", q.why)}${row("⚙", "How?", q.how)}
-      <div class="qa-pair">${row("▶", "What the video says", q.says)}
-      <div class="qa-row actual${act.same ? " same" : ""}"><span class="qa-ico">✓</span><div><h4>What's actually true</h4><p>${esc(act.text)}</p>${act.items ? `<ul>${act.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div></div>
+      ${row(IC.what, "What is it?", q.what)}${row(IC.when, "When?", q.when)}${row(IC.why, "Why?", q.why)}${row(IC.how, "How?", q.how)}
+      <div class="qa-pair">${row(IC.says, "What the video says", q.says)}
+      <div class="qa-row actual${act.same ? " same" : ""}"><span class="qa-ico">${IC.true}</span><div><h4>What's actually true</h4><p>${esc(act.text)}</p>${act.items ? `<ul>${act.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div></div>
       ${webMore}
     </section>`;
   }
