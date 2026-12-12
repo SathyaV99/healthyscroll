@@ -42,7 +42,7 @@ const BLOCK = [
 const isBlocked = (s) => BLOCK.some((r) => r.test(s));
 const JUNK = /\b(roblox|rblx|minecraft|fortnite|gta|gaming|gameplay|prank|meme|edit|asmr eating|mukbang|giant steve|skibidi)\b|#(roblox|minecraft|fortnite|gaming)/i;
 const FARM = ["facts.net", "telescopeguides.com", "geographyworlds.com", "thefactsite.com", "funfactz.com", "kidadl.com", "ranker.com", "listverse.com", "boredpanda.com", "brainly.com", "chegg.com", "coursehero.com", "answers.com", "ehow.com", "wikihow.com", "scribd.com", "slideshare.net", "studocu.com"];
-const BANNED_SRC = new RegExp("(" + FARM.map((d) => d.replace(/\./g, "\\.")).join("|") + "|wikipedia\\.org|wikimedia|fandom\\.com|reddit\\.com|quora\\.com|youtube\\.com|youtu\\.be|tiktok\\.com|instagram\\.com|facebook\\.com|twitter\\.com|x\\.com|threads\\.net|pinterest\\.|medium\\.com|linkedin\\.com)", "i");
+const BANNED_SRC = new RegExp("(" + FARM.map((d) => d.replace(/\./g, "\\.")).join("|") + "|wikipedia\\.org|wikimedia|fandom\\.com|reddit\\.com|quora\\.com|youtube\\.com|youtu\\.be|tiktok\\.com|instagram\\.com|facebook\\.com|twitter\\.com|//(www\\.)?x\\.com|threads\\.net|pinterest\\.|medium\\.com|linkedin\\.com)", "i");
 
 // ---------- built-in simplifier (used when no LLM, and as fallback) ----------
 const SIMPLE = {
