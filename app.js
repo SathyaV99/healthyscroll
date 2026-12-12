@@ -226,15 +226,19 @@
 
 
   function embedSrc(v, autoplay, loop = true) {
+    if (v.platform === "tiktok") return `https://www.tiktok.com/player/v1/${encodeURIComponent(v.embedId)}?${new URLSearchParams({ autoplay: autoplay ? 1 : 0, loop: loop ? 1 : 0, controls: 1, progress_bar: 1, play_button: 1, volume_control: 1, fullscreen_button: 1, music_info: 0, description: 0, rel: 0, native_context_menu: 0, closed_caption: 1 })}`;
+    if (v.platform === "instagram") return `https://www.instagram.com/reel/${encodeURIComponent(v.embedId)}/embed/`;
     const p = new URLSearchParams({ autoplay: autoplay ? 1 : 0, mute: 1, playsinline: 1, controls: 1, rel: 0, modestbranding: 1, enablejsapi: 1, origin: location.origin });
     if (loop) { p.set("loop", 1); p.set("playlist", v.embedId); }
     return `https://www.youtube.com/embed/${v.embedId}?${p}`;
   }
+  const PLATN = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
+  const thumbAttr = (v) => (!v.platform || v.platform === "youtube" ? `style="background-image:url('https://i.ytimg.com/vi/${esc(v.embedId)}/mqdefault.jpg')"` : `data-plat="${esc(PLATN[v.platform] || "")}"`);
   const iframeHTML = (v, src) => `<iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title || LABEL[v.interest] + " video")}"></iframe>`;
 
   function infoHTML(v) {
     return `<div class="info">
-        <div class="meta"><span class="tag">${esc(LABEL[v.interest] || v.interest)}</span><span class="creator">${esc(v.creator || "")}</span><a class="yt" href="${esc(v.url)}" target="_blank" rel="noopener">Open in YouTube</a></div>
+        <div class="meta"><span class="tag">${esc(LABEL[v.interest] || v.interest)}</span><span class="creator">${esc(v.creator || "")}</span><a class="yt" href="${esc(v.url)}" target="_blank" rel="noopener">Open in ${PLATN[v.platform] || "YouTube"}</a></div>
         <p class="fact">${esc(headline(v))}</p>
         ${v.fact ? `<a class="src" href="${esc(v.fact.source_url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(v.fact.source_name)}</a>` : ""}
         <div class="actions">${scoreBtn(v)}${likeBtn(v)}</div>
@@ -326,6 +330,8 @@
   function send(s, action) {
     const fr = s && s.querySelector("iframe");
     if (!fr || !fr.contentWindow) return;
+    if (fr.src.includes("tiktok.com/player")) { fr.contentWindow.postMessage({ "x-tiktok-player": true, type: { play: "play", pause: "pause", mute: "mute", unmute: "unMute" }[action] }, "*"); return; }
+    if (!fr.src.includes("youtube.com")) return;
     const func = { play: "playVideo", pause: "pauseVideo", mute: "mute", unmute: "unMute" }[action];
     fr.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
   }
@@ -355,7 +361,7 @@
   function itemHTML(x) {
     const v = BYID[x.id];
     return `<button class="item" data-play="${esc(v.id)}">
-      <span class="thumb" style="background-image:url('https://i.ytimg.com/vi/${esc(v.embedId)}/mqdefault.jpg')"></span>
+      <span class="thumb" ${thumbAttr(v)}></span>
       <span class="item-body"><span class="tag">${esc(LABEL[v.interest] || v.interest)}</span><span class="fact">${esc(headline(v))}</span>
       <span class="item-sub">${esc(v.creator || "")} · ${ago(x.t)}</span></span></button>`;
   }
@@ -841,7 +847,7 @@
     const html = a.length ? a.map((t) => {
       const v = t.videos[0], n = t.videos.length, checking = t.videos.some((x) => x.status === "checking");
       return `<div class="topic-card"><button class="topic-open" data-open="${esc(t.key)}">
-          <span class="thumb" style="background-image:url('https://i.ytimg.com/vi/${esc(v.embedId)}/mqdefault.jpg')"></span>
+          <span class="thumb" ${thumbAttr(v)}></span>
           <span class="item-body"><span class="fact">${esc(t.title)}</span>
           <span class="item-sub">${n} video${n === 1 ? "" : "s"} · ${ago(t.t)}${checking ? " · checking…" : ""}</span>
           ${t.original && t.original.toLowerCase() !== t.title.toLowerCase() ? `<span class="item-sub">You searched "${esc(t.original)}"</span>` : ""}</span></button>
@@ -871,7 +877,7 @@
   function fcStatus(html) { $("fcStatus").hidden = !html; $("fcStatus").innerHTML = html || ""; }
   function fcEmbed(r) {
     const src = r.platform === "youtube" ? embedSrc({ embedId: r.id }, false, false)
-      : r.platform === "tiktok" ? `https://www.tiktok.com/embed/v2/${encodeURIComponent(r.id)}`
+      : r.platform === "tiktok" ? embedSrc({ platform: "tiktok", embedId: r.id }, false, false)
       : `https://www.instagram.com/reel/${encodeURIComponent(r.id)}/embed/`;
     return `<iframe src="${esc(src)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(r.title || PLAT[r.platform] + " video")}"></iframe>`;
   }

@@ -107,7 +107,10 @@ async function llm(messages, { search = false, maxTokens = 1800, model = MODEL }
 }
 
 // ---------- Oriane REST ----------
-const BASE_FILTERS = { platformType: { includes: [{ platform: "youtube", type: "short" }] }, hasTranscript: true, transcriptLanguage: { includes: ["en"] } };
+const PLATS = { youtube: "short", tiktok: "video", instagram: "reel" };
+const MIX = { youtube: 4, tiktok: 2, instagram: 2 }; // per batch of 8; TikTok/Instagram embeds are less reliable, so fewer of them
+const vkey = (p, id) => `${p}:${id}`;
+const filtersFor = (platform) => ({ platformType: { includes: [{ platform, type: PLATS[platform] }] }, hasTranscript: true, transcriptLanguage: { includes: ["en"] } });
 async function oriane(body, params) {
   const qs = new URLSearchParams(params);
   return fetchJSON(`${ORIANE}/contents/search?${qs}`, {
@@ -116,30 +119,64 @@ async function oriane(body, params) {
     body: JSON.stringify(body),
   }, 60000);
 }
-async function findCandidates(keywords, exclude) {
+async function findCandidates(keywords, exclude, platform = "youtube") {
   const values = keywords.slice(0, 4);
-  const body = { operator: "and", filters: BASE_FILTERS, queries: [{ operator: "or", filters: { transcript: { includesExactly: { values, operator: "or" } }, caption: { includesFuzzy: { values, operator: "or" } } } }] };
-  const j = await oriane(body, { limit: 50, projection: "basic", sort: "transcriptRelevance,viewsCount" });
+  const body = { operator: "and", filters: filtersFor(platform), queries: [{ operator: "or", filters: { transcript: { includesExactly: { values, operator: "or" } }, caption: { includesFuzzy: { values, operator: "or" } } } }] };
+  const j = await oriane(body, { limit: 30, projection: "basic", sort: "transcriptRelevance,viewsCount" });
   const seen = new Set(exclude);
   const out = [];
   for (const r of (j && j.data && j.data.results) || []) {
     if (!r.platformId || seen.has(r.platformId)) continue;
     if (JUNK.test(`${r.title || ""} ${r.caption || ""}`)) continue;
     seen.add(r.platformId);
-    out.push({ platformId: r.platformId, handle: r.profileHandle, name: r.profileDisplayName, title: r.title || "", caption: (r.caption || "").slice(0, 160), views: r.viewsCount });
+    out.push({ platform, platformId: r.platformId, handle: r.profileHandle, name: r.profileDisplayName, title: r.title || "", caption: (r.caption || "").slice(0, 160), views: r.viewsCount });
   }
   return out;
 }
-async function fetchDetails(ids) {
-  if (!ids.length) return [];
-  const body = { operator: "and", filters: { platformId: { includes: ids.map((id) => ({ platform: "youtube", platformId: id })) } } };
-  const j = await oriane(body, { limit: ids.length, projection: "default" });
+async function findAll(keywords, exclude) {
+  const lists = await Promise.all(Object.keys(PLATS).map((p) => findCandidates(keywords, exclude, p).catch((e) => { console.warn("search", p, e.message); return []; })));
+  const out = [];
+  for (let i = 0; lists.some((l) => l[i]); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+  return out;
+}
+// Take the LLM's picks per platform up to its share (plus spares), topping up from relevance-sorted candidates.
+function mixPlatforms(picked, cands) {
+  const out = [], used = new Set();
+  for (const p of Object.keys(PLATS)) {
+    const want = MIX[p] + 2;
+    const mine = [...picked, ...cands].filter((c) => c.platform === p && !used.has(vkey(p, c.platformId)));
+    for (const c of mine.slice(0, want)) { used.add(vkey(p, c.platformId)); out.push(c); }
+  }
+  return out;
+}
+// Interleave YouTube / TikTok / YouTube / Instagram…, honouring each platform's share; spill over only if short.
+function interleave(vs, n = MAX_RESULTS) {
+  const by = {}; vs.forEach((v) => (by[v.platform] ||= []).push(v));
+  const order = ["youtube", "tiktok", "youtube", "instagram"], count = {}, out = [];
+  for (let k = 0; out.length < n && k < n * 4; k++) {
+    const p = order[k % order.length];
+    if ((count[p] || 0) < MIX[p] && by[p] && by[p].length) { out.push(by[p].shift()); count[p] = (count[p] || 0) + 1; }
+  }
+  for (const p of ["youtube", "instagram", "tiktok"]) while (out.length < n && by[p] && by[p].length) out.push(by[p].shift());
+  return out;
+}
+async function fetchDetails(refs) {
+  if (!refs.length) return [];
+  const body = { operator: "and", filters: { platformId: { includes: refs.map((c) => ({ platform: c.platform, platformId: c.platformId })) } } };
+  const j = await oriane(body, { limit: refs.length, projection: "default" });
   return (j && j.data && j.data.results) || [];
 }
-async function embeddable(id) {
+async function embeddable(c, raw) {
   try {
-    const j = await fetchJSON(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/shorts/" + id)}`, {}, 10000);
-    return j && j.html ? j : null;
+    if (c.platform === "youtube") {
+      const j = await fetchJSON(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/shorts/" + c.platformId)}`, {}, 10000);
+      return j && j.html ? j : null;
+    }
+    if (c.platform === "tiktok") {
+      const j = await fetchJSON(`https://www.tiktok.com/oembed?url=${encodeURIComponent(`https://www.tiktok.com/@${c.handle || raw.profileHandle || "_"}/video/${c.platformId}`)}`, {}, 10000);
+      return j && j.html ? j : null;
+    }
+    return raw && !raw.isPrivate ? { title: raw.title || (raw.caption || "").slice(0, 90), author_name: raw.profileDisplayName || raw.profileHandle } : null;
   } catch { return null; }
 }
 
@@ -160,19 +197,19 @@ Return {"corrected": typo-fixed query, "simple": plain-English topic a 12-year-o
   } catch (e) { console.warn("normalize", e.message); return local; }
 }
 async function pickRelevant(topic, cands) {
-  if (!LLM_KEY || cands.length <= 10) return cands.slice(0, 10);
+  if (!LLM_KEY || cands.length <= 14) return cands.slice(0, 14);
   try {
-    const list = cands.map((c, i) => `${i}. @${c.handle} | ${c.title} | ${c.caption.replace(/\s+/g, " ")}`).join("\n");
-    const { text } = await llm([{ role: "user", content: `Topic: "${topic}". Pick up to 10 videos that relate (even loosely) to this topic and show, teach or explain something real (science, nature, history, how-to, crafts, food, relaxing visuals). Skip gaming, pranks, drama, celebrity gossip, ads, music clips, obvious reuploads and anything dangerous. Prefer original creators. Order best first.\n${list}\nReply JSON only: {"pick":[indices in best-first order]}` }], { maxTokens: 200 });
+    const list = cands.map((c, i) => `${i}. [${c.platform}] @${c.handle} | ${c.title} | ${c.caption.replace(/\s+/g, " ")}`).join("\n");
+    const { text } = await llm([{ role: "user", content: `Topic: "${topic}". Pick up to 14 videos that relate (even loosely) to this topic and show, teach or explain something real (science, nature, history, how-to, crafts, food, relaxing visuals). Skip gaming, pranks, drama, celebrity gossip, ads, music clips, obvious reuploads and anything dangerous. Prefer original creators. Order best first.\n${list}\nReply JSON only: {"pick":[indices in best-first order]}` }], { maxTokens: 200 });
     const j = parseJSON(text);
-    if (!j || !Array.isArray(j.pick)) { console.warn("pick: unparsed", text.slice(0, 300)); return cands.slice(0, 10); }
+    if (!j || !Array.isArray(j.pick)) { console.warn("pick: unparsed", text.slice(0, 300)); return cands.slice(0, 14); }
     const idx = [...new Set(j.pick.map(Number).filter((i) => cands[i]))];
     if (!idx.length) {
       const words = topic.toLowerCase().split(/\s+/).filter((w) => w.length > 3).map((w) => w.replace(/(es|s)$/, ""));
       cands.forEach((c, i) => { const t = (c.title + " " + c.caption).toLowerCase(); if (!idx.includes(i) && words.some((w) => t.includes(w))) idx.push(i); });
     }
-    return idx.map((i) => cands[i]).slice(0, 10);
-  } catch (e) { console.warn("pick", e.message); return cands.slice(0, 10); }
+    return idx.map((i) => cands[i]).slice(0, 14);
+  } catch (e) { console.warn("pick", e.message); return cands.slice(0, 14); }
 }
 
 // ---------- per-video check: fact, breakdown, source score ----------
@@ -346,7 +383,7 @@ const publicVideos = (job) => job.videos.filter((v) => v.status !== "hidden");
 
 async function runJob(job, details) {
   for (const v of job.videos) {
-    const raw = details[v.embedId];
+    const raw = details[vkey(v.platform, v.embedId)];
     if (!LLM_KEY) { v.status = "unchecked"; v.summary = raw.title || ""; continue; }
     try {
       Object.assign(v, await checkVideo(v, raw, job.query.simple));
@@ -379,21 +416,21 @@ async function explore({ q, uid, exclude, more, exact }, ip) {
   }
   const quota = takeQuota(uid, ip);
   if (!quota.ok) return [429, { error: "limit", message: quota.message, query }];
-  const cands = await findCandidates(n.keywords, ex);
-  const picked = await pickRelevant(n.simple, cands);
+  const cands = await findAll(n.keywords, ex);
+  const picked = mixPlatforms(await pickRelevant(n.simple, cands), cands);
   const details = {};
-  (await fetchDetails(picked.map((c) => c.platformId))).forEach((r) => (details[r.platformId] = r));
-  console.log(`explore "${q}" -> "${n.simple}" kw=${JSON.stringify(n.keywords)} candidates=${cands.length} picked=${picked.length} details=${Object.keys(details).length}`);
+  (await fetchDetails(picked)).forEach((r) => (details[vkey(r.platform, r.platformId)] = r));
+  console.log(`explore "${q}" -> "${n.simple}" kw=${JSON.stringify(n.keywords)} candidates=${cands.length} picked=${picked.map((c) => c.platform[0]).join("")} details=${Object.keys(details).length}`);
   const videos = [];
   for (const c of picked) {
-    const raw = details[c.platformId];
+    const raw = details[vkey(c.platform, c.platformId)];
     const tr = raw && raw.media && raw.media[0] && raw.media[0].transcript;
     if (!tr || tr.length < 80) continue;
-    const em = await embeddable(c.platformId);
+    const em = await embeddable(c, raw);
     if (!em) continue;
-    videos.push({ id: "x:youtube:" + c.platformId, platform: "youtube", embedId: c.platformId, url: "https://www.youtube.com/shorts/" + c.platformId, creator: em.author_name || raw.profileDisplayName || c.handle, title: em.title || raw.title || "", interest: n.simple, status: LLM_KEY ? "checking" : "unchecked" });
-    if (videos.length >= MAX_RESULTS) break;
+    videos.push({ id: `x:${c.platform}:${c.platformId}`, platform: c.platform, embedId: c.platformId, url: CANON[c.platform](raw, c.platformId), creator: em.author_name || raw.profileDisplayName || c.handle, title: em.title || raw.title || (raw.caption || "").slice(0, 90), interest: n.simple, status: LLM_KEY ? "checking" : "unchecked" });
   }
+  videos.splice(0, videos.length, ...interleave(videos));
   const job = { id: crypto.randomUUID(), key, more: !!more, query, broader: n.broader, videos, done: false };
   jobs.set(job.id, job);
   runJob(job, details).catch((e) => { console.error("job", e); job.done = true; });
