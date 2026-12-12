@@ -714,7 +714,7 @@
       if (!d.videos.length) { say(head + `<p>No new videos found for this topic.</p>` + broaderHTML(d.broader)); if (opts.picker) $("ccStatus").querySelectorAll(".sug").forEach((b) => (b.onclick = () => addCustom(b.dataset.t))); else bindStatus(query); return; }
       const key = opts.topicKey || topicKey(query.simple);
       upsertTopic(key, query, d.videos);
-      say(head + `<p class="muted small ex-count">${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : " · checking facts one by one"}${d.cached ? " · saved search" : ""}${d.remaining != null ? ` · ${d.remaining} new topic${d.remaining === 1 ? "" : "s"} left today` : ""}</p>`);
+      say(head + `<p class="muted small ex-count">${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : " · checking facts one by one"}${d.cached ? " · saved search" : ""}${d.library ? " · from the shared library" : ""}${d.remaining != null ? ` · ${d.remaining} ${opts.more ? "load-more" : "new topic"}${d.remaining === 1 ? "" : "s"} left today` : ""}${d.message ? ` · ${esc(d.message)}` : ""}</p>`);
       if (opts.picker) {
         selected.add(CT + key); saveArr(LS.interests, [...selected]); renderPicker();
         say(`<p>Added <b>${esc(query.simple)}</b>: ${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : ", checking facts one by one"}. It's mixed into your feed.</p>`);
@@ -794,7 +794,7 @@
     $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player">${PH}</div>${withHint(infoHTML(BYID[id]))}</div>`).join("") +
       `<div class="slide done" data-id="__end"><div class="check">&#10003;</div><h2>That's all for "${esc(t.title)}"</h2>
         <p>Saved to My Topics on this device, so you can rewatch it without searching again.</p>
-        <button class="primary" id="exMore">Find more</button><div id="exBroader" class="center-col"></div></div>`;
+        <button class="primary" id="exMore">Load 8 more</button><div id="exBroader" class="center-col"></div></div>`;
     $("exMore").onclick = () => findMore(key);
     $("exFeedScreen").hidden = false;
     $("exFeed").scrollTop = 0;
@@ -851,7 +851,7 @@
           <span class="item-body"><span class="fact">${esc(t.title)}</span>
           <span class="item-sub">${n} video${n === 1 ? "" : "s"} · ${ago(t.t)}${checking ? " · checking…" : ""}</span>
           ${t.original && t.original.toLowerCase() !== t.title.toLowerCase() ? `<span class="item-sub">You searched "${esc(t.original)}"</span>` : ""}</span></button>
-        <div class="topic-actions"><button class="ghost sm" data-more="${esc(t.key)}">Find more</button><button class="ghost sm warn" data-del="${esc(t.key)}">Delete</button></div></div>`;
+        <div class="topic-actions"><button class="ghost sm" data-more="${esc(t.key)}">Load more</button><button class="ghost sm warn" data-del="${esc(t.key)}">Delete</button></div></div>`;
     }).join("") : `<p class="muted small">Topics you explore are saved here on this device. Rewatch them any time without searching again.</p>`;
     document.querySelectorAll(".my-topics").forEach((box) => { box.innerHTML = html; bindTopics(box); });
   }

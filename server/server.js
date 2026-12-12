@@ -21,6 +21,10 @@ const TAVILY_KEY = process.env.TAVILY_API_KEY || "";
 const USER_DAILY = +process.env.USER_DAILY || 3;
 const GLOBAL_DAILY = +process.env.GLOBAL_DAILY || 50;
 const MAX_RESULTS = 8;
+const MORE_USER_DAILY = +process.env.MORE_USER_DAILY || 10;
+const MORE_GLOBAL_DAILY = +process.env.MORE_GLOBAL_DAILY || 150;
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || "").replace(/\/$/, "");
+const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || "";
 const CACHE_TTL = 7 * 864e5;
 const CACHE_FILE = process.env.CACHE_FILE || path.join(__dirname, ".cache.json");
 const TODAY = () => new Date().toISOString().slice(0, 10);
@@ -68,7 +72,8 @@ function localNormalize(q) {
   const simple = SIMPLE[corrected] || corrected;
   const STOP = new Set(["how", "why", "what", "works", "work", "things", "the", "and", "make", "makes", "does"]);
   const words = simple.split(" ").filter((w) => w.length > 2 && !STOP.has(w));
-  return { corrected, simple, keywords: [...new Set([corrected, simple, ...words])].slice(0, 4), safe: !isBlocked(s), broader: BROADER.default };
+  const keywords = [...new Set([corrected, simple, ...words])].slice(0, 4);
+  return { corrected, simple, keywords, related: keywords.slice(0, 4), safe: !isBlocked(s), broader: BROADER.default };
 }
 
 // ---------- helpers ----------
@@ -119,10 +124,10 @@ async function oriane(body, params) {
     body: JSON.stringify(body),
   }, 60000);
 }
-async function findCandidates(keywords, exclude, platform = "youtube") {
+async function findCandidates(keywords, exclude, platform = "youtube", limit = 30) {
   const values = keywords.slice(0, 4);
   const body = { operator: "and", filters: filtersFor(platform), queries: [{ operator: "or", filters: { transcript: { includesExactly: { values, operator: "or" } }, caption: { includesFuzzy: { values, operator: "or" } } } }] };
-  const j = await oriane(body, { limit: 30, projection: "basic", sort: "transcriptRelevance,viewsCount" });
+  const j = await oriane(body, { limit, projection: "basic", sort: "transcriptRelevance,viewsCount" });
   const seen = new Set(exclude);
   const out = [];
   for (const r of (j && j.data && j.data.results) || []) {
@@ -133,10 +138,14 @@ async function findCandidates(keywords, exclude, platform = "youtube") {
   }
   return out;
 }
-async function findAll(keywords, exclude) {
-  const lists = await Promise.all(Object.keys(PLATS).map((p) => findCandidates(keywords, exclude, p).catch((e) => { console.warn("search", p, e.message); return []; })));
-  const out = [];
-  for (let i = 0; lists.some((l) => l[i]); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+// One Oriane search per related query and platform; results are interleaved and de-duplicated by platform + id.
+async function findAll(queries, exclude, limit = 15) {
+  const jobs = [];
+  const terms = (q) => [...new Set([q, ...q.split(/\s+/).filter((w) => w.length > 3 && !WORD_STOP.has(w))])].slice(0, 4);
+  for (const q of queries) for (const p of Object.keys(PLATS)) jobs.push(findCandidates(terms(q), exclude, p, limit).catch((e) => { console.warn("search", p, q, e.message); return []; }));
+  const lists = await Promise.all(jobs);
+  const out = [], seen = new Set();
+  for (let i = 0; lists.some((l) => l[i]); i++) lists.forEach((l) => { const c = l[i]; if (c && !seen.has(vkey(c.platform, c.platformId))) { seen.add(vkey(c.platform, c.platformId)); out.push(c); } });
   return out;
 }
 // Take the LLM's picks per platform up to its share (plus spares), topping up from relevance-sorted candidates.
@@ -157,7 +166,7 @@ function interleave(vs, n = MAX_RESULTS) {
     const p = order[k % order.length];
     if ((count[p] || 0) < MIX[p] && by[p] && by[p].length) { out.push(by[p].shift()); count[p] = (count[p] || 0) + 1; }
   }
-  for (const p of ["youtube", "instagram", "tiktok"]) while (out.length < n && by[p] && by[p].length) out.push(by[p].shift());
+  while (out.length < n && by.youtube && by.youtube.length) out.push(by.youtube.shift()); // only YouTube spills over its share
   return out;
 }
 async function fetchDetails(refs) {
@@ -187,20 +196,21 @@ async function normalize(q) {
   try {
     const { text } = await llm([{ role: "system", content: "You turn a user's search into a short, safe topic for educational short videos. Reply with JSON only." }, {
       role: "user", content: `Search: ${JSON.stringify(q)}
-Return {"corrected": typo-fixed query, "simple": plain-English topic a 12-year-old understands (max 5 words), "keywords": 2-4 short phrases likely to be SPOKEN in a video about it (lowercase), "safe": false if it is about weapons, drugs, self-harm, sexual content, hacking, mains electrical work, gas work, car work under a vehicle, mixing chemicals, or medical treatment/dosage, else true, "broader": 3 broader beginner-friendly topics}` }], { maxTokens: 400 });
+Return {"corrected": typo-fixed query, "simple": plain-English topic a 12-year-old understands (max 5 words), "keywords": 2-4 short phrases likely to be SPOKEN in a video about it (lowercase), "safe": false if it is about weapons, drugs, self-harm, sexual content, hacking, mains electrical work, gas work, car work under a vehicle, mixing chemicals, or medical treatment/dosage, else true, "broader": 3 broader beginner-friendly topics, "related": 3-4 different short search queries (2-4 words, lowercase) for closely related sub-topics someone curious about this would also enjoy, e.g. "black holes" -> ["event horizon", "how black holes form", "supermassive black hole", "spaghettification"]}` }], { maxTokens: 500 });
     const j = parseJSON(text);
     if (!j || !j.simple) return local;
     const kw = (Array.isArray(j.keywords) ? j.keywords : []).map((s) => String(s).toLowerCase().trim()).filter(Boolean).slice(0, 4);
     const base = String(j.corrected || q).toLowerCase().trim();
     const kws = [...new Set([base, ...kw, ...local.keywords])].filter(Boolean).slice(0, 4);
-    return { corrected: String(j.corrected || q), simple: String(j.simple), keywords: kws, safe: j.safe !== false && local.safe, broader: (j.broader || local.broader).slice(0, 3).map(String) };
+    const rel = [...new Set([String(j.corrected || q).toLowerCase().trim(), ...(Array.isArray(j.related) ? j.related : []).map((x) => String(x).toLowerCase().trim())])].filter((x) => x && !isBlocked(x)).slice(0, 4);
+    return { corrected: String(j.corrected || q), simple: String(j.simple), keywords: kws, related: rel.length > 1 ? rel : kws, safe: j.safe !== false && local.safe, broader: (j.broader || local.broader).slice(0, 3).map(String) };
   } catch (e) { console.warn("normalize", e.message); return local; }
 }
 async function pickRelevant(topic, cands) {
   if (!LLM_KEY || cands.length <= 14) return cands.slice(0, 14);
   try {
     const list = cands.map((c, i) => `${i}. [${c.platform}] @${c.handle} | ${c.title} | ${c.caption.replace(/\s+/g, " ")}`).join("\n");
-    const { text } = await llm([{ role: "user", content: `Topic: "${topic}". Pick up to 14 videos that relate (even loosely) to this topic and show, teach or explain something real (science, nature, history, how-to, crafts, food, relaxing visuals). Skip gaming, pranks, drama, celebrity gossip, ads, music clips, obvious reuploads and anything dangerous. Prefer original creators. Order best first.\n${list}\nReply JSON only: {"pick":[indices in best-first order]}` }], { maxTokens: 200 });
+    const { text } = await llm([{ role: "user", content: `Topic: "${topic}". Pick up to 14 videos that are clearly about this topic (or a closely related sub-topic) and show, teach or explain something real (science, nature, history, how-to, crafts, food, relaxing visuals). Skip gaming, pranks, drama, celebrity gossip, ads, music clips, obvious reuploads and anything dangerous. Prefer original creators. Order best first.\n${list}\nReply JSON only: {"pick":[indices in best-first order]}` }], { maxTokens: 200 });
     const j = parseJSON(text);
     if (!j || !Array.isArray(j.pick)) { console.warn("pick: unparsed", text.slice(0, 300)); return cands.slice(0, 14); }
     const idx = [...new Set(j.pick.map(Number).filter((i) => cands[i]))];
@@ -359,13 +369,75 @@ Return {"relevant": is it about the topic, "unsafe": true if it shows mains elec
 }
 
 // ---------- state: cache, limits, jobs ----------
-let cache = {};
-try { cache = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")); } catch {}
-const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify(cache), () => {});
+// Shared store: Upstash Redis (REST) when configured, so the library survives Render restarts; otherwise a local file.
+const store = {
+  kind: UPSTASH_URL && UPSTASH_TOKEN ? "upstash" : "file",
+  async cmd(...cmds) {
+    const r = await fetch(`${UPSTASH_URL}/pipeline`, { method: "POST", headers: { Authorization: `Bearer ${UPSTASH_TOKEN}`, "Content-Type": "application/json" }, body: JSON.stringify(cmds) });
+    if (!r.ok) throw new Error(`upstash ${r.status}`);
+    return (await r.json()).map((x) => x.result);
+  },
+  async loadHash(name) {
+    if (store.kind !== "upstash") return null;
+    const [flat] = await store.cmd(["HGETALL", name]);
+    const o = {};
+    for (let i = 0; i + 1 < (flat || []).length; i += 2) { try { o[flat[i]] = JSON.parse(flat[i + 1]); } catch {} }
+    return o;
+  },
+  dirty: new Map(),
+  put(name, field, value) { store.dirty.set(`${name}\u0000${field}`, value); store.flushSoon(); },
+  timer: null,
+  flushSoon() { if (!store.timer) store.timer = setTimeout(store.flush, 1500); },
+  async flush() {
+    store.timer = null;
+    if (store.kind !== "upstash") { fs.writeFile(CACHE_FILE, JSON.stringify({ cache, library, usage }), () => {}); store.dirty.clear(); return; }
+    const batch = [...store.dirty.entries()]; store.dirty.clear();
+    if (!batch.length) return;
+    try { await store.cmd(...batch.map(([k, v]) => { const [n, f] = k.split("\u0000"); return ["HSET", n, f, JSON.stringify(v)]; })); }
+    catch (e) { console.warn("store", e.message); batch.forEach(([k, v]) => store.dirty.has(k) || store.dirty.set(k, v)); store.flushSoon(); }
+  },
+};
+let cache = {}, library = {};
+const saveCache = (key) => store.put("hs:topics", key, cache[key]);
+const libPut = (v) => { library[vkey(v.platform, v.embedId)] = v; store.put("hs:lib", vkey(v.platform, v.embedId), v); };
+async function loadStore() {
+  try {
+    if (store.kind === "upstash") {
+      cache = (await store.loadHash("hs:topics")) || {};
+      library = (await store.loadHash("hs:lib")) || {};
+      const u = (await store.loadHash("hs:usage")) || {};
+      if (u.state && u.state.day === TODAY()) Object.assign(usage, u.state);
+    } else {
+      const j = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+      if (j.library) { cache = j.cache || {}; library = j.library || {}; if (j.usage && j.usage.day === TODAY()) Object.assign(usage, j.usage); } else cache = j;
+    }
+  } catch (e) { if (e.code !== "ENOENT") console.warn("store load", e.message); }
+  console.log(`store: ${store.kind}, ${Object.keys(library).length} library videos, ${Object.keys(cache).length} topics`);
+}
+const WORD_STOP = new Set(["how", "why", "what", "works", "work", "things", "the", "and", "make", "makes", "does", "are", "for", "with", "from", "this", "that", "into", "your"]);
+const stem = (w) => w.replace(/(ies)$/, "y").replace(/(es|s)$/, "");
+const wordsOf = (t) => String(t || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !WORD_STOP.has(w)).map(stem);
+// Search the shared library first: passed videos whose topic, title, summary or fact match the query words.
+function libSearch(n, ex, limit) {
+  const terms = [...new Set([n.simple, ...(n.related || [])].flatMap(wordsOf))];
+  const main = new Set(wordsOf(n.simple));
+  if (!terms.length) return [];
+  const hits = [];
+  for (const v of Object.values(library)) {
+    if (!v || v.status !== "done" || ex.has(v.embedId)) continue;
+    const hay = new Set(wordsOf(`${(v.topics || []).join(" ")} ${v.title} ${v.summary || ""} ${(v.fact && v.fact.text) || ""}`));
+    const mainHit = [...main].filter((w) => hay.has(w)).length;
+    const score = terms.filter((w) => hay.has(w)).length + 2 * mainHit + ((v.topics || []).includes(n.simple.toLowerCase()) ? 5 : 0);
+    if (mainHit && (mainHit === main.size || score >= 4)) hits.push([score, v]);
+  }
+  return hits.sort((a, b) => b[0] - a[0]).slice(0, limit).map(([, v]) => ({ ...v, interest: n.simple }));
+}
 const usage = { day: TODAY(), total: {}, users: {} };
+const saveUsage = () => store.put("hs:usage", "state", usage);
 const LIMITS = {
   ex: { user: USER_DAILY, global: GLOBAL_DAILY, all: "Explore has reached today's limit for everyone. Try again tomorrow.", mine: `You've explored ${USER_DAILY} new topics today. Saved topics still work. Try again tomorrow.` },
   bd: { user: 60, global: 400, all: "Breakdowns have reached today's limit for everyone. Try again tomorrow.", mine: "You've opened 60 new breakdowns today. Try again tomorrow." },
+  more: { user: MORE_USER_DAILY, global: MORE_GLOBAL_DAILY, all: "Load more has reached today's limit for everyone. Try again tomorrow.", mine: `You've loaded more videos ${MORE_USER_DAILY} times today. Try again tomorrow.` },
   fc: { user: FC_USER_DAILY, global: FC_GLOBAL_DAILY, all: "Fact check has reached today's limit for everyone. Try again tomorrow.", mine: `You've used your ${FC_USER_DAILY} fact checks for today. Try again tomorrow.` },
 };
 function takeQuota(uid, ip, kind = "ex") {
@@ -375,6 +447,7 @@ function takeQuota(uid, ip, kind = "ex") {
   if ((usage.total[kind] || 0) >= L.global) return { ok: false, message: L.all };
   if (u >= L.user || i >= L.user * 3) return { ok: false, message: L.mine };
   usage.total[kind] = (usage.total[kind] || 0) + 1; usage.users[ku] = u + 1; usage.users[ki] = i + 1;
+  saveUsage();
   return { ok: true, remaining: L.user - u - 1 };
 }
 const remaining = (uid, kind = "ex") => (usage.day === TODAY() ? LIMITS[kind].user - (usage.users[`${kind}:${uid}`] || 0) : LIMITS[kind].user);
@@ -383,6 +456,7 @@ const publicVideos = (job) => job.videos.filter((v) => v.status !== "hidden");
 
 async function runJob(job, details) {
   for (const v of job.videos) {
+    if (v.status !== "checking" && v.status !== "unchecked") continue;
     const raw = details[vkey(v.platform, v.embedId)];
     if (!LLM_KEY) { v.status = "unchecked"; v.summary = raw.title || ""; continue; }
     try {
@@ -393,9 +467,10 @@ async function runJob(job, details) {
       v.summary = raw.title || "";
     }
     if (v.status === "hidden") console.log("hidden", v.embedId, v.reason);
+    if (v.status === "done" || v.status === "hidden") libPut({ ...v, topics: [job.key], checkedAt: Date.now() });
   }
   job.done = true;
-  if (!job.more && publicVideos(job).length) { cache[job.key] = { at: Date.now(), query: job.query, broader: job.broader, videos: publicVideos(job) }; saveCache(); }
+  if (!job.more && publicVideos(job).length) { cache[job.key] = { at: Date.now(), query: job.query, broader: job.broader, videos: publicVideos(job) }; saveCache(job.key); }
   setTimeout(() => jobs.delete(job.id), 3600e3);
 }
 
@@ -414,15 +489,24 @@ async function explore({ q, uid, exclude, more, exact }, ip) {
     const vids = hit.videos.filter((v) => !ex.has(v.embedId));
     if (vids.length) return [200, { query, broader: hit.broader, videos: vids, done: true, cached: true, remaining: remaining(uid) }];
   }
-  const quota = takeQuota(uid, ip);
-  if (!quota.ok) return [429, { error: "limit", message: quota.message, query }];
-  const cands = await findAll(n.keywords, ex);
+  const fromLib = libSearch(n, ex, MAX_RESULTS);
+  if (fromLib.length >= MAX_RESULTS) return [200, { query, broader: n.broader, videos: fromLib, done: true, library: true, remaining: remaining(uid, more ? "more" : "ex") }];
+  const quota = takeQuota(uid, ip, more ? "more" : "ex");
+  if (!quota.ok) {
+    if (fromLib.length) return [200, { query, broader: n.broader, videos: fromLib, done: true, library: true, remaining: 0, message: quota.message }];
+    return [429, { error: "limit", message: quota.message, query }];
+  }
+  fromLib.forEach((v) => ex.add(v.embedId));
+  Object.values(library).forEach((v) => v.status === "hidden" && ex.add(v.embedId));
+  const cands = await findAll(n.related || n.keywords, ex, more ? 25 : 15);
   const picked = mixPlatforms(await pickRelevant(n.simple, cands), cands);
   const details = {};
   (await fetchDetails(picked)).forEach((r) => (details[vkey(r.platform, r.platformId)] = r));
-  console.log(`explore "${q}" -> "${n.simple}" kw=${JSON.stringify(n.keywords)} candidates=${cands.length} picked=${picked.map((c) => c.platform[0]).join("")} details=${Object.keys(details).length}`);
+  console.log(`explore "${q}" -> "${n.simple}" queries=${JSON.stringify(n.related)} library=${fromLib.length} candidates=${cands.length} picked=${picked.map((c) => c.platform[0]).join("")} details=${Object.keys(details).length}`);
   const videos = [];
   for (const c of picked) {
+    const known = library[vkey(c.platform, c.platformId)];
+    if (known) { if (known.status === "done") videos.push({ ...known, interest: n.simple }); continue; }
     const raw = details[vkey(c.platform, c.platformId)];
     const tr = raw && raw.media && raw.media[0] && raw.media[0].transcript;
     if (!tr || tr.length < 80) continue;
@@ -430,7 +514,8 @@ async function explore({ q, uid, exclude, more, exact }, ip) {
     if (!em) continue;
     videos.push({ id: `x:${c.platform}:${c.platformId}`, platform: c.platform, embedId: c.platformId, url: CANON[c.platform](raw, c.platformId), creator: em.author_name || raw.profileDisplayName || c.handle, title: em.title || raw.title || (raw.caption || "").slice(0, 90), interest: n.simple, status: LLM_KEY ? "checking" : "unchecked" });
   }
-  videos.splice(0, videos.length, ...interleave(videos));
+  videos.splice(0, videos.length, ...interleave(videos, MAX_RESULTS - fromLib.length));
+  videos.unshift(...fromLib);
   const job = { id: crypto.randomUUID(), key, more: !!more, query, broader: n.broader, videos, done: false };
   jobs.set(job.id, job);
   runJob(job, details).catch((e) => { console.error("job", e); job.done = true; });
@@ -543,7 +628,7 @@ function send(res, code, obj, origin) {
 const server = http.createServer(async (req, res) => {
   const origin = (req.headers.origin || "").replace(/\/$/, "");
   const url = new URL(req.url, "http://x");
-  if (url.pathname === "/" || url.pathname === "/healthz") return send(res, 200, { ok: true, oriane: !!ORIANE_KEY, llm: !!LLM_KEY, model: LLM_KEY ? MODEL : null, search: TAVILY_KEY ? "tavily" : IS_OPENROUTER && LLM_KEY ? "openrouter" : "none" });
+  if (url.pathname === "/" || url.pathname === "/healthz") return send(res, 200, { ok: true, oriane: !!ORIANE_KEY, llm: !!LLM_KEY, model: LLM_KEY ? MODEL : null, search: TAVILY_KEY ? "tavily" : IS_OPENROUTER && LLM_KEY ? "openrouter" : "none", storage: store.kind, library: Object.keys(library).length });
   if (!ORIGINS.includes(origin)) return send(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return send(res, 204, {}, origin);
   const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
@@ -577,5 +662,5 @@ const server = http.createServer(async (req, res) => {
     send(res, 502, { error: "Search failed. Try again in a moment." }, origin);
   }
 });
-if (require.main === module) server.listen(PORT, () => console.log(`explore server on :${PORT}, origins ${ORIGINS.join(", ")}, llm ${LLM_KEY ? `${MODEL} @ ${LLM_BASE}` : "off"}, search ${TAVILY_KEY ? "tavily" : IS_OPENROUTER ? "openrouter" : "none"}`));
+if (require.main === module) loadStore().then(() => server.listen(PORT, () => console.log(`explore server on :${PORT}, origins ${ORIGINS.join(", ")}, llm ${LLM_KEY ? `${MODEL} @ ${LLM_BASE}` : "off"}, search ${TAVILY_KEY ? "tavily" : IS_OPENROUTER ? "openrouter" : "none"}`)));
 module.exports = { localNormalize, isBlocked, buildBreakdown, parseLink, server };
