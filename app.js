@@ -190,7 +190,7 @@
         <p class="fact">${esc(headline(v))}</p>
         ${v.fact ? `<a class="src" href="${esc(v.fact.source_url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(v.fact.source_name)}</a>` : ""}
         <div class="actions">${scoreBtn(v)}${likeBtn(v)}</div>
-        ${v.breakdown ? `<button class="bd-btn" data-bd="${esc(v.id)}">Video breakdown</button>` : ""}
+        ${bdOf(v) ? `<button class="bd-btn" data-bd="${esc(v.id)}">Video breakdown</button>` : ""}
       </div>`;
   }
   function scoreBtn(v) {
@@ -356,8 +356,18 @@
     if (typeof x === "string") return `<li>${esc(x)}</li>`;
     return `<li>${esc(x.text)}${x.src ? ` <span class="from">From source: ${srcLink(x.src)}</span>` : ""}</li>`;
   }
+  function bdOf(v) {
+    if (v.breakdown) return v.breakdown;
+    if (!v.fact || !v.fact.text) return null;
+    const src = v.fact.source_url ? [{ text: v.fact.source_name || "Source", src: { name: v.fact.source_name || "Source", url: v.fact.source_url } }] : [];
+    return { template: "learn", sections: [
+      { title: "The fact", text: v.fact.text },
+      { title: "Why it happens", text: "Not shown in video" },
+      { title: "Key terms", text: "Not shown in video" },
+      { title: "Sources", items: src.length ? src : ["Not shown in video"] }] };
+  }
   function breakdownHTML(v) {
-    const b = v.breakdown;
+    const b = bdOf(v);
     return `<div class="d-head"><span class="tag">${esc(TPL[b.template] || "Breakdown")}</span><h2>${esc(v.title || "")}</h2><p class="muted small">${esc(v.creator || "")} · ${esc(LABEL[v.interest] || "")}</p></div>` +
       b.sections.map((sec) => `<section class="d-sec"><h3>${esc(sec.title)}</h3>` +
         (sec.text ? `<p>${esc(sec.text)}</p>` : "") +
