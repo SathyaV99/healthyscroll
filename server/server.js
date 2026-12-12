@@ -40,6 +40,7 @@ const BLOCK = [
   /\b(dosage|dose|overdose|cure|treat(ment)? for|medication|prescription|self[- ]?diagnos|home surgery|stitch(es)? (a|my) wound)\b/i,
 ];
 const isBlocked = (s) => BLOCK.some((r) => r.test(s));
+const JUNK = /\b(roblox|rblx|minecraft|fortnite|gta|gaming|gameplay|prank|meme|edit|asmr eating|mukbang|giant steve|skibidi)\b|#(roblox|minecraft|fortnite|gaming)/i;
 const BANNED_SRC = /(wikipedia\.org|wikimedia|fandom\.com|reddit\.com|quora\.com|youtube\.com|youtu\.be|tiktok\.com|instagram\.com|facebook\.com|twitter\.com|x\.com|threads\.net|pinterest\.|medium\.com|linkedin\.com)/i;
 
 // ---------- built-in simplifier (used when no LLM, and as fallback) ----------
@@ -122,6 +123,7 @@ async function findCandidates(keywords, exclude) {
   const out = [];
   for (const r of (j && j.data && j.data.results) || []) {
     if (!r.platformId || seen.has(r.platformId)) continue;
+    if (JUNK.test(`${r.title || ""} ${r.caption || ""}`)) continue;
     seen.add(r.platformId);
     out.push({ platformId: r.platformId, handle: r.profileHandle, name: r.profileDisplayName, title: r.title || "", caption: (r.caption || "").slice(0, 160), views: r.viewsCount });
   }
@@ -164,7 +166,7 @@ async function pickRelevant(topic, cands) {
     const j = parseJSON(text);
     if (!j || !Array.isArray(j.pick)) { console.warn("pick: unparsed", text.slice(0, 300)); return cands.slice(0, 10); }
     const idx = [...new Set(j.pick.map(Number).filter((i) => cands[i]))];
-    if (idx.length < 3) {
+    if (!idx.length) {
       const words = topic.toLowerCase().split(/\s+/).filter((w) => w.length > 3).map((w) => w.replace(/(es|s)$/, ""));
       cands.forEach((c, i) => { const t = (c.title + " " + c.caption).toLowerCase(); if (!idx.includes(i) && words.some((w) => t.includes(w))) idx.push(i); });
     }
@@ -223,6 +225,7 @@ async function verifyWithSearchApi(claims, topic) {
 }
 async function verifyClaims(claims, topic) {
   if (TAVILY_KEY) return finishVerify(claims, await verifyWithSearchApi(claims, topic));
+  if (!IS_OPENROUTER) throw new Error("verify: no web search configured (set TAVILY_API_KEY)");
   // Source check: only URLs returned by the web-search tool are allowed.
   const { text: vt, cites } = await llm([{ role: "system", content: "You are a careful fact-checker. Use web search. Only count reliable sources: government, science agencies, universities, peer-reviewed journals, museums, established news or reference publishers, official manufacturer/support docs. Wikipedia, social media, forums and video sites never count. Reply with JSON only." }, {
     role: "user", content: `Check each claim from a short video about "${topic}". Search for each claim separately.
@@ -277,7 +280,9 @@ Return {"relevant": is it about the topic, "unsafe": true if it shows mains elec
   if (x.kind === "relax" || !claims.length) {
     return { status: "done", summary: String(x.summary || raw.title || ""), breakdown, score: { value: null, checked: TODAY(), claims: [] } };
   }
-  const out = await verifyClaims(claims, topic);
+  let out;
+  try { out = await verifyClaims(claims, topic); }
+  catch (e) { console.warn("verify", v.embedId, e.message); return { status: "unchecked", summary: String(x.summary || raw.title || ""), breakdown }; }
   const sup = out.filter((c) => c.status === "supported").length, part = out.filter((c) => c.status === "partly").length;
   const value = Math.round(((sup + 0.5 * part) / out.length) * 100);
   if (out.some((c) => c.status === "contradicted")) return { status: "hidden", reason: "contradicted" };
@@ -438,7 +443,10 @@ async function factCheck({ url, uid }, ip) {
   let out = [];
   if (claims.length) {
     try { out = await verifyClaims(claims, String(x.topic || base.title)); }
-    catch (e) { console.warn("fc verify", e.message); return [502, { error: "We couldn't reach our sources right now. Try again in a minute.", ...base }]; }
+    catch (e) {
+      console.warn("fc verify", e.message);
+      return [200, { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), verdict: { label: "Not fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: claims.map((text) => ({ text, status: "unchecked", sources: [], note: "" })) }, note: "We listed the claims but couldn't check them against sources right now.", uncached: true, remaining: quota.remaining }];
+    }
   }
   const sup = out.filter((c) => c.status === "supported").length, part = out.filter((c) => c.status === "partly").length;
   const value = out.length ? Math.round(((sup + 0.5 * part) / out.length) * 100) : null;

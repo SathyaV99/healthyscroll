@@ -350,7 +350,7 @@
 
   // ---------- breakdown & source score (separate screen; pauses the video, returns to the same place) ----------
   let detailCtx = null;
-  const STATUS = { supported: "Supported", partly: "Partly supported", unsupported: "Unsupported", contradicted: "Contradicted" };
+  const STATUS = { supported: "Supported", partly: "Partly supported", unsupported: "Unsupported", contradicted: "Contradicted", unchecked: "Not checked" };
   const srcLink = (x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>`;
   function itemLI(x) {
     if (typeof x === "string") return `<li>${esc(x)}</li>`;
@@ -760,8 +760,8 @@
       const r = await fetch(API + "/factcheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, uid: uid() }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.verdict) { fcStatus(`<p>${esc(d.message || d.error || "Fact check failed.")}</p>`); return; }
-      const rec = { ...d, src: url, t: Date.now() };
-      delete rec.remaining; delete rec.cached;
+      const rec = { ...d, src: d.uncached ? "" : url, t: Date.now() };
+      delete rec.remaining; delete rec.cached; delete rec.uncached;
       saveArr(LS.checks, [rec, ...checks().filter((c) => !(c.platform === d.platform && c.id === d.id))].slice(0, 30));
       showCheck(rec);
       renderChecks();
