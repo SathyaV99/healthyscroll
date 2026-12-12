@@ -307,3 +307,4 @@ html,body{background:radial-gradient(1100px 600px at 50% -15%,rgba(255,45,70,.16
   .nav::before{content:"Healthy Scroll";display:flex;align-items:center;min-height:40px;padding-left:52px;margin:0 0 18px;background:url(icons/logo-128.png) 10px center/36px no-repeat;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text)}
   .nav button[aria-current=page]{background:rgba(255,77,94,.1)}
 }
+@media (min-width:900px){.nav::before{white-space:nowrap;font-size:20px;padding-left:50px}}
