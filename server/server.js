@@ -466,7 +466,7 @@ function send(res, code, obj, origin) {
 const server = http.createServer(async (req, res) => {
   const origin = (req.headers.origin || "").replace(/\/$/, "");
   const url = new URL(req.url, "http://x");
-  if (url.pathname === "/" || url.pathname === "/healthz") return send(res, 200, { ok: true });
+  if (url.pathname === "/" || url.pathname === "/healthz") return send(res, 200, { ok: true, oriane: !!ORIANE_KEY, llm: !!LLM_KEY, model: LLM_KEY ? MODEL : null, search: TAVILY_KEY ? "tavily" : IS_OPENROUTER && LLM_KEY ? "openrouter" : "none" });
   if (!ORIGINS.includes(origin)) return send(res, 403, { error: "Origin not allowed" });
   if (req.method === "OPTIONS") return send(res, 204, {}, origin);
   const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
