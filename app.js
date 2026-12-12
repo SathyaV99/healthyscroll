@@ -384,7 +384,7 @@
     const q = qaOf(v), act = actualOf((v.score || {}).claims);
     const row = (ico, k, val) => `<div class="qa-row${val === NS ? " ns" : ""}"><span class="qa-ico">${ico}</span><div><h4>${k}</h4><p>${esc(val || NS)}</p></div></div>`;
     return `<section class="qa"><h3 class="qa-title">Quick answers</h3>
-      ${row("?", "What is it?", q.what)}${row("⏱", "When?", q.when)}${row("💡", "Why?", q.why)}${row("⚙", "How?", q.how)}
+      ${row("?", "What is it?", q.what)}${row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', "When?", q.when)}${row("!", "Why?", q.why)}${row("⚙", "How?", q.how)}
       <div class="qa-pair">${row("▶", "What the video says", q.says)}
       <div class="qa-row actual${act.same ? " same" : ""}"><span class="qa-ico">✓</span><div><h4>What's actually true</h4><p>${esc(act.text)}</p>${act.items ? `<ul>${act.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div></div>
     </section>`;
