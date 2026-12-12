@@ -832,9 +832,11 @@
         ${r.note ? `<p class="muted small">${esc(r.note)}</p>` : ""}
       </div>
       <div class="fc-player ${esc(r.platform)}">${fcEmbed(r)}</div>
+      ${r.platform !== "youtube" ? `<p class="fc-open muted small">Video not playing? <a href="${esc(r.url)}" target="_blank" rel="noopener">Open on ${PLAT[r.platform] || "the app"}</a></p>` : ""}
       <div class="fc-body">
         ${claims.length ? `<section class="d-sec"><h3>Every claim, checked against web sources</h3><p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly · ${n("unsupported")} unsupported · ${n("contradicted")} contradicted · Checked ${esc(sc.checked || "")}${r.basis === "caption" ? " · from the caption (no speech found)" : ""}</p>${claims.map(claimHTML).join("")}</section>`
-          : `<section class="d-sec"><h3>No checkable claims found</h3><p class="muted">We couldn't find factual claims in this video's speech, captions or on-screen text${r.verdict.tone === "none" ? ", or the web check didn't finish" : ""}.</p></section>`}
+          : r.basis === "none" ? `<section class="d-sec"><h3>Can't be fact-checked</h3><p class="muted">This video has no speech we could transcribe, so there's nothing to check. We only check what a video actually says.</p></section>`
+          : `<section class="d-sec"><h3>No checkable claims found</h3><p class="muted">We couldn't find factual claims in what this video says${r.verdict.tone === "none" ? ", or the web check didn't finish" : ""}.</p></section>`}
         ${claims.length || r.web || r.qa ? qaHTML(r) : ""}
         <button class="ghost wide" data-recheck="${esc(r.url || r.src || "")}">Check again</button>
         <section class="d-sec how"><h3>How this works</h3><ul>

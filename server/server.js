@@ -414,16 +414,28 @@ function parseLink(u) {
   }
   if (h === "youtu.be" && (m = url.pathname.match(/^\/([\w-]{11})/))) return { platform: "youtube", id: m[1] };
   if (h === "tiktok.com") {
-    if ((m = url.pathname.match(/\/(?:video|photo)\/(\d{8,25})/))) return { platform: "tiktok", id: m[1] };
+    if ((m = url.pathname.match(/\/(?:video|photo|v)\/(\d{8,25})/))) return { platform: "tiktok", id: m[1] };
     return { platform: "tiktok", short: url.href };
   }
+  if (h === "instagram.com" && /^\/share\//.test(url.pathname)) return { platform: "instagram", short: url.href };
   if (h === "instagram.com" && (m = url.pathname.match(/^\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([\w-]{5,})/))) return { platform: "instagram", id: m[1] };
   return null;
 }
 async function resolveShort(u) {
-  const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 10000);
-  try { const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: { "User-Agent": "Mozilla/5.0" } }); return parseLink(r.url); }
-  finally { clearTimeout(t); }
+  const plat = /instagram/.test(u) ? "instagram" : "tiktok";
+  for (const ua of ["Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", "facebookexternalhit/1.1"]) {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 10000);
+    try {
+      const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: { "User-Agent": ua } });
+      const got = parseLink(r.url);
+      if (got && got.id) return got;
+      const html = (await r.text()).slice(0, 400000);
+      const m = plat === "tiktok" ? html.match(/\/video\/(\d{15,25})/) : html.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([\w-]{6,})/);
+      if (m) return { platform: plat, id: m[1] };
+    } catch (e) { console.warn("resolve", e.message); }
+    finally { clearTimeout(t); }
+  }
+  return { platform: plat, unresolved: true };
 }
 const rows = (j) => (j && j.data && (j.data.results || j.data.contents || (Array.isArray(j.data) ? j.data : null))) || [];
 async function getContent(ref) {
@@ -449,10 +461,11 @@ async function factCheck({ url, uid, purpose }, ip) {
   const qk = purpose === "bd" ? "bd" : "fc";
   let ref = parseLink(url);
   if (ref && ref.short) ref = await resolveShort(ref.short).catch(() => null);
+  if (ref && ref.unresolved) return [400, { error: `We couldn't open that ${ref.platform === "tiktok" ? "TikTok" : "Instagram"} share link. Open the video, tap Share → Copy link, or copy the full link from a browser, and paste it again.` }];
   if (!ref || !ref.id) return [400, { error: "Paste a link to a YouTube, TikTok or Instagram video." }];
   const key = `fc:${ref.platform}:${ref.id}`;
   const hit = cache[key];
-  if (hit && Date.now() - hit.at < CACHE_TTL) return [200, { ...hit.result, cached: true, remaining: remaining(uid, qk) }];
+  if (hit && hit.result.basis !== "caption" && Date.now() - hit.at < CACHE_TTL) return [200, { ...hit.result, cached: true, remaining: remaining(uid, qk) }];
   if (!LLM_KEY) return [503, { error: "Fact check isn't configured yet." }];
   const quota = takeQuota(uid, ip, qk);
   if (!quota.ok) return [429, { error: "limit", message: quota.message }];
@@ -461,8 +474,8 @@ async function factCheck({ url, uid, purpose }, ip) {
   const media = (raw.media || [])[0] || {};
   const transcript = (media.transcript || "").slice(0, 7000);
   const onscreen = (media.onScreenText || []).map((t) => (typeof t === "string" ? t : t.text || "")).filter(Boolean).join(" | ").slice(0, 1500);
-  const base = { platform: ref.platform, id: ref.id, url: CANON[ref.platform](raw, ref.id), title: raw.title || (raw.caption || "").slice(0, 90), creator: raw.profileDisplayName || raw.profileHandle || "", handle: raw.profileHandle || "", checked: TODAY(), basis: transcript ? "transcript" : "caption" };
-  if (!transcript && !(raw.caption || "").trim() && !onscreen) return [200, { ...base, summary: "", verdict: { label: "Can't check", tone: "none" }, score: { value: null, checked: TODAY(), claims: [] }, note: "This video has no speech, captions or on-screen text we could read.", remaining: quota.remaining }];
+  const base = { platform: ref.platform, id: ref.id, url: CANON[ref.platform](raw, ref.id), title: raw.title || (raw.caption || "").slice(0, 90), creator: raw.profileDisplayName || raw.profileHandle || "", handle: raw.profileHandle || "", checked: TODAY(), basis: "transcript" };
+  if (transcript.trim().length < 40) return [200, { ...base, basis: "none", summary: String(raw.caption || "").slice(0, 200), verdict: { label: "Can't be fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: [] }, note: "This video has no speech we could transcribe, so its claims can't be checked. We only fact-check what a video actually says.", remaining: quota.remaining }];
   const { text } = await llm([{ role: "system", content: "You list the factual claims a short social video makes, strictly from its transcript, caption and on-screen text. Never add claims that are not there. Reply with JSON only." }, {
     role: "user", content: `Title: ${raw.title || ""}\nCaption: ${(raw.caption || "").slice(0, 800)}\nOn-screen text: ${onscreen || "(none)"}\nTranscript: ${transcript || "(none)"}\n\nReturn {"topic": 2-5 word topic, "summary": one neutral sentence on what the video says, "qa": {"what": what this is, "when": when or where it happens, "why": why it happens or matters, "how": how it works or is done, "says": what the video says} (each 1 short sentence in simple words a 12-year-old understands; write "Not shown in video" when the video and common knowledge don't say; never invent), "claims": up to 6 checkable factual claims, each a self-contained sentence (skip opinions, jokes, promos and personal stories; [] if none)}` }], { maxTokens: 1300 });
   const x = parseJSON(text) || {};
