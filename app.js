@@ -144,26 +144,68 @@
       keys.forEach((k) => (all ? selected.delete(k) : selected.add(k)));
       renderPicker();
     }));
+    renderCustom();
     updateFoot();
   }
+  const CT = "t:";
+  const customVids = (t) => t.videos.filter((v) => v.status !== "removed");
+  function renderCustom() {
+    const sv = load(LS.videos), sf = load(LS.facts);
+    const a = topics();
+    $("ccTopics").innerHTML = a.length ? `<p class="muted small">Your topics · tap to mix them in</p><div class="topics">${a.map((t) => {
+      const n = customVids(t).filter((v) => !sv.has(v.id) && !(v.fact && sf.has(v.fact.id))).length;
+      return `<button class="chip custom" data-t="${esc(t.key)}" aria-pressed="${selected.has(CT + t.key)}"><span class="lbl">${esc(t.title)}</span><span class="n">${n ? n + " new" : "All watched"}</span></button>`;
+    }).join("")}</div>` : "";
+    $("ccTopics").querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
+      const k = CT + b.dataset.t;
+      selected.has(k) ? selected.delete(k) : selected.add(k);
+      renderPicker();
+    }));
+    renderCCSuggest();
+  }
+  function renderCCSuggest() {
+    const have = new Set(topics().map((t) => t.key));
+    const list = suggestions($("ccInput").value).filter((x) => !have.has(topicKey(x.t))).slice(0, 6);
+    $("ccSuggest").innerHTML = list.map((x) => `<button type="button" class="sug" data-t="${esc(x.t)}">${esc(x.t)}${x.hint ? `<small>${esc(x.hint)}</small>` : ""}</button>`).join("");
+    $("ccSuggest").querySelectorAll(".sug").forEach((b) => (b.onclick = () => addCustom(b.dataset.t)));
+  }
+  function ccStatus(html) { $("ccStatus").hidden = !html; $("ccStatus").innerHTML = html || ""; }
+  function addCustom(q) {
+    q = String(q || "").trim();
+    if (q.length < 2) return;
+    $("ccInput").value = "";
+    const have = topics().find((t) => t.key === topicKey(q) || topicKey(t.original || "") === topicKey(q));
+    if (have) { selected.add(CT + have.key); ccStatus(`<p>Added <b>${esc(have.title)}</b> from your saved topics.</p>`); renderPicker(); return; }
+    search(q, { picker: true });
+  }
+  $("ccInput").addEventListener("input", renderCCSuggest);
+  $("ccForm").onsubmit = (e) => { e.preventDefault(); $("ccInput").blur(); addCustom($("ccInput").value); };
   function updateFoot() {
     const total = present().length;
+    const builtIn = [...selected].filter((k) => !k.startsWith(CT)).length;
     $("selCount").textContent = `${selected.size} selected`;
     $("startBtn").disabled = selected.size === 0;
-    $("allBtn").textContent = selected.size === total ? "Clear all" : "Select all";
+    $("allBtn").textContent = builtIn === total ? "Clear all" : "Select all";
   }
   $("allBtn").onclick = () => {
     const keys = present().map((i) => i.key);
-    selected = selected.size === keys.length ? new Set() : new Set(keys);
+    const custom = [...selected].filter((k) => k.startsWith(CT));
+    const all = keys.every((k) => selected.has(k));
+    selected = new Set(all ? custom : [...custom, ...keys]);
     renderPicker();
   };
-  $("surpriseBtn").onclick = () => { selected = new Set(present().map((i) => i.key)); startFeed(); };
+  $("surpriseBtn").onclick = () => { selected = new Set([...[...selected].filter((k) => k.startsWith(CT)), ...present().map((i) => i.key)]); startFeed(); };
 
   // ---------- feed (never repeats: built only from unseen videos/facts) ----------
   function buildQueue() {
     const seenFacts = new Set(), seenVids = new Set();
     const by = {};
     unseen().filter((v) => selected.has(v.interest)).forEach((v) => (by[v.interest] ||= []).push(v));
+    const sv = load(LS.videos), sf = load(LS.facts);
+    topics().filter((t) => selected.has(CT + t.key)).forEach((t) => {
+      registerVideos(t.videos);
+      customVids(t).filter((v) => !sv.has(v.id) && !(v.fact && sf.has(v.fact.id))).forEach((v) => (by[CT + t.key] ||= []).push(v));
+    });
     const out = [];
     let last = null;
     for (;;) {
@@ -648,31 +690,37 @@
   let busy = false;
   async function search(q, opts = {}) {
     q = String(q || "").trim();
+    const say = opts.picker ? ccStatus : status;
     if (q.length < 2 || busy) return;
-    if (!API) { status(`<p>Explore isn't connected yet.${OK_NOTE}</p>`); return; }
-    busy = true; $("exGo").disabled = true;
-    status(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
+    if (!API) { say(`<p>Explore isn't connected yet.${OK_NOTE}</p>`); return; }
+    busy = true; $("exGo").disabled = $("ccGo").disabled = true;
+    say(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
     try {
-      if (!(await wake())) throw new Error("The Explore server isn't responding right now.");
-      status(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
+      if (!(await wake(say))) throw new Error("The Explore server isn't responding right now.");
+      say(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
       const r = await fetch(API + "/explore", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, uid: uid(), exclude: excludeIds(), more: !!opts.more, exact: !!opts.exact }) });
       const d = await r.json().catch(() => ({}));
-      if (d.blocked) { status(`<p>${esc(d.message)}</p>`); return; }
-      if (!r.ok) { status(`<p>${esc(d.message || d.error || "Search failed.")}${OK_NOTE}</p>`); return; }
+      if (d.blocked) { say(`<p>${esc(d.message)}</p>`); return; }
+      if (!r.ok) { say(`<p>${esc(d.message || d.error || "Search failed.")}${OK_NOTE}</p>`); return; }
       const query = d.query;
       const changed = query.simple.toLowerCase() !== query.original.toLowerCase();
       const head = `<p>Searching for: <b>${esc(query.simple)}</b>${changed ? ` <span class="muted">· you typed "${esc(query.original)}"</span> <button type="button" class="link-btn" id="exExact">Use my words</button>` : ""}</p>`;
-      if (!d.videos.length) { status(head + `<p>No new videos found for this topic.</p>` + broaderHTML(d.broader)); bindStatus(query); return; }
+      if (!d.videos.length) { say(head + `<p>No new videos found for this topic.</p>` + broaderHTML(d.broader)); if (opts.picker) $("ccStatus").querySelectorAll(".sug").forEach((b) => (b.onclick = () => addCustom(b.dataset.t))); else bindStatus(query); return; }
       const key = opts.topicKey || topicKey(query.simple);
       upsertTopic(key, query, d.videos);
-      status(head + `<p class="muted small ex-count">${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : " · checking facts one by one"}${d.cached ? " · saved search" : ""}${d.remaining != null ? ` · ${d.remaining} new topic${d.remaining === 1 ? "" : "s"} left today` : ""}</p>`);
-      bindStatus(query);
-      openTopic(key, d.videos.map((v) => v.id), d.broader);
+      say(head + `<p class="muted small ex-count">${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : " · checking facts one by one"}${d.cached ? " · saved search" : ""}${d.remaining != null ? ` · ${d.remaining} new topic${d.remaining === 1 ? "" : "s"} left today` : ""}</p>`);
+      if (opts.picker) {
+        selected.add(CT + key); saveArr(LS.interests, [...selected]); renderPicker();
+        say(`<p>Added <b>${esc(query.simple)}</b>: ${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : ", checking facts one by one"}. It's mixed into your feed.</p>`);
+      } else {
+        bindStatus(query);
+        openTopic(key, d.videos.map((v) => v.id), d.broader);
+      }
       if (!d.done && d.jobId) poll(d.jobId, key, d.broader);
       else if (d.videos.length < 3) fewResults(d.broader);
     } catch (e) {
-      status(`<p>${esc(e.message || "Search failed.")}${OK_NOTE}</p>`);
-    } finally { busy = false; $("exGo").disabled = false; renderTopics(); }
+      say(`<p>${esc(e.message || "Search failed.")}${OK_NOTE}</p>`);
+    } finally { busy = false; $("exGo").disabled = $("ccGo").disabled = false; renderTopics(); if (tab === "topics") renderCustom(); }
   }
   function bindStatus(query) {
     const b = $("exExact");
@@ -724,6 +772,7 @@
       });
     }
     if (tab === "explore" || tab === "mytopics") renderTopics();
+    if (tab === "topics") renderCustom();
   }
 
   let exQueue = [], exCur = null, exTopic = null, exIO;

@@ -26,8 +26,21 @@
       <h1 id="brand" class="brand"><img class="logo" src="icons/logo-128.png" alt="">Healthy Scroll</h1>
       <p class="sub">Swap doom scrolling for 30-second lessons. Every fact is checked. Mix any topics into one feed.</p>
     </header>
-    <div class="row-between"><span id="selCount" class="muted small">0 selected</span><button id="allBtn" class="link-btn">Select all</button></div>
-    <div id="chips" class="groups" role="group" aria-label="Interests"></div>
+    <div class="picker-scroll">
+      <section class="custom-card" aria-labelledby="ccH">
+        <div class="cc-head"><h3 id="ccH">Custom</h3><p class="muted small">Learn anything. Type a topic and we'll find short, fact-checked videos for it.</p></div>
+        <form id="ccForm" class="search" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <input id="ccInput" type="search" enterkeyhint="search" maxlength="80" placeholder="Try &quot;black holes&quot; or &quot;fix a faucet&quot;" aria-label="Custom topic">
+          <button id="ccGo" class="primary" type="submit">Add</button>
+        </form>
+        <div id="ccSuggest" class="suggest" aria-label="Suggestions"></div>
+        <div id="ccStatus" class="ex-status" aria-live="polite" hidden></div>
+        <div id="ccTopics" class="cc-topics" role="group" aria-label="Your custom topics"></div>
+      </section>
+      <div class="row-between"><span id="selCount" class="muted small">0 selected</span><button id="allBtn" class="link-btn">Select all</button></div>
+      <div id="chips" class="groups" role="group" aria-label="Interests"></div>
+    </div>
     <footer class="picker-foot"><button id="surpriseBtn" class="ghost">Surprise me</button><button id="startBtn" class="primary" disabled>Start scrolling</button></footer>
   </section>
 
