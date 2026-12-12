@@ -373,6 +373,7 @@
         (sec.text ? `<p>${esc(sec.text)}</p>` : "") +
         (sec.items && sec.items.length ? (sec.ordered ? `<ol>${sec.items.map(itemLI).join("")}</ol>` : `<ul>${sec.items.map(itemLI).join("")}</ul>`) : "") +
         `</section>`).join("") +
+      (v.url ? `<button class="bd-btn" data-fcv="${esc(v.id)}">Check this video against web sources</button>` : "") +
       `<p class="d-note">Built from the video's transcript and on-screen text. "Not shown in video" means the video doesn't say. Items marked "From source" were added from the linked source.</p>`;
   }
   function scoreHTML(v) {
@@ -401,6 +402,15 @@
     $("detailBody").scrollTop = 0;
     $("detailScreen").hidden = false;
   }
+  $("detailBody").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fcv]");
+    if (!b) return;
+    const v = BYID[b.dataset.fcv];
+    if (!v) return;
+    closeDetail(false);
+    go("factcheck");
+    runFactCheck(v.url);
+  });
   function closeDetail(resume = true) {
     if ($("detailScreen").hidden) return;
     $("detailScreen").hidden = true;
