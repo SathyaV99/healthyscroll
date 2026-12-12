@@ -2,18 +2,18 @@
   "generated_at": "2026-12-12",
   "videos": [
     {
-      "id": "tiktok:6718335390845095173",
-      "interest": "animals",
-      "platform": "tiktok",
-      "embedId": "6718335390845095173",
-      "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-      "creator": "@scout2015",
-      "title": "Embed proof (TikTok docs sample)",
+      "id": "youtube:0uWzj4AiiZ8",
+      "interest": "space",
+      "platform": "youtube",
+      "embedId": "0uWzj4AiiZ8",
+      "url": "https://www.youtube.com/shorts/0uWzj4AiiZ8",
+      "creator": "NASA",
+      "title": "Artemis II Astronauts' First Look at Their Lunar Spacecraft",
       "fact": {
-        "id": "proof-tiktok",
-        "text": "Embed proof: this is TikTok's official player sample. Real verified videos replace it next.",
-        "source_url": "https://developers.tiktok.com/doc/embed-player",
-        "source_name": "TikTok for Developers"
+        "id": "proof-youtube",
+        "text": "Embed proof: official YouTube player. Verified facts replace this next.",
+        "source_url": "https://developers.google.com/youtube/iframe_api_reference",
+        "source_name": "YouTube IFrame API"
       }
     }
   ]
