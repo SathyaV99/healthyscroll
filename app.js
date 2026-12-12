@@ -833,9 +833,10 @@
       </div>
       <div class="fc-player ${esc(r.platform)}">${fcEmbed(r)}</div>
       <div class="fc-body">
-        ${claims.length ? qaHTML(r) : ""}
-        ${claims.length ? `<p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly · ${n("unsupported")} unsupported · ${n("contradicted")} contradicted · Checked ${esc(sc.checked || "")}${r.basis === "caption" ? " · from the caption (no speech found)" : ""}</p>
-        <section class="d-sec"><h3>Every claim, checked</h3>${claims.map(claimHTML).join("")}</section>` : ""}
+        ${claims.length ? `<section class="d-sec"><h3>Every claim, checked against web sources</h3><p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly · ${n("unsupported")} unsupported · ${n("contradicted")} contradicted · Checked ${esc(sc.checked || "")}${r.basis === "caption" ? " · from the caption (no speech found)" : ""}</p>${claims.map(claimHTML).join("")}</section>`
+          : `<section class="d-sec"><h3>No checkable claims found</h3><p class="muted">We couldn't find factual claims in this video's speech, captions or on-screen text${r.verdict.tone === "none" ? ", or the web check didn't finish" : ""}.</p></section>`}
+        ${claims.length || r.web || r.qa ? qaHTML(r) : ""}
+        <button class="ghost wide" data-recheck="${esc(r.url || r.src || "")}">Check again</button>
         <section class="d-sec how"><h3>How this works</h3><ul>
           <li><b>Supported</b>: 2+ independent reliable sources, or 1 primary source.</li>
           <li><b>Partly supported</b>: 1 secondary source, or true with caveats.</li>
@@ -859,14 +860,14 @@
     $("fcRecent").querySelectorAll("[data-fc]").forEach((b) => (b.onclick = () => showCheck(checks()[+b.dataset.fc])));
   }
   let fcBusy = false;
-  async function runFactCheck(input) {
+  async function runFactCheck(input, force) {
     let url = String(input || "").trim();
     const m = url.match(/https?:\/\/\S+/);
     if (m) url = m[0];
     if (!/^https?:\/\//i.test(url)) { fcStatus(`<p>Paste a full link that starts with https://</p>`); return; }
     if (!/(youtube\.com|youtu\.be|tiktok\.com|instagram\.com)/i.test(url)) { fcStatus(`<p>Only YouTube, TikTok and Instagram links work for now.</p>`); return; }
     $("fcInput").value = url;
-    const prior = checks().find((c) => c.src === url);
+    const prior = !force && checks().find((c) => c.src === url && c.verdict && c.verdict.tone !== "none" && ((c.score || {}).claims || []).length);
     if (prior) { showCheck(prior); return; }
     if (!API) { fcStatus(`<p>Fact check isn't connected yet.${OK_NOTE}</p>`); return; }
     if (fcBusy) return;
@@ -891,6 +892,7 @@
       fcStatus(`<p>${esc(e.message || "Fact check failed.")}${OK_NOTE}</p>`);
     } finally { timers.forEach(clearTimeout); fcBusy = false; $("fcGo").disabled = false; }
   }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-recheck]"); if (b && b.dataset.recheck) runFactCheck(b.dataset.recheck, true); });
   $("fcForm").onsubmit = (e) => { e.preventDefault(); $("fcInput").blur(); runFactCheck($("fcInput").value); };
   $("fcPaste").onclick = async () => {
     try { const t = await navigator.clipboard.readText(); if (t) { $("fcInput").value = t; runFactCheck(t); } }
