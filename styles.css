@@ -282,3 +282,12 @@ h1,h2,h3,.brand{letter-spacing:-.025em}
   .info .meta{margin-bottom:14px}
   .bd-btn{margin-top:18px;padding:16px}
 }
+.sheet{background:var(--solid);border:1px solid var(--border)}
+.sheet.install{text-align:left}
+.i-ico{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:14px;box-shadow:0 10px 30px -10px rgba(139,124,255,.8)}
+.i-steps{margin:12px 0 0 0;padding-left:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.i-steps:empty{display:none}
+.i-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:15px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
+.i-steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#0b0b14;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.i-share{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:6px;background:rgba(94,200,255,.18);color:#5ec8ff;font-size:12px}
+.modal .sheet{z-index:21}

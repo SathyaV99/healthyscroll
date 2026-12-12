@@ -806,8 +806,41 @@
 
   // ---------- PWA ----------
   let deferred;
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; $("installBtn").hidden = false; });
-  $("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").hidden = true; };
+  const UA = navigator.userAgent;
+  const IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const PHONE = IOS || /Android|Mobi/i.test(UA);
+  const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const LATER = "hs_install_later";
+  function installSheet(force) {
+    if (STANDALONE || (!force && (!PHONE || +localStorage.getItem(LATER) > Date.now() - 3 * 864e5))) return;
+    const steps = $("installSteps"), go = $("installGo");
+    if (deferred) {
+      $("installText").textContent = "Install it like an app: full screen, one tap from your home screen, and your saved topics work offline.";
+      steps.innerHTML = ""; go.textContent = "Install app";
+    } else if (IOS) {
+      const safari = !/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV/i.test(UA);
+      $("installText").textContent = safari ? "Add it to your Home Screen in 3 taps:" : "Open this page in Safari first, then:";
+      steps.innerHTML = `<li>Tap <b>Share</b> <span class="i-share" aria-hidden="true">⬆︎</span> in the toolbar</li><li>Scroll and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li>`;
+      go.textContent = "Got it";
+    } else {
+      $("installText").textContent = "Add it to your home screen:";
+      steps.innerHTML = `<li>Tap the browser menu <b>⋮</b></li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li>`;
+      go.textContent = "Got it";
+    }
+    $("installSheet").hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); deferred = e; $("installBtn").hidden = false;
+    if (!$("installSheet").hidden) installSheet(true);
+  });
+  $("installBtn").onclick = async () => { if (!deferred) return installSheet(true); deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").hidden = true; };
+  $("installGo").onclick = async () => {
+    $("installSheet").hidden = true;
+    if (deferred) { deferred.prompt(); const c = await deferred.userChoice; deferred = null; if (c.outcome !== "accepted") localStorage.setItem(LATER, Date.now()); }
+    else localStorage.setItem(LATER, Date.now());
+  };
+  $("installLater").onclick = () => { $("installSheet").hidden = true; localStorage.setItem(LATER, Date.now()); };
+  setTimeout(() => installSheet(/[?&]install\b/.test(location.search)), 2500);
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
   fetch("videos.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
