@@ -201,7 +201,14 @@
     if (!sc.claims || !sc.claims.length) return `<button class="score none" data-score="${esc(v.id)}">No factual claims</button>`;
     return `<button class="score ${sc.value >= 90 ? "hi" : "mid"}" data-score="${esc(v.id)}">Source score ${sc.value}%</button>`;
   }
-  const slideHTML = (v, i) => `<div class="slide" data-i="${i}"><div class="player"><span class="ph">Loading…</span></div>${infoHTML(v)}</div>`;
+  const HINT = `<button class="swipe-hint" data-next aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/><path d="M7 19l5-5 5 5" opacity=".45"/></svg><span class="m">Swipe up for next</span><span class="d">Scroll for next</span></button>`;
+  const withHint = (html) => html.replace(/<\/div>\s*$/, HINT + "</div>");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-next]");
+    const n = b && b.closest(".slide") && b.closest(".slide").nextElementSibling;
+    if (n) n.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  const slideHTML = (v, i) => `<div class="slide" data-i="${i}"><div class="player"><span class="ph">Loading…</span></div>${withHint(infoHTML(v))}</div>`;
 
   function buildFeed() {
     queue = buildQueue();
@@ -654,7 +661,7 @@
     exTopic = key;
     exQueue = (ids || t.videos.map((v) => v.id)).filter((id) => BYID[id]);
     $("exTitle").textContent = t.title;
-    $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player"><span class="ph">Loading…</span></div>${infoHTML(BYID[id])}</div>`).join("") +
+    $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player"><span class="ph">Loading…</span></div>${withHint(infoHTML(BYID[id]))}</div>`).join("") +
       `<div class="slide done" data-id="__end"><div class="check">&#10003;</div><h2>That's all for "${esc(t.title)}"</h2>
         <p>Saved to My Topics on this device, so you can rewatch it without searching again.</p>
         <button class="primary" id="exMore">Find more</button><div id="exBroader" class="center-col"></div></div>`;
