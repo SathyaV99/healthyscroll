@@ -1,2 +1,2 @@
-// Backend URL for "Explore any topic". On Render this file is rewritten at build time from HS_API_URL.
-window.HS_API_URL = "";
+// Backend URL for Explore and Fact check. Overridden at build time if HS_API_URL is set.
+window.HS_API_URL = "https://healthyscroll-backend-oriane.onrender.com";
