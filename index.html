@@ -3,31 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="description" content="Short videos, one verified fact each.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Healthy Scroll">
 <title>Healthy Scroll</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="app">
-  <section id="picker" class="screen picker" hidden>
-    <header class="picker-head">
+  <section id="topicsScreen" class="screen picker" data-tab="topics" hidden>
+    <header class="head">
       <h1 id="brand" class="brand">Healthy Scroll</h1>
       <p class="sub">Short videos, one verified fact each. Pick what you're into.</p>
     </header>
-    <div id="chips" class="chips" role="group" aria-label="Interests"></div>
-    <footer class="picker-foot">
-      <span id="selCount" class="muted">0 selected</span>
-      <button id="startBtn" class="primary" disabled>Start scrolling</button>
-    </footer>
+    <div class="row-between"><span id="selCount" class="muted small">0 selected</span><button id="allBtn" class="link-btn">Select all</button></div>
+    <div id="chips" class="topics" role="group" aria-label="Interests"></div>
+    <footer class="picker-foot"><button id="startBtn" class="primary wide" disabled>Start scrolling</button></footer>
   </section>
 
-  <section id="feedScreen" class="screen feed-screen" hidden>
+  <section id="feedScreen" class="screen feed-screen" data-tab="feed" hidden>
     <div class="topbar">
-      <button id="backBtn" class="icon-btn back" aria-label="Change interests">&#8249;</button>
-      <button id="muteBtn" class="icon-btn mute" aria-label="Unmute">Sound off</button>
+      <button id="backBtn" class="icon-btn" aria-label="Change topics">Topics</button>
+      <span class="topbar-title">For you</span>
+      <button id="muteBtn" class="icon-btn" aria-label="Unmute">Sound off</button>
     </div>
     <div id="feed" class="feed"></div>
   </section>
+
+  <section id="likedScreen" class="screen list-screen" data-tab="liked" hidden>
+    <header class="list-head"><h2>Liked</h2><p id="likedCount" class="muted small"></p></header>
+    <div id="likedList" class="list"></div>
+  </section>
+
+  <section id="historyScreen" class="screen list-screen" data-tab="history" hidden>
+    <header class="list-head"><h2>Watch history</h2><p id="historyCount" class="muted small"></p></header>
+    <div id="historyList" class="list"></div>
+  </section>
+
+  <section id="appScreen" class="screen list-screen" data-tab="app" hidden>
+    <header class="list-head"><h2>Get the app</h2><p class="muted small">Add Healthy Scroll to your home screen. It opens full screen, like an app.</p></header>
+    <div class="list pad">
+      <button id="installBtn" class="primary wide" hidden>Install app</button>
+      <div class="card">
+        <h3>iPhone (Safari)</h3>
+        <ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+      </div>
+      <div class="card">
+        <h3>Android (Chrome)</h3>
+        <ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>&#8942;</b> menu (top right).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b>.</li></ol>
+      </div>
+      <div class="card">
+        <h3>Your data</h3>
+        <p class="muted small">Likes, history and seen videos stay on this device only.</p>
+        <button id="resetBtn" class="danger">Reset everything</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="playerScreen" class="screen player-screen" hidden>
+    <div class="topbar">
+      <button id="closePlayer" class="icon-btn" aria-label="Close">&#8249; Back</button>
+      <span id="playerTitle" class="topbar-title">Replay</span>
+      <span class="icon-btn ghosted" aria-hidden="true"></span>
+    </div>
+    <div id="playerSlide" class="slide replay"></div>
+  </section>
+
+  <nav id="nav" class="nav" aria-label="Main">
+    <button data-go="feed"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span>For you</span></button>
+    <button data-go="topics"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Topics</span></button>
+    <button data-go="liked"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg><span>Liked</span></button>
+    <button data-go="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>History</span></button>
+    <button data-go="app"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>App</span></button>
+  </nav>
 </main>
 <script src="app.js"></script>
 </body>
