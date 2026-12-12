@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0f">
-<meta name="description" content="Short videos, one verified fact each.">
+<meta name="description" content="Learn something in every scroll: short videos with checked facts, plus a fact checker for Reels, TikToks and Shorts.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +20,7 @@
   <section id="topicsScreen" class="screen picker" data-tab="topics" hidden>
     <header class="head">
       <h1 id="brand" class="brand">Healthy Scroll</h1>
-      <p class="sub">Short videos you can learn from. Mix any topics into one feed.</p>
+      <p class="sub">Swap doom scrolling for 30-second lessons. Every fact is checked. Mix any topics into one feed.</p>
     </header>
     <div class="row-between"><span id="selCount" class="muted small">0 selected</span><button id="allBtn" class="link-btn">Select all</button></div>
     <div id="chips" class="groups" role="group" aria-label="Interests"></div>
@@ -37,13 +37,35 @@
   </section>
 
   <section id="likedScreen" class="screen list-screen" data-tab="liked" hidden>
-    <header class="list-head"><h2>Liked</h2><p id="likedCount" class="muted small"></p></header>
+    <header class="list-head"><h2>Library</h2><div class="seg" role="tablist" aria-label="Library"><button data-seg="liked">Liked</button><button data-seg="history">History</button><button data-seg="mytopics">My Topics</button></div><p id="likedCount" class="muted small"></p></header>
     <div id="likedList" class="list"></div>
   </section>
 
   <section id="historyScreen" class="screen list-screen" data-tab="history" hidden>
-    <header class="list-head"><h2>Watch history</h2><p id="historyCount" class="muted small"></p></header>
+    <header class="list-head"><h2>Library</h2><div class="seg" role="tablist" aria-label="Library"><button data-seg="liked">Liked</button><button data-seg="history">History</button><button data-seg="mytopics">My Topics</button></div><p id="historyCount" class="muted small"></p></header>
     <div id="historyList" class="list"></div>
+  </section>
+
+  <section id="mytopicsScreen" class="screen list-screen" data-tab="mytopics" hidden>
+    <header class="list-head"><h2>Library</h2><div class="seg" role="tablist" aria-label="Library"><button data-seg="liked">Liked</button><button data-seg="history">History</button><button data-seg="mytopics">My Topics</button></div><p class="muted small">Topics you explored, saved on this device.</p></header>
+    <div class="list pad"><div class="my-topics topic-list"></div></div>
+  </section>
+
+  <section id="factScreen" class="screen list-screen" data-tab="factcheck" hidden>
+    <header class="list-head"><h2>Fact check</h2><p class="muted small">Saw a claim in a Reel, TikTok or Short? Paste the link. We list every claim it makes and check each one against reliable sources.</p></header>
+    <div class="list pad">
+      <form id="fcForm" class="search" autocomplete="off" novalidate>
+        <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <input id="fcInput" type="url" inputmode="url" enterkeyhint="go" placeholder="Paste a video link" aria-label="Video link">
+        <button id="fcGo" class="primary" type="submit">Check</button>
+      </form>
+      <div class="row-between"><span class="muted small">YouTube · TikTok · Instagram</span><button id="fcPaste" type="button" class="link-btn">Paste from clipboard</button></div>
+      <div id="fcStatus" class="ex-status" aria-live="polite" hidden></div>
+      <div id="fcResult"></div>
+      <h3 class="sec-label">Recent checks</h3>
+      <div id="fcRecent" class="topic-list"></div>
+      <p class="muted small">Tip: on Android, install the app, then tap Share → Healthy Scroll in YouTube, TikTok or Instagram.</p>
+    </div>
   </section>
 
   <section id="settingsScreen" class="screen list-screen" data-tab="settings" hidden>
@@ -56,7 +78,7 @@
       </div>
       <div class="card">
         <h3>Factory reset</h3>
-        <p class="muted small">Clears seen videos, history, likes and topics, then returns to the start.</p>
+        <p class="muted small">Clears seen videos, history, likes, topics and My Topics, then returns to the start.</p>
         <button id="resetBtn" class="danger">Factory reset</button>
       </div>
       <h3 class="sec-label">Add to Home Screen</h3>
@@ -72,6 +94,21 @@
     </div>
   </section>
 
+  <section id="exploreScreen" class="screen list-screen" data-tab="explore" hidden>
+    <header class="list-head"><h2>Explore any topic</h2><p class="muted small">Search anything. We find short videos and fact-check them for you.</p></header>
+    <div class="list pad">
+      <form id="exForm" class="search" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="exInput" type="search" enterkeyhint="search" maxlength="80" placeholder="Try &quot;thermodynamics&quot; or &quot;octopus&quot;" aria-label="Search any topic">
+        <button id="exGo" class="primary" type="submit">Search</button>
+      </form>
+      <div id="exSuggest" class="suggest" aria-label="Suggestions"></div>
+      <div id="exStatus" class="ex-status" aria-live="polite" hidden></div>
+      <h3 class="sec-label">My Topics</h3>
+      <div id="myTopics" class="my-topics topic-list"></div>
+    </div>
+  </section>
+
   <section id="playerScreen" class="screen player-screen" hidden>
     <div class="topbar">
       <button id="closePlayer" class="icon-btn" aria-label="Close">&#8249; Back</button>
@@ -79,6 +116,15 @@
       <span class="icon-btn ghosted" aria-hidden="true"></span>
     </div>
     <div id="playerSlide" class="slide replay"></div>
+  </section>
+
+  <section id="exFeedScreen" class="screen player-screen" hidden>
+    <div class="topbar">
+      <button id="exBack" class="icon-btn" aria-label="Back to Explore">&#8249; Explore</button>
+      <span id="exTitle" class="topbar-title"></span>
+      <button id="exMute" class="icon-btn" aria-label="Unmute">Sound off</button>
+    </div>
+    <div id="exFeed" class="feed ex-feed"></div>
   </section>
 
   <section id="detailScreen" class="screen detail-screen" hidden>
@@ -97,12 +143,13 @@
 
   <nav id="nav" class="nav" aria-label="Main">
     <button data-go="feed"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span>For you</span></button>
-    <button data-go="topics"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Topics</span></button>
-    <button data-go="liked"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg><span>Liked</span></button>
-    <button data-go="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>History</span></button>
+    <button data-go="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Explore</span></button>
+    <button data-go="factcheck"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.3c0 4.3 3 7.7 7 9 4-1.3 7-4.7 7-9V6.2z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg><span>Fact check</span></button>
+    <button data-go="liked"><svg viewBox="0 0 24 24"><path d="M5 4.5h3.5v15H5z"/><path d="M10.5 4.5H14v15h-3.5z"/><path d="m16 5.4 3.3-.9 3.2 14.5-3.3.8z"/></svg><span>Library</span></button>
     <button data-go="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
   </nav>
 </main>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

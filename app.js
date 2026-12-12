@@ -33,7 +33,7 @@
   const TPL = {
     learn: "Learn breakdown", fix: "Fix & build breakdown", everyday: "Everyday breakdown", hack: "Life hack breakdown", relax: "Relax breakdown",
   };
-  const LS = { videos: "hs_seen_videos", facts: "hs_seen_facts", interests: "hs_interests", likes: "hs_likes", history: "hs_history" };
+  const LS = { videos: "hs_seen_videos", facts: "hs_seen_facts", interests: "hs_interests", likes: "hs_likes", history: "hs_history", topics: "hs_topics", uid: "hs_uid", checks: "hs_checks" };
   const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>';
   const CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 
@@ -85,10 +85,11 @@
   }
 
   // ---------- navigation ----------
-  const SCREEN = { feed: "feedScreen", topics: "topicsScreen", liked: "likedScreen", history: "historyScreen", settings: "settingsScreen" };
+  const SCREEN = { feed: "feedScreen", topics: "topicsScreen", liked: "likedScreen", history: "historyScreen", settings: "settingsScreen", explore: "exploreScreen", mytopics: "mytopicsScreen", factcheck: "factScreen" };
   function go(t) {
     closeDetail(false);
     closePlayer();
+    closeExFeed();
     if (t === "feed" && !feedBuilt) {
       if (selected.size === 0) t = "topics";
       else buildFeed();
@@ -96,13 +97,19 @@
     if (tab === "feed" && t !== "feed") pauseAll();
     tab = t;
     Object.entries(SCREEN).forEach(([k, id]) => ($(id).hidden = k !== t));
-    document.querySelectorAll("#nav button").forEach((b) => (b.dataset.go === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    const navKey = ["liked", "history", "mytopics"].includes(t) ? "liked" : t === "topics" ? "feed" : t;
+    document.querySelectorAll("#nav button").forEach((b) => (b.dataset.go === navKey ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    document.querySelectorAll("[data-seg]").forEach((b) => b.setAttribute("aria-selected", b.dataset.seg === t));
     if (t === "topics") renderPicker();
     if (t === "liked") renderLiked();
     if (t === "history") renderHistory();
+    if (t === "explore") renderExplore();
+    if (t === "mytopics") renderTopics();
+    if (t === "factcheck") renderFactCheck();
     if (t === "feed") { const s = slideEl(current); s && s.querySelector("iframe") && play(s); }
   }
   document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => go(b.dataset.go)));
+  document.querySelectorAll("[data-seg]").forEach((b) => (b.onclick = () => go(b.dataset.seg)));
 
   // ---------- topics (grouped) ----------
   const present = () => INTERESTS.filter((i) => ALL.some((v) => v.interest === i.key));
@@ -187,6 +194,8 @@
       </div>`;
   }
   function scoreBtn(v) {
+    if (v.status === "checking") return `<span class="score pending">Checking…</span>`;
+    if (v.status === "unchecked") return `<span class="score none">Not fact-checked</span>`;
     const sc = v.score;
     if (!sc) return "<span></span>";
     if (!sc.claims || !sc.claims.length) return `<button class="score none" data-score="${esc(v.id)}">No factual claims</button>`;
@@ -266,13 +275,14 @@
   function play(s) { send(s, "play"); send(s, muted ? "mute" : "unmute"); }
   function pause(s) { send(s, "pause"); }
   function pauseAll() { $("feed").querySelectorAll(".slide").forEach((s) => s.querySelector("iframe") && pause(s)); }
-  $("muteBtn").onclick = () => {
+  function toggleMute() {
     muted = !muted;
-    $("muteBtn").textContent = muted ? "Sound off" : "Sound on";
-    $("muteBtn").setAttribute("aria-label", muted ? "Unmute" : "Mute");
-    const s = slideEl(current);
+    ["muteBtn", "exMute"].forEach((id) => { $(id).textContent = muted ? "Sound off" : "Sound on"; $(id).setAttribute("aria-label", muted ? "Unmute" : "Mute"); });
+    const s = !$("exFeedScreen").hidden ? exSlide(exCur) : slideEl(current);
     s && send(s, muted ? "mute" : "unmute");
-  };
+  }
+  $("muteBtn").onclick = toggleMute;
+  $("exMute").onclick = toggleMute;
   $("backBtn").onclick = () => go("topics");
   $("startBtn").onclick = startFeed;
 
@@ -370,7 +380,7 @@
         <p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly supported · ${n("unsupported")} unsupported · Checked ${esc(sc.checked || "")}</p></div>
       <section class="d-sec"><h3>Claims in this video</h3>${claims.map((c) => `<div class="claim"><span class="pill ${c.status}">${STATUS[c.status] || c.status}</span><p>${esc(c.text)}</p>${c.note ? `<p class="muted small">${esc(c.note)}</p>` : ""}<div class="links">${(c.sources || []).map(srcLink).join("")}</div></div>`).join("")}</section>${howto}`;
   }
-  function activeSlide() { return !$("playerScreen").hidden ? $("playerSlide") : slideEl(current); }
+  function activeSlide() { return !$("playerScreen").hidden ? $("playerSlide") : !$("exFeedScreen").hidden ? exSlide(exCur) : slideEl(current); }
   function openDetail(kind, id) {
     const v = BYID[id];
     if (!v) return;
@@ -419,7 +429,7 @@
     if (await ask("Watch again?", "Clears seen videos and facts so the feed shows them again. Your likes and history stay.", "Watch again")) watchAgain();
   }
   async function factoryReset() {
-    if (!(await ask("Factory reset?", "Clears seen videos, history, likes and topics, then returns to the start.", "Reset everything", true))) return;
+    if (!(await ask("Factory reset?", "Clears seen videos, history, likes, topics and My Topics, then returns to the start.", "Reset everything", true))) return;
     clearAll();
     selected = new Set(); queue = []; feedBuilt = false; current = -1;
     $("feed").innerHTML = "";
@@ -431,6 +441,349 @@
   $("brand").onclick = () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => (taps = 0), 600); if (taps >= 3) { taps = 0; factoryReset(); } };
   if (new URLSearchParams(location.search).has("reset")) { clearAll(); selected = new Set(); history.replaceState(null, "", location.pathname); }
 
+  // ---------- Explore any topic (backend optional: curated feed and saved topics work without it) ----------
+  const API = String(window.HS_API_URL || "").replace(/\/$/, "");
+  const SIMPLER = {
+    thermodynamics: "how heat works", "quantum physics": "how tiny particles behave", "quantum mechanics": "how tiny particles behave",
+    photosynthesis: "how plants make food", astrophysics: "how stars work", cosmology: "how the universe began", meteorology: "how weather works",
+    neuroscience: "how the brain works", genetics: "how DNA works", aerodynamics: "how planes fly", "plate tectonics": "how continents move",
+    entomology: "insects", paleontology: "dinosaurs and fossils", volcanology: "volcanoes", oceanography: "the ocean", mycology: "mushrooms",
+    botany: "how plants grow", archaeology: "ancient discoveries", etymology: "where words come from", ornithology: "birds",
+    electromagnetism: "how magnets work", "fluid dynamics": "how water flows", horology: "how watches work", metallurgy: "how metal is made",
+    "circadian rhythm": "sleep and body clocks", economics: "how money works", geology: "rocks and the earth", microbiology: "germs and microbes",
+    "organic chemistry": "how molecules work", "string theory": "physics of the universe", hydroponics: "growing plants in water",
+    "marine biology": "ocean animals", anthropology: "how humans lived", linguistics: "how languages work", glaciology: "glaciers and ice",
+  };
+  const POPULAR = ["how heat works", "black holes", "octopus", "ancient Rome", "volcanoes", "sleep", "bread baking", "bike repair", "houseplants", "origami", "coral reefs", "how planes fly"];
+  const uid = () => {
+    let u = localStorage.getItem(LS.uid);
+    if (!u) { u = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); localStorage.setItem(LS.uid, u); }
+    return u;
+  };
+  const topics = () => loadArr(LS.topics).filter((t) => t && t.key && Array.isArray(t.videos));
+  const saveTopics = (a) => saveArr(LS.topics, a);
+  const topicKey = (s) => String(s).trim().toLowerCase();
+  const registerVideos = (vs) => vs.forEach((v) => (BYID[v.id] = v));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function lev(a, b) {
+    const d = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; } }
+    return d[b.length];
+  }
+  function suggestions(text) {
+    const s = text.trim().toLowerCase();
+    if (!s) return POPULAR.slice(0, 8).map((t) => ({ t, hint: "" }));
+    const out = [];
+    for (const [k, v] of Object.entries(SIMPLER)) {
+      if (k.includes(s) || (s.length > 4 && k[0] === s[0] && (lev(s, k.slice(0, s.length)) <= 1 || lev(s, k) <= 2))) out.push({ t: v, hint: `simpler for "${k}"` });
+    }
+    POPULAR.forEach((t) => t.toLowerCase().includes(s) && !out.some((o) => o.t === t) && out.push({ t, hint: "" }));
+    return out.slice(0, 6);
+  }
+  function renderSuggest() {
+    const list = suggestions($("exInput").value);
+    $("exSuggest").innerHTML = list.map((x) => `<button type="button" class="sug" data-t="${esc(x.t)}">${esc(x.t)}${x.hint ? `<small>${esc(x.hint)}</small>` : ""}</button>`).join("");
+    $("exSuggest").querySelectorAll(".sug").forEach((b) => (b.onclick = () => { $("exInput").value = b.dataset.t; search(b.dataset.t); }));
+  }
+  $("exInput").addEventListener("input", renderSuggest);
+  $("exForm").onsubmit = (e) => { e.preventDefault(); $("exInput").blur(); search($("exInput").value); };
+
+  const OK_NOTE = " Your feed and saved topics still work.";
+  function status(html) { $("exStatus").hidden = !html; $("exStatus").innerHTML = html || ""; }
+  const broaderHTML = (b) => (b && b.length ? `<p class="muted small">Few results. Try a broader topic:</p><div class="suggest">${b.map((t) => `<button type="button" class="sug" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : "");
+  function bindSug(el) { el.querySelectorAll(".sug").forEach((b) => (b.onclick = () => { closeExFeed(); go("explore"); $("exInput").value = b.dataset.t; search(b.dataset.t); })); }
+
+  async function wake(say = status) {
+    const ping = (ms) => Promise.race([fetch(API + "/health", { cache: "no-store" }).then((r) => r.ok), wait(ms).then(() => false)]).catch(() => false);
+    if (await ping(4000)) return true;
+    say(`<div class="spin"></div><p><b>Server is waking up…</b> The first search after a quiet spell can take up to a minute.</p>`);
+    const end = Date.now() + 90000;
+    while (Date.now() < end) { if (await ping(10000)) return true; await wait(3000); }
+    return false;
+  }
+  function excludeIds() {
+    const s = new Set(ALL.map((v) => v.embedId));
+    load(LS.videos).forEach((id) => s.add(String(id).split(":").pop()));
+    topics().forEach((t) => t.videos.forEach((v) => s.add(v.embedId)));
+    return [...s].slice(-2000);
+  }
+  function upsertTopic(key, query, videos) {
+    const a = topics();
+    let t = a.find((x) => x.key === key);
+    if (!t) { t = { key, title: query.simple, original: query.original, t: Date.now(), videos: [] }; a.unshift(t); }
+    videos.forEach((v) => t.videos.some((x) => x.id === v.id) || t.videos.push(v));
+    t.t = Date.now();
+    saveTopics([t, ...a.filter((x) => x !== t)]);
+    registerVideos(videos);
+    return t;
+  }
+
+  let busy = false;
+  async function search(q, opts = {}) {
+    q = String(q || "").trim();
+    if (q.length < 2 || busy) return;
+    if (!API) { status(`<p>Explore isn't connected yet.${OK_NOTE}</p>`); return; }
+    busy = true; $("exGo").disabled = true;
+    status(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
+    try {
+      if (!(await wake())) throw new Error("The Explore server isn't responding right now.");
+      status(`<div class="spin"></div><p>Searching for: <b>${esc(q)}</b></p>`);
+      const r = await fetch(API + "/explore", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, uid: uid(), exclude: excludeIds(), more: !!opts.more, exact: !!opts.exact }) });
+      const d = await r.json().catch(() => ({}));
+      if (d.blocked) { status(`<p>${esc(d.message)}</p>`); return; }
+      if (!r.ok) { status(`<p>${esc(d.message || d.error || "Search failed.")}${OK_NOTE}</p>`); return; }
+      const query = d.query;
+      const changed = query.simple.toLowerCase() !== query.original.toLowerCase();
+      const head = `<p>Searching for: <b>${esc(query.simple)}</b>${changed ? ` <span class="muted">· you typed "${esc(query.original)}"</span> <button type="button" class="link-btn" id="exExact">Use my words</button>` : ""}</p>`;
+      if (!d.videos.length) { status(head + `<p>No new videos found for this topic.</p>` + broaderHTML(d.broader)); bindStatus(query); return; }
+      const key = opts.topicKey || topicKey(query.simple);
+      upsertTopic(key, query, d.videos);
+      status(head + `<p class="muted small ex-count">${d.videos.length} video${d.videos.length > 1 ? "s" : ""}${d.done ? "" : " · checking facts one by one"}${d.cached ? " · saved search" : ""}${d.remaining != null ? ` · ${d.remaining} new topic${d.remaining === 1 ? "" : "s"} left today` : ""}</p>`);
+      bindStatus(query);
+      openTopic(key, d.videos.map((v) => v.id), d.broader);
+      if (!d.done && d.jobId) poll(d.jobId, key, d.broader);
+      else if (d.videos.length < 3) fewResults(d.broader);
+    } catch (e) {
+      status(`<p>${esc(e.message || "Search failed.")}${OK_NOTE}</p>`);
+    } finally { busy = false; $("exGo").disabled = false; renderTopics(); }
+  }
+  function bindStatus(query) {
+    const b = $("exExact");
+    if (b) b.onclick = () => { closeExFeed(); search(query.original, { exact: true }); };
+    bindSug($("exStatus"));
+  }
+  function fewResults(broader) {
+    const el = $("exBroader");
+    if (el) { el.innerHTML = broaderHTML(broader); bindSug(el); }
+  }
+  async function poll(jobId, key, broader) {
+    for (let i = 0; i < 150; i++) {
+      await wait(3000);
+      let d;
+      try { const r = await fetch(`${API}/explore/${jobId}`, { cache: "no-store" }); if (!r.ok) break; d = await r.json(); } catch { continue; }
+      applyUpdate(key, d.videos, d.done);
+      if (d.done) {
+        const t = topics().find((x) => x.key === key), n = t ? t.videos.length : 0;
+        const el = $("exStatus").querySelector(".ex-count");
+        if (el) el.textContent = n ? `Done: ${n} video${n === 1 ? "" : "s"} passed the source check. Saved to My Topics.` : "None of the videos passed the source check.";
+        if (n < 3) { fewResults(broader); if ($("exStatus").querySelector(".ex-count") && !$("exStatus").querySelector(".sug")) { $("exStatus").insertAdjacentHTML("beforeend", broaderHTML(broader)); bindSug($("exStatus")); } }
+        return;
+      }
+    }
+    applyUpdate(key, null, true);
+  }
+  function applyUpdate(key, list, done) {
+    const a = topics();
+    const t = a.find((x) => x.key === key);
+    if (!t) return;
+    const byId = Object.fromEntries((list || []).map((v) => [v.id, v]));
+    const removed = [];
+    t.videos = t.videos.flatMap((v) => {
+      if (v.status !== "checking") return [v];
+      if (!list) return [{ ...v, status: "unchecked" }];
+      if (byId[v.id]) return [byId[v.id]];
+      removed.push(v.id); // hidden by the server: contradicted claim, score under 75, off-topic or unsafe
+      return [];
+    });
+    saveTopics(done && !t.videos.length ? a.filter((x) => x !== t) : a);
+    registerVideos(t.videos);
+    if (exTopic === key && !$("exFeedScreen").hidden) {
+      t.videos.forEach((v) => { const s = exSlide(v.id); const info = s && s.querySelector(".info"); if (info) info.outerHTML = infoHTML(v); });
+      removed.forEach((id) => {
+        const s = exSlide(id);
+        if (!s) return;
+        if (id === exCur) s.querySelector(".info").innerHTML = `<p class="fact">Removed: this video didn't pass the source check.</p>`;
+        else { exIO && exIO.unobserve(s); s.remove(); }
+      });
+    }
+    if (tab === "explore" || tab === "mytopics") renderTopics();
+  }
+
+  let exQueue = [], exCur = null, exTopic = null, exIO;
+  const exSlide = (id) => $("exFeed").querySelector(`.slide[data-id="${CSS.escape(id)}"]`);
+  function openTopic(key, ids, broader) {
+    const t = topics().find((x) => x.key === key);
+    if (!t) return;
+    registerVideos(t.videos);
+    pauseAll();
+    exTopic = key;
+    exQueue = (ids || t.videos.map((v) => v.id)).filter((id) => BYID[id]);
+    $("exTitle").textContent = t.title;
+    $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player"><span class="ph">Loading…</span></div>${infoHTML(BYID[id])}</div>`).join("") +
+      `<div class="slide done" data-id="__end"><div class="check">&#10003;</div><h2>That's all for "${esc(t.title)}"</h2>
+        <p>Saved to My Topics on this device, so you can rewatch it without searching again.</p>
+        <button class="primary" id="exMore">Find more</button><div id="exBroader" class="center-col"></div></div>`;
+    $("exMore").onclick = () => findMore(key);
+    $("exFeedScreen").hidden = false;
+    $("exFeed").scrollTop = 0;
+    exCur = null;
+    exIO && exIO.disconnect();
+    exIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) exSet(e.target.dataset.id); }), { root: $("exFeed"), threshold: [0.6] });
+    $("exFeed").querySelectorAll(".slide").forEach((s) => exIO.observe(s));
+    requestAnimationFrame(() => exSet(exQueue[0] || "__end"));
+  }
+  function exSet(id) {
+    if (id === exCur || $("exFeedScreen").hidden) return;
+    exCur = id;
+    const slides = [...$("exFeed").querySelectorAll(".slide")];
+    const i = slides.findIndex((s) => s.dataset.id === id);
+    slides.forEach((s, idx) => {
+      const pl = s.querySelector(".player");
+      if (!pl) return;
+      const keep = idx === i || idx === i + 1; // only current + next load
+      const fr = pl.querySelector("iframe");
+      if (!keep && fr) pl.innerHTML = '<span class="ph">Loading…</span>';
+      if (keep && !fr) {
+        const v = BYID[s.dataset.id];
+        pl.innerHTML = iframeHTML(v, embedSrc(v, idx === i));
+        pl.querySelector("iframe").addEventListener("load", () => { if (exCur === s.dataset.id && !$("exFeedScreen").hidden) play(s); });
+      } else if (keep) idx === i ? play(s) : pause(s);
+    });
+    $("exMute").hidden = id === "__end";
+    if (BYID[id]) markSeen(BYID[id]);
+  }
+  function closeExFeed() {
+    if ($("exFeedScreen").hidden) return;
+    $("exFeed").querySelectorAll(".slide").forEach((s) => s.querySelector("iframe") && pause(s));
+    exIO && exIO.disconnect();
+    $("exFeed").innerHTML = "";
+    $("exFeedScreen").hidden = true;
+    exCur = null;
+    if (tab === "explore" || tab === "mytopics") renderTopics();
+  }
+  $("exBack").onclick = () => { const back = tab === "mytopics" ? "mytopics" : "explore"; closeExFeed(); go(back); };
+  function findMore(key) {
+    const t = topics().find((x) => x.key === key);
+    if (!t) return;
+    closeExFeed();
+    go("explore");
+    search(t.title, { more: true, exact: true, topicKey: key });
+  }
+  function renderTopics() {
+    const a = topics().filter((t) => t.videos.length);
+    const html = a.length ? a.map((t) => {
+      const v = t.videos[0], n = t.videos.length, checking = t.videos.some((x) => x.status === "checking");
+      return `<div class="topic-card"><button class="topic-open" data-open="${esc(t.key)}">
+          <span class="thumb" style="background-image:url('https://i.ytimg.com/vi/${esc(v.embedId)}/mqdefault.jpg')"></span>
+          <span class="item-body"><span class="fact">${esc(t.title)}</span>
+          <span class="item-sub">${n} video${n === 1 ? "" : "s"} · ${ago(t.t)}${checking ? " · checking…" : ""}</span>
+          ${t.original && t.original.toLowerCase() !== t.title.toLowerCase() ? `<span class="item-sub">You searched "${esc(t.original)}"</span>` : ""}</span></button>
+        <div class="topic-actions"><button class="ghost sm" data-more="${esc(t.key)}">Find more</button><button class="ghost sm warn" data-del="${esc(t.key)}">Delete</button></div></div>`;
+    }).join("") : `<p class="muted small">Topics you explore are saved here on this device. Rewatch them any time without searching again.</p>`;
+    document.querySelectorAll(".my-topics").forEach((box) => { box.innerHTML = html; bindTopics(box); });
+  }
+  function bindTopics(box) {
+    box.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openTopic(b.dataset.open)));
+    box.querySelectorAll("[data-more]").forEach((b) => (b.onclick = () => findMore(b.dataset.more)));
+    box.querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => {
+      const t = topics().find((x) => x.key === b.dataset.del);
+      if (!t || !(await ask("Delete topic?", `Removes "${t.title}" and its saved videos from this device.`, "Delete", true))) return;
+      saveTopics(topics().filter((x) => x.key !== t.key));
+      renderTopics();
+    }));
+  }
+  function renderExplore() {
+    renderSuggest();
+    renderTopics();
+    if (!API && $("exStatus").hidden) status(`<p>Explore isn't connected yet.${OK_NOTE}</p>`);
+  }
+
+  // ---------- Fact check a pasted or shared link ----------
+  const PLAT = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
+  const checks = () => loadArr(LS.checks).filter((c) => c && c.id && c.verdict);
+  function fcStatus(html) { $("fcStatus").hidden = !html; $("fcStatus").innerHTML = html || ""; }
+  function fcEmbed(r) {
+    const src = r.platform === "youtube" ? embedSrc({ embedId: r.id }, false, false)
+      : r.platform === "tiktok" ? `https://www.tiktok.com/embed/v2/${encodeURIComponent(r.id)}`
+      : `https://www.instagram.com/reel/${encodeURIComponent(r.id)}/embed/`;
+    return `<iframe src="${esc(src)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(r.title || PLAT[r.platform] + " video")}"></iframe>`;
+  }
+  const claimHTML = (c) => `<div class="claim"><span class="pill ${c.status}">${STATUS[c.status] || c.status}</span><p>${esc(c.text)}</p>${c.note ? `<p class="muted small">${esc(c.note)}</p>` : ""}<div class="links">${(c.sources || []).map(srcLink).join("")}</div></div>`;
+  function fcHTML(r) {
+    const sc = r.score || {}, claims = sc.claims || [];
+    const n = (st) => claims.filter((c) => c.status === st).length;
+    return `<article class="fc-card">
+      <div class="fc-head">
+        <div class="meta"><span class="tag">${PLAT[r.platform] || ""}</span><span class="creator">${esc(r.creator || "")}</span><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Open original</a></div>
+        <div class="verdict ${esc(r.verdict.tone)}"><span class="v-label">${esc(r.verdict.label)}</span>${sc.value != null ? `<span class="v-score">Source score ${sc.value}%</span>` : ""}</div>
+        ${r.summary ? `<p class="fc-sum">${esc(r.summary)}</p>` : ""}
+        ${r.note ? `<p class="muted small">${esc(r.note)}</p>` : ""}
+      </div>
+      <div class="fc-player ${esc(r.platform)}">${fcEmbed(r)}</div>
+      <div class="fc-body">
+        ${claims.length ? `<p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly · ${n("unsupported")} unsupported · ${n("contradicted")} contradicted · Checked ${esc(sc.checked || "")}${r.basis === "caption" ? " · from the caption (no speech found)" : ""}</p>
+        <section class="d-sec"><h3>Every claim, checked</h3>${claims.map(claimHTML).join("")}</section>` : ""}
+        <section class="d-sec how"><h3>How this works</h3><ul>
+          <li><b>Supported</b>: 2+ independent reliable sources, or 1 primary source.</li>
+          <li><b>Partly supported</b>: 1 secondary source, or true with caveats.</li>
+          <li><b>Unsupported</b>: no reliable source found. That doesn't mean it's false.</li>
+          <li><b>Contradicted</b>: a reliable source says otherwise.</li></ul>
+          <p>Score = (Supported + 0.5 × Partly supported) ÷ all claims × 100. Sources come from a live web search. Wikipedia, social posts and the video itself don't count. Automated checks can miss context, so open the sources.</p></section>
+      </div></article>`;
+  }
+  function showCheck(r) {
+    fcStatus("");
+    $("fcResult").innerHTML = fcHTML(r);
+    $("fcResult").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function renderChecks() {
+    const a = checks();
+    $("fcRecent").innerHTML = a.length ? a.map((r, i) => `<button class="item fc-recent" data-fc="${i}">
+        <span class="thumb ${r.platform === "youtube" ? "" : "plat"}" ${r.platform === "youtube" ? `style="background-image:url('https://i.ytimg.com/vi/${esc(r.id)}/mqdefault.jpg')"` : ""}>${r.platform === "youtube" ? "" : esc(PLAT[r.platform] || "")}</span>
+        <span class="item-body"><span class="verdict mini ${esc(r.verdict.tone)}"><span class="v-label">${esc(r.verdict.label)}</span>${r.score && r.score.value != null ? `<span class="v-score">${r.score.value}%</span>` : ""}</span>
+        <span class="fact">${esc(r.title || r.summary || "Untitled video")}</span><span class="item-sub">${esc(PLAT[r.platform] || "")} · ${esc(r.creator || "")} · ${ago(r.t)}</span></span></button>`).join("")
+      : `<p class="muted small">Videos you check are saved here on this device.</p>`;
+    $("fcRecent").querySelectorAll("[data-fc]").forEach((b) => (b.onclick = () => showCheck(checks()[+b.dataset.fc])));
+  }
+  let fcBusy = false;
+  async function runFactCheck(input) {
+    let url = String(input || "").trim();
+    const m = url.match(/https?:\/\/\S+/);
+    if (m) url = m[0];
+    if (!/^https?:\/\//i.test(url)) { fcStatus(`<p>Paste a full link that starts with https://</p>`); return; }
+    if (!/(youtube\.com|youtu\.be|tiktok\.com|instagram\.com)/i.test(url)) { fcStatus(`<p>Only YouTube, TikTok and Instagram links work for now.</p>`); return; }
+    $("fcInput").value = url;
+    const prior = checks().find((c) => c.src === url);
+    if (prior) { showCheck(prior); return; }
+    if (!API) { fcStatus(`<p>Fact check isn't connected yet.${OK_NOTE}</p>`); return; }
+    if (fcBusy) return;
+    fcBusy = true; $("fcGo").disabled = true;
+    $("fcResult").innerHTML = "";
+    const stage = (t) => fcStatus(`<div class="spin"></div><p>${t}</p>`);
+    let timers = [];
+    try {
+      stage("Opening the video…");
+      if (!(await wake(fcStatus))) throw new Error("The fact-check server isn't responding right now.");
+      stage("Opening the video…");
+      timers = [setTimeout(() => stage("Reading what it says…"), 4000), setTimeout(() => stage("Listing every claim…"), 9000), setTimeout(() => stage("Checking each claim against the web… <span class=\"muted\">about 30 seconds</span>"), 15000)];
+      const r = await fetch(API + "/factcheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, uid: uid() }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.verdict) { fcStatus(`<p>${esc(d.message || d.error || "Fact check failed.")}</p>`); return; }
+      const rec = { ...d, src: url, t: Date.now() };
+      delete rec.remaining; delete rec.cached;
+      saveArr(LS.checks, [rec, ...checks().filter((c) => !(c.platform === d.platform && c.id === d.id))].slice(0, 30));
+      showCheck(rec);
+      renderChecks();
+    } catch (e) {
+      fcStatus(`<p>${esc(e.message || "Fact check failed.")}${OK_NOTE}</p>`);
+    } finally { timers.forEach(clearTimeout); fcBusy = false; $("fcGo").disabled = false; }
+  }
+  $("fcForm").onsubmit = (e) => { e.preventDefault(); $("fcInput").blur(); runFactCheck($("fcInput").value); };
+  $("fcPaste").onclick = async () => {
+    try { const t = await navigator.clipboard.readText(); if (t) { $("fcInput").value = t; runFactCheck(t); } }
+    catch { $("fcInput").focus(); fcStatus(`<p>Long-press the box and choose Paste.</p>`); }
+  };
+  function renderFactCheck() { renderChecks(); }
+  function handleShare() {
+    const sp = new URLSearchParams(location.search);
+    const shared = [sp.get("share_url"), sp.get("share_text"), sp.get("share_title"), sp.get("check")].filter(Boolean).join(" ");
+    if (!shared) return;
+    history.replaceState(null, "", location.pathname);
+    go("factcheck");
+    runFactCheck(shared);
+  }
+
   // ---------- PWA ----------
   let deferred;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; $("installBtn").hidden = false; });
@@ -440,6 +793,11 @@
   fetch("videos.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
     ALL = d.videos || [];
     BYID = Object.fromEntries(ALL.map((v) => [v.id, v]));
+    const saved = topics();
+    saved.forEach((t) => t.videos.forEach((v) => v.status === "checking" && (v.status = "unchecked"))); // check was interrupted
+    saveTopics(saved);
+    saved.forEach((t) => registerVideos(t.videos));
     go(selected.size ? "feed" : "topics");
+    handleShare();
   });
 })();
