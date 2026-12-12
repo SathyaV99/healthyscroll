@@ -1,1056 +1,2836 @@
 {
-  "generated_at": "2026-12-12",
-  "source": "Oriane search_contents (YouTube Shorts with transcripts); facts checked by hand",
-  "videos": [
-    {
-      "id": "youtube:aJv3QJrFp_Q",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "aJv3QJrFp_Q",
-      "url": "https://www.youtube.com/shorts/aJv3QJrFp_Q",
-      "creator": "Mark Rober",
-      "title": "How Big Is a Shooting Star?",
-      "fact": {
-        "id": "f-spa-01",
-        "text": "Most shooting stars come from specks between a sand grain and a small pebble, hitting the air at up to 160,000 mph.",
-        "source_url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/",
-        "source_name": "American Meteor Society"
-      }
-    },
-    {
-      "id": "youtube:d2jE022Zg6M",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "d2jE022Zg6M",
-      "url": "https://www.youtube.com/shorts/d2jE022Zg6M",
-      "creator": "Cleo Abram",
-      "title": "How Old Are You On Each Planet?",
-      "fact": {
-        "id": "f-spa-02",
-        "text": "A day on Venus (243 Earth days) is longer than its year (225 Earth days).",
-        "source_url": "https://science.nasa.gov/venus/venus-facts/",
-        "source_name": "NASA Science"
-      }
-    },
-    {
-      "id": "youtube:rkPSB5WjL5o",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "rkPSB5WjL5o",
-      "url": "https://www.youtube.com/shorts/rkPSB5WjL5o",
-      "creator": "Cleo Abram",
-      "title": "Saturn’s Rings Are Disappearing",
-      "fact": {
-        "id": "f-spa-03",
-        "text": "Cassini data suggest Saturn's rings are at most a few hundred million years old, far younger than the planet.",
-        "source_url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/",
-        "source_name": "NASA"
-      }
-    },
-    {
-      "id": "youtube:Jt7gjSnGWvM",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "Jt7gjSnGWvM",
-      "url": "https://www.youtube.com/shorts/Jt7gjSnGWvM",
-      "creator": "Cleo Abram",
-      "title": "The Biggest Asteroid That Ever Hit Earth",
-      "fact": {
-        "id": "f-spa-04",
-        "text": "The 1908 Tunguska airburst over Siberia flattened about 80 million trees.",
-        "source_url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/",
-        "source_name": "NASA"
-      }
-    },
-    {
-      "id": "youtube:EAuscabJPAk",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "EAuscabJPAk",
-      "url": "https://www.youtube.com/shorts/EAuscabJPAk",
-      "creator": "Veritasium",
-      "title": "Why do astronauts on the International Space Station float?",
-      "fact": {
-        "id": "f-spa-05",
-        "text": "Astronauts on the ISS still feel about 90% of Earth's gravity. They float because they're in constant free fall.",
-        "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
-        "source_name": "NASA"
-      }
-    },
-    {
-      "id": "youtube:gzYBSy_2bxU",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "gzYBSy_2bxU",
-      "url": "https://www.youtube.com/shorts/gzYBSy_2bxU",
-      "creator": "Cleo Abram",
-      "title": "NASA's Voyager 1 Just Hit A Big Milestone",
-      "fact": {
-        "id": "f-spa-06",
-        "text": "Voyager 1, launched in 1977, is humanity's farthest-flying spacecraft and is now in interstellar space.",
-        "source_url": "https://science.nasa.gov/mission/voyager/",
-        "source_name": "NASA Science"
-      }
-    },
-    {
-      "id": "youtube:HG1fpkGk7Fw",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "HG1fpkGk7Fw",
-      "url": "https://www.youtube.com/shorts/HG1fpkGk7Fw",
-      "creator": "Cleo Abram",
-      "title": "They Spent 378 Days Locked Inside",
-      "fact": {
-        "id": "f-spa-07",
-        "text": "NASA's CHAPEA crews spend 378 days sealed in a 3D-printed simulated Mars habitat.",
-        "source_url": "https://www.nasa.gov/humans-in-space/chapea/",
-        "source_name": "NASA"
-      }
-    },
-    {
-      "id": "youtube:lG4atCDzv0E",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "lG4atCDzv0E",
-      "url": "https://www.youtube.com/shorts/lG4atCDzv0E",
-      "creator": "Cleo Abram",
-      "title": "There’s Something Weird Inside Mars",
-      "fact": {
-        "id": "f-spa-08",
-        "text": "Mars' northern hemisphere is low and smooth, while the cratered south sits about 5 km higher on average.",
-        "source_url": "https://www.jpl.nasa.gov/news/first-global-3-d-view-of-mars-reveals-deep-basin-pathways-for-water-flow/",
-        "source_name": "NASA JPL"
-      }
-    },
-    {
-      "id": "youtube:PBPLhvsR9V8",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "PBPLhvsR9V8",
-      "url": "https://www.youtube.com/shorts/PBPLhvsR9V8",
-      "creator": "Cleo Abram",
-      "title": "What Is That Red Dot?",
-      "fact": {
-        "id": "f-spa-09",
-        "text": "Webb has found mysterious 'little red dots' in the early universe, and many show signs of growing supermassive black holes.",
-        "source_url": "https://science.nasa.gov/missions/webb/newfound-galaxy-class-may-indicate-early-black-hole-growth-webb-finds/",
-        "source_name": "NASA Science"
-      }
-    },
-    {
-      "id": "youtube:TZd3xs5A3mE",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "TZd3xs5A3mE",
-      "url": "https://www.youtube.com/shorts/TZd3xs5A3mE",
-      "creator": "Cleo Abram",
-      "title": "This Discovery Just Won the Nobel Prize in Physics",
-      "fact": {
-        "id": "f-spa-10",
-        "text": "The IceCube neutrino detector uses 5,160 sensors buried in a cubic kilometer of Antarctic ice.",
-        "source_url": "https://icecube.wisc.edu/about-us/facts/",
-        "source_name": "IceCube Neutrino Observatory"
-      }
-    },
-    {
-      "id": "youtube:m098QCfId0w",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "m098QCfId0w",
-      "url": "https://www.youtube.com/shorts/m098QCfId0w",
-      "creator": "Cleo Abram",
-      "title": "How Is Jonathan SO OLD?!",
-      "fact": {
-        "id": "f-ani-11",
-        "text": "Jonathan, a Seychelles giant tortoise on St Helena, is the oldest known living land animal, hatched around 1832.",
-        "source_url": "https://www.guinnessworldrecords.com/world-records/511806-oldest-living-land-animal",
-        "source_name": "Guinness World Records"
-      }
-    },
-    {
-      "id": "youtube:H636ZgZeA8U",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "H636ZgZeA8U",
-      "url": "https://www.youtube.com/shorts/H636ZgZeA8U",
-      "creator": "BBC Earth",
-      "title": "🦈 Tiger sharks 🤝 scientists 🔬 #FixingThePlanet #BBCEarth #Ocean #Biodiversity #Bahamas #Shorts",
-      "fact": {
-        "id": "f-ani-12",
-        "text": "Camera-tagged tiger sharks helped scientists map the world's largest known seagrass ecosystem, in the Bahamas.",
-        "source_url": "https://www.nature.com/articles/s41467-022-33926-1",
-        "source_name": "Nature Communications"
-      }
-    },
-    {
-      "id": "youtube:RC9RCV7FVqM",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "RC9RCV7FVqM",
-      "url": "https://www.youtube.com/shorts/RC9RCV7FVqM",
-      "creator": "BBC Earth",
-      "title": "The latest trend in underwater fashion 🦪 🐚 | BBC Earth",
-      "fact": {
-        "id": "f-ani-13",
-        "text": "Some sea urchins hold shells over themselves like hats, and they cover up more under UV light.",
-        "source_url": "https://doi.org/10.3354/meps213087",
-        "source_name": "Marine Ecology Progress Series"
-      }
-    },
-    {
-      "id": "youtube:MKG75j5lbog",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "MKG75j5lbog",
-      "url": "https://www.youtube.com/shorts/MKG75j5lbog",
-      "creator": "BBC Earth",
-      "title": "Dugongs 🤝 After dinner naps | BBC Earth",
-      "fact": {
-        "id": "f-ani-14",
-        "text": "Dugongs are called 'sea cows' because they graze on seagrass.",
-        "source_url": "https://www.dcceew.gov.au/environment/marine/marine-species/dugongs",
-        "source_name": "Australian Government DCCEEW"
-      }
-    },
-    {
-      "id": "youtube:rWXTARdR6C4",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "rWXTARdR6C4",
-      "url": "https://www.youtube.com/shorts/rWXTARdR6C4",
-      "creator": "BBC Earth",
-      "title": "Dinner, a spa treatment, and a sunbed session... not a bad day for a Mola mola 🪼☀️ | BBC Earth",
-      "fact": {
-        "id": "f-ani-15",
-        "text": "Ocean sunfish bask at the surface to rewarm after dives into cold, deep water.",
-        "source_url": "https://ocean.si.edu/ocean-life/fish/mola-mola-oceans-gentle-giant",
-        "source_name": "Smithsonian Ocean"
-      }
-    },
-    {
-      "id": "youtube:Gnh-NsSaCXE",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "Gnh-NsSaCXE",
-      "url": "https://www.youtube.com/shorts/Gnh-NsSaCXE",
-      "creator": "BBC Earth",
-      "title": "Hitching a ride! 🌊💨 #BluePlanet3",
-      "fact": {
-        "id": "f-ani-16",
-        "text": "Female argonauts are octopuses that build a thin shell-like case to carry their eggs.",
-        "source_url": "https://www.nhm.ac.uk/discover/argonauts-worlds-weirdest-octopuses.html",
-        "source_name": "Natural History Museum"
-      }
-    },
-    {
-      "id": "youtube:HaBmJc2FXdY",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "HaBmJc2FXdY",
-      "url": "https://www.youtube.com/shorts/HaBmJc2FXdY",
-      "creator": "BBC Earth",
-      "title": "It takes a village to raise a shark. 🦈💙 #BluePlanet3",
-      "fact": {
-        "id": "f-ani-17",
-        "text": "Aquarium-bred Indo-Pacific leopard sharks are being released in Raja Ampat, Indonesia, to bring the species back.",
-        "source_url": "https://reshark.org/",
-        "source_name": "ReShark"
-      }
-    },
-    {
-      "id": "youtube:o8q03Y7jc1Y",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "o8q03Y7jc1Y",
-      "url": "https://www.youtube.com/shorts/o8q03Y7jc1Y",
-      "creator": "BBC Earth",
-      "title": "For these tiny turtles, the journey to the ocean is anything but easy | BBC Earth",
-      "fact": {
-        "id": "f-ani-18",
-        "text": "Green sea turtle eggs incubate in warm sand for about two months before the hatchlings head for the sea.",
-        "source_url": "https://www.fisheries.noaa.gov/species/green-turtle",
-        "source_name": "NOAA Fisheries"
-      }
-    },
-    {
-      "id": "youtube:ycAyFu7VQAE",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "ycAyFu7VQAE",
-      "url": "https://www.youtube.com/shorts/ycAyFu7VQAE",
-      "creator": "Colossal Biosciences",
-      "title": "Why the Dodo Often Looks Wrong",
-      "fact": {
-        "id": "f-ani-19",
-        "text": "The classic chunky dodo image comes from Roelant Savery's 1620s painting, widely copied ever since.",
-        "source_url": "https://www.theguardian.com/culture/2011/jan/16/dodo-painting-natural-history-museum",
-        "source_name": "The Guardian / Natural History Museum"
-      }
-    },
-    {
-      "id": "youtube:GNatcGIV18A",
-      "interest": "animals",
-      "platform": "youtube",
-      "embedId": "GNatcGIV18A",
-      "url": "https://www.youtube.com/shorts/GNatcGIV18A",
-      "creator": "Cleo Abram",
-      "title": "Sharks Are WAY OLDER Than You Think",
-      "fact": {
-        "id": "f-ani-20",
-        "text": "Sharks appear in the fossil record before trees existed and have survived five mass extinctions.",
-        "source_url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html",
-        "source_name": "Natural History Museum"
-      }
-    },
-    {
-      "id": "youtube:hfjwGEZqLB0",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "hfjwGEZqLB0",
-      "url": "https://www.youtube.com/shorts/hfjwGEZqLB0",
-      "creator": "PBS Origins ",
-      "title": "Who Came On The Last Slave Ship To The U.S.?",
-      "fact": {
-        "id": "f-his-21",
-        "text": "The Clotilda, the last known slave ship to reach the U.S., arrived in Alabama in 1860, over 50 years after the trade was banned.",
-        "source_url": "https://ahc.alabama.gov/Clotilda.aspx",
-        "source_name": "Alabama Historical Commission"
-      }
-    },
-    {
-      "id": "youtube:Ig-R9NMGwwE",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "Ig-R9NMGwwE",
-      "url": "https://www.youtube.com/shorts/Ig-R9NMGwwE",
-      "creator": "PBS Origins ",
-      "title": "The Lesbian Conductor Who Defied the Nazis",
-      "fact": {
-        "id": "f-his-22",
-        "text": "Frieda Belinfante, one of Europe's first female professional conductors, joined the Dutch resistance against the Nazis.",
-        "source_url": "https://www.ushmm.org/learn/podcasts-and-audio/12-years-that-shook-the-world/looking-danger-in-the-eye",
-        "source_name": "U.S. Holocaust Memorial Museum"
-      }
-    },
-    {
-      "id": "youtube:DjrTqF24s34",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "DjrTqF24s34",
-      "url": "https://www.youtube.com/shorts/DjrTqF24s34",
-      "creator": "Epic History",
-      "title": "Waterloo 1815: Charge of the Heavy Brigade",
-      "fact": {
-        "id": "f-his-23",
-        "text": "General Sir Thomas Picton was killed at Waterloo by a musket ball to the head.",
-        "source_url": "https://collection.nam.ac.uk/detail.php?acc=1963-10-270-1",
-        "source_name": "National Army Museum"
-      }
-    },
-    {
-      "id": "youtube:JnibGaMgRSY",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "JnibGaMgRSY",
-      "url": "https://www.youtube.com/shorts/JnibGaMgRSY",
-      "creator": "PBS Origins ",
-      "title": "The truth about the Lavender Scare",
-      "fact": {
-        "id": "f-his-24",
-        "text": "In 1953, Eisenhower's Executive Order 10450 led to thousands of gay federal workers being fired: the Lavender Scare.",
-        "source_url": "https://www.nps.gov/articles/000/lavender-scare.htm",
-        "source_name": "U.S. National Park Service"
-      }
-    },
-    {
-      "id": "youtube:5DW4OmS8DQc",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "5DW4OmS8DQc",
-      "url": "https://www.youtube.com/shorts/5DW4OmS8DQc",
-      "creator": "PBS Origins ",
-      "title": "Wait, when did Native Americans become citizens?",
-      "fact": {
-        "id": "f-his-25",
-        "text": "The Indian Citizenship Act of 1924 made all Native Americans born in the U.S. citizens.",
-        "source_url": "https://loc.gov/item/today-in-history/june-02",
-        "source_name": "Library of Congress"
-      }
-    },
-    {
-      "id": "youtube:ajAcM45XzKc",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "ajAcM45XzKc",
-      "url": "https://www.youtube.com/shorts/ajAcM45XzKc",
-      "creator": "Epic History",
-      "title": "Stalin's Brutal Invasion of Finland: The Unexpected Military Disaster",
-      "fact": {
-        "id": "f-his-26",
-        "text": "The name 'Molotov cocktail' comes from the Winter War, when Finns used fire bottles against Soviet tanks.",
-        "source_url": "https://www.wordorigins.org/big-list-entries/molotov-cocktail",
-        "source_name": "Wordorigins.org"
-      }
-    },
-    {
-      "id": "youtube:ghjNmPxThto",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "ghjNmPxThto",
-      "url": "https://www.youtube.com/shorts/ghjNmPxThto",
-      "creator": "Epic History",
-      "title": "Battle of Trafalgar: Nelson’s Final Victory and Death",
-      "fact": {
-        "id": "f-his-27",
-        "text": "Nelson was fatally shot by a musket ball from the French ship Redoutable at Trafalgar in 1805.",
-        "source_url": "https://www.rmg.co.uk/collections/objects/rmgc-object-147978",
-        "source_name": "Royal Museums Greenwich"
-      }
-    },
-    {
-      "id": "youtube:HG_DHfv3ChI",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "HG_DHfv3ChI",
-      "url": "https://www.youtube.com/shorts/HG_DHfv3ChI",
-      "creator": "Epic History",
-      "title": "How Vikings and Slavs Founded Russia: the Romanov Dynasty",
-      "fact": {
-        "id": "f-his-28",
-        "text": "Mikhail Romanov was 16 when he was elected tsar in 1613, starting a dynasty that ruled Russia for 300 years.",
-        "source_url": "https://www.loc.gov/item/2021666631/",
-        "source_name": "Library of Congress"
-      }
-    },
-    {
-      "id": "youtube:GiJB4M5YoGI",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "GiJB4M5YoGI",
-      "url": "https://www.youtube.com/shorts/GiJB4M5YoGI",
-      "creator": "Epic History",
-      "title": "London Burnt Down, so Charles II Mothballed the Royal Navy?",
-      "fact": {
-        "id": "f-his-29",
-        "text": "The Great Fire of London in 1666 destroyed about 13,200 houses and 87 parish churches.",
-        "source_url": "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/fires-and-incidents-that-changed-history/the-great-fire-of-london/",
-        "source_name": "London Fire Brigade Museum"
-      }
-    },
-    {
-      "id": "youtube:kCD532ylVGc",
-      "interest": "history",
-      "platform": "youtube",
-      "embedId": "kCD532ylVGc",
-      "url": "https://www.youtube.com/shorts/kCD532ylVGc",
-      "creator": "Cleo Abram",
-      "title": "They Found Something In King Tut’s Tomb",
-      "fact": {
-        "id": "f-his-30",
-        "text": "Tutankhamun died at about 19, and was buried in a small tomb likely adapted in a hurry.",
-        "source_url": "https://www.nationalgeographic.com/history/article/king-tut-died-from-broken-leg--not-murder--scientists-conclude",
-        "source_name": "National Geographic"
-      }
-    },
-    {
-      "id": "youtube:poXYqJ5cb4Q",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "poXYqJ5cb4Q",
-      "url": "https://www.youtube.com/shorts/poXYqJ5cb4Q",
-      "creator": "Cleo Abram",
-      "title": "Clouds Are Way Heavier Than You Think",
-      "fact": {
-        "id": "f-sci-31",
-        "text": "A typical puffy cumulus cloud holds about 500 tonnes of water.",
-        "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh",
-        "source_name": "USGS"
-      }
-    },
-    {
-      "id": "youtube:zEmabFZvdqA",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "zEmabFZvdqA",
-      "url": "https://www.youtube.com/shorts/zEmabFZvdqA",
-      "creator": "Veritasium",
-      "title": "What happens if I lower this weight into the water?",
-      "fact": {
-        "id": "f-sci-32",
-        "text": "Lower a hanging weight into water and the scale under the water reads heavier, by the weight of the water displaced.",
-        "source_url": "https://www.physics.purdue.edu/demos/display_page.php?item=2B-09",
-        "source_name": "Purdue Physics Demos"
-      }
-    },
-    {
-      "id": "youtube:rL0qEmTRI-I",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "rL0qEmTRI-I",
-      "url": "https://www.youtube.com/shorts/rL0qEmTRI-I",
-      "creator": "Veritasium",
-      "title": "Why do deserts get cold at night?",
-      "fact": {
-        "id": "f-sci-33",
-        "text": "Deserts get cold at night mostly because their dry air has little water vapor to trap heat.",
-        "source_url": "https://www.livescience.com/why-do-deserts-get-cold-at-night.html",
-        "source_name": "Live Science"
-      }
-    },
-    {
-      "id": "youtube:2QSkkhbl3v4",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "2QSkkhbl3v4",
-      "url": "https://www.youtube.com/shorts/2QSkkhbl3v4",
-      "creator": "Veritasium",
-      "title": "Why you can't trust a test that's 99% accurate",
-      "fact": {
-        "id": "f-sci-34",
-        "text": "With a 1-in-1,000 disease and a 1% false-positive rate, a positive test means only about a 9% chance you have it.",
-        "source_url": "https://math.hmc.edu/funfacts/medical-tests-and-bayes-theorem/",
-        "source_name": "Harvey Mudd College Math"
-      }
-    },
-    {
-      "id": "youtube:yXJFIm-VBVU",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "yXJFIm-VBVU",
-      "url": "https://www.youtube.com/shorts/yXJFIm-VBVU",
-      "creator": "Cleo Abram",
-      "title": "How Quiet Are the World’s Quietest Rooms?",
-      "fact": {
-        "id": "f-sci-35",
-        "text": "Microsoft's anechoic chamber set a world record for silence at about -20.6 decibels.",
-        "source_url": "https://www.bbc.com/future/article/20170526-inside-the-quietest-place-on-earth",
-        "source_name": "BBC Future"
-      }
-    },
-    {
-      "id": "youtube:ZUirpasicHQ",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "ZUirpasicHQ",
-      "url": "https://www.youtube.com/shorts/ZUirpasicHQ",
-      "creator": "Cleo Abram",
-      "title": "Your Map Shows Antarctica Wrong",
-      "fact": {
-        "id": "f-sci-36",
-        "text": "When sea ice forms, the salty water left behind gets denser and sinks, helping drive deep ocean currents.",
-        "source_url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html",
-        "source_name": "NOAA Ocean Service"
-      }
-    },
-    {
-      "id": "youtube:V8rT6UI3Crg",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "V8rT6UI3Crg",
-      "url": "https://www.youtube.com/shorts/V8rT6UI3Crg",
-      "creator": "Veritasium",
-      "title": "Making Gunpowder From Scratch",
-      "fact": {
-        "id": "f-sci-37",
-        "text": "One of the earliest recorded gunpowder-like mixtures, from Chinese alchemists, used saltpeter, sulfur and honey.",
-        "source_url": "https://en.wikipedia.org/wiki/Zhenyuan_Miaodao_Yaolue",
-        "source_name": "Wikipedia (citing Needham, Science and Civilisation in China)"
-      }
-    },
-    {
-      "id": "youtube:2i-S2N7cENw",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "2i-S2N7cENw",
-      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
-      "creator": "Veritasium",
-      "title": "What produces most of the oxygen on Earth?",
-      "fact": {
-        "id": "f-sci-38",
-        "text": "One tiny ocean microbe, Prochlorococcus, produces up to 20% of the oxygen in our biosphere.",
-        "source_url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
-        "source_name": "NOAA Ocean Service"
-      }
-    },
-    {
-      "id": "youtube:R4viO9hnz8U",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "R4viO9hnz8U",
-      "url": "https://www.youtube.com/shorts/R4viO9hnz8U",
-      "creator": "Cleo Abram",
-      "title": "What’s In This Giant Hole?",
-      "fact": {
-        "id": "f-sci-39",
-        "text": "ITER, a fusion machine built by 35 countries in France, will heat plasma to 150 million °C, 10x the Sun's core.",
-        "source_url": "https://www.iter.org/facts-figures",
-        "source_name": "ITER Organization"
-      }
-    },
-    {
-      "id": "youtube:LDloLvb3yno",
-      "interest": "science",
-      "platform": "youtube",
-      "embedId": "LDloLvb3yno",
-      "url": "https://www.youtube.com/shorts/LDloLvb3yno",
-      "creator": "Veritasium",
-      "title": "This is not a thread...",
-      "fact": {
-        "id": "f-sci-40",
-        "text": "ASML's chipmaking machines make EUV light by blasting 50,000 tin droplets every second.",
-        "source_url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
-        "source_name": "ASML"
-      }
-    },
-    {
-      "id": "body-Tqj_iQORgLI",
-      "interest": "body",
-      "platform": "youtube",
-      "embedId": "Tqj_iQORgLI",
-      "url": "https://www.youtube.com/shorts/Tqj_iQORgLI",
-      "creator": "Zack D. Films",
-      "title": "Why Lifting With One Arm Helps The Other",
-      "fact": {
-        "id": "f-body-Tqj_iQORgLI",
-        "text": "Training one arm can limit strength loss in the other arm while it's in a cast, an effect called cross-education.",
-        "source_url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.91331.2008",
-        "source_name": "Journal of Applied Physiology (2009)"
-      }
-    },
-    {
-      "id": "body-m1wfEKLD8t0",
-      "interest": "body",
-      "platform": "youtube",
-      "embedId": "m1wfEKLD8t0",
-      "url": "https://www.youtube.com/shorts/m1wfEKLD8t0",
-      "creator": "Zack D. Films",
-      "title": "How Doctors Preserve Removed Skull Bone",
-      "fact": {
-        "id": "f-body-m1wfEKLD8t0",
-        "text": "When part of the skull is removed to relieve brain swelling, surgeons sometimes store the bone under the skin of the belly until it can go back.",
-        "source_url": "https://thejns.org/view/journals/j-neurosurg/129/6/article-p1604.xml",
-        "source_name": "Journal of Neurosurgery (2018)"
-      }
-    },
-    {
-      "id": "body-JKu-fdhvbB8",
-      "interest": "body",
-      "platform": "youtube",
-      "embedId": "JKu-fdhvbB8",
-      "url": "https://www.youtube.com/shorts/JKu-fdhvbB8",
-      "creator": "Cleo Abram",
-      "title": "How Laparoscopic Surgery Works",
-      "fact": {
-        "id": "f-body-JKu-fdhvbB8",
-        "text": "Laparoscopic (keyhole) surgery works through small cuts, which usually means less pain and a faster recovery than open surgery.",
-        "source_url": "https://medlineplus.gov/lab-tests/laparoscopy/",
-        "source_name": "MedlinePlus (NIH)"
-      }
-    },
-    {
-      "id": "body-GBMZAl8C7ig",
-      "interest": "body",
-      "platform": "youtube",
-      "embedId": "GBMZAl8C7ig",
-      "url": "https://www.youtube.com/shorts/GBMZAl8C7ig",
-      "creator": "Cleo Abram",
-      "title": "Why Are Zombies Green?",
-      "fact": {
-        "id": "f-body-GBMZAl8C7ig",
-        "text": "After death, muscles stiffen within hours (rigor mortis), then relax again over the next one to two days as muscle proteins break down.",
-        "source_url": "https://emedicine.medscape.com/article/1680032-overview",
-        "source_name": "Medscape: Postmortem Changes"
-      }
-    },
-    {
-      "id": "body-3Bc2UXVk5ug",
-      "interest": "body",
-      "platform": "youtube",
-      "embedId": "3Bc2UXVk5ug",
-      "url": "https://www.youtube.com/shorts/3Bc2UXVk5ug",
-      "creator": "Cleo Abram",
-      "title": "You're Dead. What Next?",
-      "fact": {
-        "id": "f-body-3Bc2UXVk5ug",
-        "text": "Brain cells are so sensitive to oxygen loss that some start dying less than 5 minutes after their supply stops.",
-        "source_url": "https://medlineplus.gov/ency/article/001435.htm",
-        "source_name": "MedlinePlus (NIH): Cerebral hypoxia"
-      }
-    },
-    {
-      "id": "psychology-JP9am9UYRUo",
-      "interest": "psychology",
-      "platform": "youtube",
-      "embedId": "JP9am9UYRUo",
-      "url": "https://www.youtube.com/shorts/JP9am9UYRUo",
-      "creator": "Zack D. Films",
-      "title": "Why Half-Done Tasks Stay In Your Mind",
-      "fact": {
-        "id": "f-psychology-JP9am9UYRUo",
-        "text": "Interrupted, unfinished tasks tend to be remembered better than finished ones. It's called the Zeigarnik effect, first described in 1927.",
-        "source_url": "https://dictionary.apa.org/zeigarnik-effect",
-        "source_name": "APA Dictionary of Psychology"
-      }
-    },
-    {
-      "id": "psychology-lYHr5TjpVBE",
-      "interest": "psychology",
-      "platform": "youtube",
-      "embedId": "lYHr5TjpVBE",
-      "url": "https://www.youtube.com/shorts/lYHr5TjpVBE",
-      "creator": "Big Think",
-      "title": "How gaslighting actually works | Ramani Durvasula",
-      "fact": {
-        "id": "f-psychology-lYHr5TjpVBE",
-        "text": "Gaslighting means manipulating someone into doubting their own perceptions, experiences or memory of events.",
-        "source_url": "https://dictionary.apa.org/gaslight",
-        "source_name": "APA Dictionary of Psychology"
-      }
-    },
-    {
-      "id": "psychology-9UtyrAipobI",
-      "interest": "psychology",
-      "platform": "youtube",
-      "embedId": "9UtyrAipobI",
-      "url": "https://www.youtube.com/shorts/9UtyrAipobI",
-      "creator": "Big Think",
-      "title": "The hidden trap of overthinking | Lisa Damour",
-      "fact": {
-        "id": "f-psychology-9UtyrAipobI",
-        "text": "Talking through feelings usually helps, but rumination, repeatedly dwelling on distress, can make you feel worse and is linked to depression and anxiety.",
-        "source_url": "https://www.psychiatry.org/news-room/apa-blogs/rumination-a-cycle-of-negative-thinking/",
-        "source_name": "American Psychiatric Association"
-      }
-    },
-    {
-      "id": "psychology-eXv6fWonvUM",
-      "interest": "psychology",
-      "platform": "youtube",
-      "embedId": "eXv6fWonvUM",
-      "url": "https://www.youtube.com/shorts/eXv6fWonvUM",
-      "creator": "Mark Rober",
-      "title": "Can You Scientifically Measure Fun?",
-      "fact": {
-        "id": "f-psychology-eXv6fWonvUM",
-        "text": "Cortisol, a stress hormone, can be measured in saliva, so researchers widely use spit samples as a stress marker.",
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/19095358/",
-        "source_name": "Psychoneuroendocrinology (Hellhammer et al., 2009)"
-      }
-    },
-    {
-      "id": "psychology-wNUZ7xZIx80",
-      "interest": "psychology",
-      "platform": "youtube",
-      "embedId": "wNUZ7xZIx80",
-      "url": "https://www.youtube.com/shorts/wNUZ7xZIx80",
-      "creator": "Zack D. Films",
-      "title": "How Fear Can Turn Into Attachment",
-      "fact": {
-        "id": "f-psychology-wNUZ7xZIx80",
-        "text": "Psychologists call strong attachments to an abuser traumatic bonding, driven by a power imbalance and alternating good and bad treatment.",
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/8193053/",
-        "source_name": "Violence and Victims (Dutton & Painter, 1993)"
-      }
-    },
-    {
-      "id": "technology-ai1gIWacf0I",
-      "interest": "technology",
-      "platform": "youtube",
-      "embedId": "ai1gIWacf0I",
-      "url": "https://www.youtube.com/shorts/ai1gIWacf0I",
-      "creator": "Marques Brownlee",
-      "title": "This can SEE Sound!",
-      "fact": {
-        "id": "f-technology-ai1gIWacf0I",
-        "text": "Acoustic cameras locate sounds by comparing when they reach each of many microphones, then overlay a color map on the video image.",
-        "source_url": "https://www.ibp.fraunhofer.de/en/building-physics-testing/acoustic-camera.html",
-        "source_name": "Fraunhofer Institute for Building Physics"
-      }
-    },
-    {
-      "id": "technology-2JOWMS3X-nM",
-      "interest": "technology",
-      "platform": "youtube",
-      "embedId": "2JOWMS3X-nM",
-      "url": "https://www.youtube.com/shorts/2JOWMS3X-nM",
-      "creator": "The B1M",
-      "title": "Russia is Building a Nuclear Power Plant Inside NATO",
-      "fact": {
-        "id": "f-technology-2JOWMS3X-nM",
-        "text": "Turkey's first nuclear plant, Akkuyu, is being built by Russia with four 1,200 MW reactors, 4,800 MW in total.",
-        "source_url": "https://world-nuclear.org/information-library/country-profiles/countries-t-z/turkey",
-        "source_name": "World Nuclear Association"
-      }
-    },
-    {
-      "id": "technology-zvhsJFAS-pk",
-      "interest": "technology",
-      "platform": "youtube",
-      "embedId": "zvhsJFAS-pk",
-      "url": "https://www.youtube.com/shorts/zvhsJFAS-pk",
-      "creator": "The B1M",
-      "title": "The World's MOST DANGEROUS Demolition Project",
-      "fact": {
-        "id": "f-technology-zvhsJFAS-pk",
-        "text": "Melted fuel at Fukushima Daiichi is so radioactive that it's being retrieved with remotely operated telescopic devices and robotic arms.",
-        "source_url": "https://spectrum.ieee.org/fukushima-reactor",
-        "source_name": "IEEE Spectrum"
-      }
-    },
-    {
-      "id": "technology-sY4SaeDwM_Y",
-      "interest": "technology",
-      "platform": "youtube",
-      "embedId": "sY4SaeDwM_Y",
-      "url": "https://www.youtube.com/shorts/sY4SaeDwM_Y",
-      "creator": "Cleo Abram",
-      "title": "This Plane Is Bringing Supersonic BACK",
-      "fact": {
-        "id": "f-technology-sY4SaeDwM_Y",
-        "text": "In January 2025, Boom's XB-1 broke the sound barrier without its sonic boom reaching the ground, thanks to an effect called Mach cutoff.",
-        "source_url": "https://www.newscientist.com/article/2467745-how-the-xb-1-aircraft-went-supersonic-without-a-sonic-boom/",
-        "source_name": "New Scientist"
-      }
-    },
-    {
-      "id": "technology-UlBFeDhGzx0",
-      "interest": "technology",
-      "platform": "youtube",
-      "embedId": "UlBFeDhGzx0",
-      "url": "https://www.youtube.com/shorts/UlBFeDhGzx0",
-      "creator": "Cleo Abram",
-      "title": "Why Robots Suck At Hands",
-      "fact": {
-        "id": "f-technology-UlBFeDhGzx0",
-        "text": "Each human hand has 27 bones, so your hands hold about a quarter of your body's 206 bones. That's one reason robot hands are so hard to build.",
-        "source_url": "https://my.clevelandclinic.org/health/diseases/broken-hand",
-        "source_name": "Cleveland Clinic"
-      }
-    },
-    {
-      "id": "geography-jZm9btwgav0",
-      "interest": "geography",
-      "platform": "youtube",
-      "embedId": "jZm9btwgav0",
-      "url": "https://www.youtube.com/shorts/jZm9btwgav0",
-      "creator": "Johnny Harris",
-      "title": "How the Nile created a civilization",
-      "fact": {
-        "id": "f-geography-jZm9btwgav0",
-        "text": "Egypt's yearly Nile flood left dark, fertile silt on the fields. Ancient Egyptians called their land Kemet, meaning black land.",
-        "source_url": "https://www.nationalgeographic.com/history/article/nile-flooding-ancient-egypt",
-        "source_name": "National Geographic"
-      }
-    },
-    {
-      "id": "geography-HELyBiuMG5c",
-      "interest": "geography",
-      "platform": "youtube",
-      "embedId": "HELyBiuMG5c",
-      "url": "https://www.youtube.com/shorts/HELyBiuMG5c",
-      "creator": "Johnny Harris",
-      "title": "This is life along the Nile",
-      "fact": {
-        "id": "f-geography-HELyBiuMG5c",
-        "text": "The Blue Nile starts at Lake Tana in Ethiopia, and rivers from the Ethiopian highlands supply 85 to 90% of the Nile's yearly flow.",
-        "source_url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf",
-        "source_name": "Nile Basin Initiative"
-      }
-    },
-    {
-      "id": "geography-vVvPtfCukBE",
-      "interest": "geography",
-      "platform": "youtube",
-      "embedId": "vVvPtfCukBE",
-      "url": "https://www.youtube.com/shorts/vVvPtfCukBE",
-      "creator": "Cleo Abram",
-      "title": "Lightning Strikes This Spot 300 Days A Year",
-      "fact": {
-        "id": "f-geography-vVvPtfCukBE",
-        "text": "Lake Maracaibo in Venezuela is Earth's top lightning hotspot, averaging about 233 flashes per square kilometer each year.",
-        "source_url": "https://www.nasa.gov/missions/trmm/earths-new-lightning-capital-revealed/",
-        "source_name": "NASA"
-      }
-    },
-    {
-      "id": "geography-RNBYuirhCnQ",
-      "interest": "geography",
-      "platform": "youtube",
-      "embedId": "RNBYuirhCnQ",
-      "url": "https://www.youtube.com/shorts/RNBYuirhCnQ",
-      "creator": "The B1M",
-      "title": "Saudi Arabia is Planting a MILLION Trees In The DESERT",
-      "fact": {
-        "id": "f-geography-RNBYuirhCnQ",
-        "text": "Cities form heat islands: US urban areas run about 1 to 7°F hotter than outlying areas by day, and trees help cool them.",
-        "source_url": "https://www.epa.gov/heatislands/what-are-heat-islands",
-        "source_name": "US EPA"
-      }
-    },
-    {
-      "id": "geography-D4QNDBfNwGM",
-      "interest": "geography",
-      "platform": "youtube",
-      "embedId": "D4QNDBfNwGM",
-      "url": "https://www.youtube.com/shorts/D4QNDBfNwGM",
-      "creator": "The B1M",
-      "title": "The UAE's New Passenger Railway",
-      "fact": {
-        "id": "f-geography-D4QNDBfNwGM",
-        "text": "Each freight train on the UAE's national railway can take up to 300 trucks off the road.",
-        "source_url": "https://corporate.etihadrail.ae/en/newsroom/press/etihad-rail-launches-regions-first-carbon-emission-avoidance-and-reduction-certificates",
-        "source_name": "Etihad Rail"
-      }
-    },
-    {
-      "id": "food-THHMU7vBeco",
-      "interest": "food",
-      "platform": "youtube",
-      "embedId": "THHMU7vBeco",
-      "url": "https://www.youtube.com/shorts/THHMU7vBeco",
-      "creator": "Business Insider",
-      "title": "Sudan produces 80% of the world's gum arabic. Here is how farmers collect it.",
-      "fact": {
-        "id": "f-food-THHMU7vBeco",
-        "text": "Gum arabic, a food additive collected as dried sap from acacia trees, comes mostly from Sudan, which supplies roughly 70 to 80% of world production.",
-        "source_url": "https://www.fao.org/4/x5326e/x5326e08.htm",
-        "source_name": "FAO (UN)"
-      }
-    },
-    {
-      "id": "food-Twvo0Jhaw14",
-      "interest": "food",
-      "platform": "youtube",
-      "embedId": "Twvo0Jhaw14",
-      "url": "https://www.youtube.com/shorts/Twvo0Jhaw14",
-      "creator": "Great Big Story",
-      "title": "Welcome to Eat German, Speak German",
-      "fact": {
-        "id": "f-food-Twvo0Jhaw14",
-        "text": "Germany has more than 3,000 bread varieties, and its bread culture is on the national UNESCO list of intangible cultural heritage.",
-        "source_url": "https://www.deutschland.de/en/topic/life/german-bread-and-bread-culture",
-        "source_name": "deutschland.de"
-      }
-    },
-    {
-      "id": "food-YaBdae2Hqjg",
-      "interest": "food",
-      "platform": "youtube",
-      "embedId": "YaBdae2Hqjg",
-      "url": "https://www.youtube.com/shorts/YaBdae2Hqjg",
-      "creator": "Business Insider",
-      "title": "Take an inside look at Sysco's massive warehouses",
-      "fact": {
-        "id": "f-food-YaBdae2Hqjg",
-        "text": "Sysco is a broadline distributor: it supplies restaurants, hospitals and schools with a full line of food plus non-food items.",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/96021/000009602126000033/syy-20260627.htm",
-        "source_name": "Sysco annual report (SEC filing)"
-      }
-    },
-    {
-      "id": "food-xlNKNnXdtN4",
-      "interest": "food",
-      "platform": "youtube",
-      "embedId": "xlNKNnXdtN4",
-      "url": "https://www.youtube.com/shorts/xlNKNnXdtN4",
-      "creator": "Veritasium",
-      "title": "These ponds help support half the people on Earth",
-      "fact": {
-        "id": "f-food-xlNKNnXdtN4",
-        "text": "Potassium is named after potash, a substance people once recovered from wood ashes.",
-        "source_url": "https://www.usgs.gov/publications/mineral-month-potash",
-        "source_name": "US Geological Survey"
-      }
-    },
-    {
-      "id": "food-KNUvtyqbqDc",
-      "interest": "food",
-      "platform": "youtube",
-      "embedId": "KNUvtyqbqDc",
-      "url": "https://www.youtube.com/shorts/KNUvtyqbqDc",
-      "creator": "Zack D. Films",
-      "title": "How Food Companies Make You Eat More",
-      "fact": {
-        "id": "f-food-KNUvtyqbqDc",
-        "text": "Food scientist Howard Moskowitz popularized the bliss point, the amount of sugar, salt or fat at which people like a food most.",
-        "source_url": "https://retroreport.org/video/bliss-point-how-food-companies-make-us-crave-their-products/",
-        "source_name": "Retro Report"
-      }
-    },
-    {
-      "id": "art-M_hr2SbTx2c",
-      "interest": "art",
-      "platform": "youtube",
-      "embedId": "M_hr2SbTx2c",
-      "url": "https://www.youtube.com/shorts/M_hr2SbTx2c",
-      "creator": "The B1M",
-      "title": "What is a GROUNDscraper?",
-      "fact": {
-        "id": "f-art-M_hr2SbTx2c",
-        "text": "A groundscraper is like a skyscraper on its side: only a few stories tall but spread out horizontally. The Pentagon is a classic example.",
-        "source_url": "https://www.ube.ac.uk/whats-happening/articles/groundscrapers/",
-        "source_name": "University of the Built Environment"
-      }
-    },
-    {
-      "id": "art-RA6vVzepMZU",
-      "interest": "art",
-      "platform": "youtube",
-      "embedId": "RA6vVzepMZU",
-      "url": "https://www.youtube.com/shorts/RA6vVzepMZU",
-      "creator": "Architectural Digest",
-      "title": "Why America's Richest Families Copied European Palaces",
-      "fact": {
-        "id": "f-art-RA6vVzepMZU",
-        "text": "The Elms, a Gilded Age mansion in Newport, Rhode Island, was modeled on the 18th-century Château d'Asnières outside Paris.",
-        "source_url": "https://www.newportmansions.org/mansions-and-gardens/the-elms/history/",
-        "source_name": "Preservation Society of Newport County"
-      }
-    },
-    {
-      "id": "art-5Ct2nE3o8qQ",
-      "interest": "art",
-      "platform": "youtube",
-      "embedId": "5Ct2nE3o8qQ",
-      "url": "https://www.youtube.com/shorts/5Ct2nE3o8qQ",
-      "creator": "The B1M",
-      "title": "The World's OLDEST Construction Project",
-      "fact": {
-        "id": "f-art-5Ct2nE3o8qQ",
-        "text": "In 2026, Barcelona's Sagrada Família reached its full height of 172.5 m with the cross on its central tower, but the basilica still isn't finished.",
-        "source_url": "https://apnews.com/article/spain-barcelona-gaudi-sagrada-familia-church-ba90e5211913fa954ff63d54dd6efa69",
-        "source_name": "AP News"
-      }
-    },
-    {
-      "id": "art-PpIfxDziscg",
-      "interest": "art",
-      "platform": "youtube",
-      "embedId": "PpIfxDziscg",
-      "url": "https://www.youtube.com/shorts/PpIfxDziscg",
-      "creator": "The B1M",
-      "title": "Why NORTH KOREA Built a Beach Resort",
-      "fact": {
-        "id": "f-art-PpIfxDziscg",
-        "text": "North Korea's Wonsan Kalma beach resort started construction in 2018 and opened in 2025, after years of delays.",
-        "source_url": "https://www.bbc.com/news/articles/cwyrk588dlro",
-        "source_name": "BBC"
-      }
-    },
-    {
-      "id": "art-SlHi0eWaibk",
-      "interest": "art",
-      "platform": "youtube",
-      "embedId": "SlHi0eWaibk",
-      "url": "https://www.youtube.com/shorts/SlHi0eWaibk",
-      "creator": "The B1M",
-      "title": "Russia's Most REMOTE Megaproject",
-      "fact": {
-        "id": "f-art-SlHi0eWaibk",
-        "text": "Russia built the Vostochny Cosmodrome in its Far East to reduce reliance on the Baikonur Cosmodrome in Kazakhstan.",
-        "source_url": "https://www.reuters.com/world/what-is-space-launch-facility-where-kim-putin-are-meeting-2023-09-13/",
-        "source_name": "Reuters"
-      }
-    }
-  ]
+ "generated_at": "2026-12-12",
+ "source": "Oriane search_contents (YouTube Shorts with transcripts); facts checked by hand",
+ "videos": [
+  {
+   "id": "youtube:aJv3QJrFp_Q",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "aJv3QJrFp_Q",
+   "url": "https://www.youtube.com/shorts/aJv3QJrFp_Q",
+   "creator": "Mark Rober",
+   "title": "How Big Is a Shooting Star?",
+   "fact": {
+    "id": "f-spa-01",
+    "text": "Most shooting stars come from specks between a sand grain and a small pebble, hitting the air at up to 160,000 mph.",
+    "source_url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/",
+    "source_name": "American Meteor Society"
+   },
+   "score": {
+    "value": 83,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Most shooting stars are smaller than a single grain of sand.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "American Meteor Society: Meteor FAQ",
+        "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+       },
+       {
+        "name": "NASA: Meteors & Meteorites facts",
+        "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+       }
+      ],
+      "note": "Sources say most visible meteors come from particles between a grain of sand and a small pebble, so 'smaller than a grain of sand' is only true for some."
+     },
+     {
+      "text": "Meteoroids hit the atmosphere at up to 160,000 mph.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "American Meteor Society: Meteor FAQ",
+        "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+       },
+       {
+        "name": "Royal Belgian Institute for Space Aeronomy",
+        "url": "https://www.aeronomie.be/en/encyclopedia/meteor-space-debris-particle-flying-through-atmosphere"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "RJ (Scaringe) is the CEO of Rivian.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Rivian: Our Company (leadership)",
+        "url": "https://rivian.com/our-company"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Most shooting stars are specks of space rock, from a grain of sand to a small pebble, hitting the air at up to 160,000 mph."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: a tiny fleck of rock vaporises as it hits the atmosphere, making the glowing streak.",
+       {
+        "text": "Meteors enter the atmosphere at 11 to 72 km/s (25,000 to 160,000 mph); the light comes from the particle's kinetic energy exciting air along its path, not from its size.",
+        "src": {
+         "name": "American Meteor Society: Meteor FAQ",
+         "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Meteoroid: the rock while it is still in space.",
+       "Meteor (shooting star): the streak of light in the air.",
+       {
+        "text": "Meteorite: a piece that survives to reach the ground.",
+        "src": {
+         "name": "NASA: Meteors & Meteorites facts",
+         "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "American Meteor Society: Meteor FAQ",
+        "src": {
+         "name": "American Meteor Society: Meteor FAQ",
+         "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+        }
+       },
+       {
+        "text": "Royal Belgian Institute for Space Aeronomy",
+        "src": {
+         "name": "Royal Belgian Institute for Space Aeronomy",
+         "url": "https://www.aeronomie.be/en/encyclopedia/meteor-space-debris-particle-flying-through-atmosphere"
+        }
+       },
+       {
+        "text": "NASA: Meteors & Meteorites facts",
+        "src": {
+         "name": "NASA: Meteors & Meteorites facts",
+         "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:d2jE022Zg6M",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "d2jE022Zg6M",
+   "url": "https://www.youtube.com/shorts/d2jE022Zg6M",
+   "creator": "Cleo Abram",
+   "title": "How Old Are You On Each Planet?",
+   "fact": {
+    "id": "f-spa-02",
+    "text": "A day on Venus (243 Earth days) is longer than its year (225 Earth days).",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "source_name": "NASA Science"
+   },
+   "score": {
+    "value": 93,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Mercury goes around the Sun every 88 Earth days, so a 30-year-old would be about to turn 125 there.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Mercury facts",
+        "url": "https://science.nasa.gov/mercury/facts/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Mercury spins so slowly that you'd have a birthday every day and a half.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA: Mercury facts",
+        "url": "https://science.nasa.gov/mercury/facts/"
+       }
+      ],
+      "note": "True for Mercury's 59-day spin, but a full Mercury solar day (sunrise to sunrise) lasts 176 Earth days, two Mercury years."
+     },
+     {
+      "text": "One Venus day is longer than its year of 225 Earth days; a 30-year-old would be 48 there.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Venus facts",
+        "url": "https://science.nasa.gov/venus/venus-facts/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "A 30-year-old would be about 16 on Mars, 2 on Jupiter, just past 1 on Saturn and not yet 1 on Uranus.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Mars facts",
+        "url": "https://science.nasa.gov/mars/facts/"
+       },
+       {
+        "name": "NASA: Jupiter facts",
+        "url": "https://science.nasa.gov/jupiter/facts/"
+       },
+       {
+        "name": "NASA: Saturn facts",
+        "url": "https://science.nasa.gov/saturn/facts/"
+       },
+       {
+        "name": "NASA: Uranus facts",
+        "url": "https://science.nasa.gov/uranus/facts/"
+       }
+      ],
+      "note": "Worked out from NASA's orbital periods: 687 days, 11.9, 29.4 and 84 years."
+     },
+     {
+      "text": "Jupiter spins faster than any other planet, so a 30-year-old would be about 26,000 Jupiter days old.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Jupiter facts",
+        "url": "https://science.nasa.gov/jupiter/facts/"
+       },
+       {
+        "name": "NASA Ames: Jupiter is the fastest spinning planet",
+        "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Jupiter spins so fast it bulges at the middle.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA Ames: Jupiter is the fastest spinning planet",
+        "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+       },
+       {
+        "name": "NASA Space Place: Why are planets round?",
+        "url": "https://spaceplace.nasa.gov/planets-round/en/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Neptune was discovered in 1846 and completed its first orbit since then in 2011.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Neptune facts",
+        "url": "https://science.nasa.gov/neptune/facts/"
+       },
+       {
+        "name": "NASA Hubble: Neptune completes its first circuit since discovery",
+        "url": "https://science.nasa.gov/missions/hubble/neptune-completes-its-first-circuit-around-the-sun-since-its-discovery/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "A day on Venus (243 Earth days) is longer than its year (225 Earth days)."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: your age depends on how long a planet takes to orbit the Sun, and your 'days' depend on how fast it spins.",
+       {
+        "text": "Venus spins very slowly (one rotation takes 243 Earth days) while it orbits the Sun every 225 Earth days.",
+        "src": {
+         "name": "NASA: Venus facts",
+         "url": "https://science.nasa.gov/venus/venus-facts/"
+        }
+       },
+       {
+        "text": "Jupiter spins once about every 10 hours, the shortest day of any planet, and that fast spin makes it bulge at the equator.",
+        "src": {
+         "name": "NASA Ames: Jupiter is the fastest spinning planet",
+         "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Orbital period (year): time to go once around the Sun.",
+       "Rotation period (day): time to spin once.",
+       {
+        "text": "Equatorial bulge: extra width at the equator caused by spinning.",
+        "src": {
+         "name": "NASA Space Place: Why are planets round?",
+         "url": "https://spaceplace.nasa.gov/planets-round/en/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: Venus facts",
+        "src": {
+         "name": "NASA: Venus facts",
+         "url": "https://science.nasa.gov/venus/venus-facts/"
+        }
+       },
+       {
+        "text": "NASA: Mercury facts",
+        "src": {
+         "name": "NASA: Mercury facts",
+         "url": "https://science.nasa.gov/mercury/facts/"
+        }
+       },
+       {
+        "text": "NASA: Jupiter facts",
+        "src": {
+         "name": "NASA: Jupiter facts",
+         "url": "https://science.nasa.gov/jupiter/facts/"
+        }
+       },
+       {
+        "text": "NASA: Neptune facts",
+        "src": {
+         "name": "NASA: Neptune facts",
+         "url": "https://science.nasa.gov/neptune/facts/"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:rkPSB5WjL5o",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "rkPSB5WjL5o",
+   "url": "https://www.youtube.com/shorts/rkPSB5WjL5o",
+   "creator": "Cleo Abram",
+   "title": "Saturn’s Rings Are Disappearing",
+   "fact": {
+    "id": "f-spa-03",
+    "text": "Cassini data suggest Saturn's rings are at most a few hundred million years old, far younger than the planet.",
+    "source_url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/",
+    "source_name": "NASA"
+   },
+   "score": {
+    "value": 92,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Scientists first thought Saturn's rings were as old as the planet, over 4.5 billion years.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA: Saturn is losing its rings at worst-case rate",
+        "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+       }
+      ],
+      "note": "NASA notes the long-standing question of whether the rings formed with Saturn; the source describes the debate rather than a single earlier consensus."
+     },
+     {
+      "text": "Cassini found the rings are likely only about 100 to 400 million years old.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA Ames: Saturn's rings young and ephemeral",
+        "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Sharks have been on Earth longer than Saturn has had rings.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Natural History Museum: shark evolution timeline",
+        "url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html"
+       },
+       {
+        "name": "NASA Ames: Saturn's rings young and ephemeral",
+        "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+       }
+      ],
+      "note": "Earliest shark evidence is about 450 million years old."
+     },
+     {
+      "text": "Ring particles are ground up by tiny meteors, charged by sunlight and pulled by Saturn's magnetic field into the planet.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Saturn is losing its rings at worst-case rate",
+        "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "In 2017 Cassini measured up to 10,000 kg of ring material raining onto Saturn every second.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Southwest Research Institute: ring downpour",
+        "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+       },
+       {
+        "name": "NASA: Saturn is losing its rings at worst-case rate",
+        "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The rings could be gone in about 100 million years.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Saturn is losing its rings at worst-case rate",
+        "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Cassini data suggest Saturn's rings are at most a few hundred million years old, far younger than the planet."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: ring particles are ground up by tiny meteors, electrically charged by sunlight, then pulled along Saturn's magnetic field and gravity into the planet as 'ring rain'.",
+       {
+        "text": "Cassini's final orbits measured material falling from the rings into Saturn's atmosphere at up to 10,000 kg per second.",
+        "src": {
+         "name": "Southwest Research Institute: ring downpour",
+         "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Ring rain: ring material falling into Saturn.",
+       "Micrometeoroid: a dust-sized space rock.",
+       "Cassini: the NASA spacecraft that orbited Saturn until 2017."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA Ames: Saturn's rings young and ephemeral",
+        "src": {
+         "name": "NASA Ames: Saturn's rings young and ephemeral",
+         "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+        }
+       },
+       {
+        "text": "NASA: Saturn is losing its rings at worst-case rate",
+        "src": {
+         "name": "NASA: Saturn is losing its rings at worst-case rate",
+         "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+        }
+       },
+       {
+        "text": "Southwest Research Institute: ring downpour",
+        "src": {
+         "name": "Southwest Research Institute: ring downpour",
+         "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+        }
+       },
+       {
+        "text": "Natural History Museum: shark evolution timeline",
+        "src": {
+         "name": "Natural History Museum: shark evolution timeline",
+         "url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:Jt7gjSnGWvM",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "Jt7gjSnGWvM",
+   "url": "https://www.youtube.com/shorts/Jt7gjSnGWvM",
+   "creator": "Cleo Abram",
+   "title": "The Biggest Asteroid That Ever Hit Earth",
+   "fact": {
+    "id": "f-spa-04",
+    "text": "The 1908 Tunguska airburst over Siberia flattened about 80 million trees.",
+    "source_url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/",
+    "source_name": "NASA"
+   },
+   "score": {
+    "value": 86,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "There are likely millions of small asteroids (dog- to building-sized) near Earth.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA Planetary Defense Strategy (2023)",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+       }
+      ],
+      "note": "NASA estimates tens of millions of small near-Earth objects."
+     },
+     {
+      "text": "The 1908 object released about 15 megatons of TNT and flattened 80 million trees.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: 115 years ago, the Tunguska impact event",
+        "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+       },
+       {
+        "name": "NASA podcast: The Sky Is Falling",
+        "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The 1908 object only glanced off our atmosphere.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA: 115 years ago, the Tunguska impact event",
+        "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+       }
+      ],
+      "note": "It didn't hit the ground, but NASA describes it as exploding in the air, not glancing off."
+     },
+     {
+      "text": "The dinosaur-killing rock was roughly 10 km across.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA JPL: More evidence points to impact as dinosaur killer",
+        "url": "https://www.jpl.nasa.gov/news/more-evidence-points-to-impact-as-dinosaur-killer/"
+       }
+      ],
+      "note": "JPL cites a 10 to 14 km impactor."
+     },
+     {
+      "text": "1.8 billion years ago a nearly 15 km rock hit what is now Canada (Sudbury).",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA Earth Observatory: Sudbury impact structure",
+        "url": "https://earthobservatory.nasa.gov/images/148844/sudbury-impact-structure"
+       },
+       {
+        "name": "EGU 2020 abstract: Sudbury impact (10-15 km impactor)",
+        "url": "https://doi.org/10.5194/egusphere-egu2020-11"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "About 170 million years before that, a 20 km rock made the largest known impact structure, in South Africa (Vredefort).",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "UNESCO: Vredefort Dome",
+        "url": "https://whc.unesco.org/en/list/1162"
+       },
+       {
+        "name": "Allen et al. 2022, JGR Planets (NASA ADS abstract)",
+        "url": "https://ui.adsabs.harvard.edu/abs/2022JGRE..12707186A/abstract"
+       },
+       {
+        "name": "University of Rochester: Vredefort asteroid bigger than thought",
+        "url": "https://www.rochester.edu/newscenter/vredefort-crater-earth-asteroid-impact-structure-534222/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "We've found about 99% of the biggest asteroids near us.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA Planetary Defense Strategy (2023)",
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+       }
+      ],
+      "note": "NASA puts it at about 95% of near-Earth objects larger than 1 km."
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "The 1908 Tunguska airburst over Siberia flattened about 80 million trees."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: small rocks hit Earth all the time and burn up; bigger ones can release huge energy even without reaching the ground.",
+       {
+        "text": "The Tunguska object exploded in the air several kilometres above the ground, releasing roughly 10 to 30 megatons of energy.",
+        "src": {
+         "name": "NASA: 115 years ago, the Tunguska impact event",
+         "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Airburst: an asteroid exploding in the air before impact.",
+       "Megaton: energy of one million tons of TNT.",
+       "Impact structure: the remains of an ancient crater, like Sudbury or Vredefort."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: 115 years ago, the Tunguska impact event",
+        "src": {
+         "name": "NASA: 115 years ago, the Tunguska impact event",
+         "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+        }
+       },
+       {
+        "text": "NASA podcast: The Sky Is Falling",
+        "src": {
+         "name": "NASA podcast: The Sky Is Falling",
+         "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/"
+        }
+       },
+       {
+        "text": "NASA Earth Observatory: Sudbury impact structure",
+        "src": {
+         "name": "NASA Earth Observatory: Sudbury impact structure",
+         "url": "https://earthobservatory.nasa.gov/images/148844/sudbury-impact-structure"
+        }
+       },
+       {
+        "text": "UNESCO: Vredefort Dome",
+        "src": {
+         "name": "UNESCO: Vredefort Dome",
+         "url": "https://whc.unesco.org/en/list/1162"
+        }
+       },
+       {
+        "text": "NASA Planetary Defense Strategy (2023)",
+        "src": {
+         "name": "NASA Planetary Defense Strategy (2023)",
+         "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:EAuscabJPAk",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "EAuscabJPAk",
+   "url": "https://www.youtube.com/shorts/EAuscabJPAk",
+   "creator": "Veritasium",
+   "title": "Why do astronauts on the International Space Station float?",
+   "fact": {
+    "id": "f-spa-05",
+    "text": "Astronauts on the ISS still feel about 90% of Earth's gravity. They float because they're in constant free fall.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "source_name": "NASA"
+   },
+   "score": {
+    "value": 88,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "The ISS is only about 350 km up.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA: International Space Station reference",
+        "url": "https://www.nasa.gov/reference/international-space-station/"
+       }
+      ],
+      "note": "NASA gives an altitude of about 370 to 460 km."
+     },
+     {
+      "text": "At that height astronauts still feel about 90% of Earth's gravity.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: What is microgravity?",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Astronauts float because they and the station are constantly falling around Earth.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: What is microgravity?",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The station moves at about 28,000 km per hour.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: Space station facts and figures",
+        "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+       }
+      ],
+      "note": "NASA: 5 miles (8 km) per second, about 28,800 km/h."
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Astronauts on the ISS still feel about 90% of Earth's gravity. They float because they're in constant free fall."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: the station and everyone inside fall at the same rate, while moving sideways so fast that they keep missing the Earth.",
+       {
+        "text": "The station travels at about 5 miles (8 km) per second and circles Earth about every 90 minutes.",
+        "src": {
+         "name": "NASA: Space station facts and figures",
+         "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Microgravity: the floating feeling of free fall.",
+       "Free fall: moving only under gravity.",
+       "Orbit: falling around a planet while moving fast enough to miss it."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: What is microgravity?",
+        "src": {
+         "name": "NASA: What is microgravity?",
+         "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+        }
+       },
+       {
+        "text": "NASA: Space station facts and figures",
+        "src": {
+         "name": "NASA: Space station facts and figures",
+         "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        }
+       },
+       {
+        "text": "NASA: International Space Station reference",
+        "src": {
+         "name": "NASA: International Space Station reference",
+         "url": "https://www.nasa.gov/reference/international-space-station/"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:TZd3xs5A3mE",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "TZd3xs5A3mE",
+   "url": "https://www.youtube.com/shorts/TZd3xs5A3mE",
+   "creator": "Cleo Abram",
+   "title": "This Discovery Just Won the Nobel Prize in Physics",
+   "fact": {
+    "id": "f-spa-10",
+    "text": "The IceCube neutrino detector uses 5,160 sensors buried in a cubic kilometer of Antarctic ice.",
+    "source_url": "https://icecube.wisc.edu/about-us/facts/",
+    "source_name": "IceCube Neutrino Observatory"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "The detector's builder won the Nobel Prize in Physics.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Nobel Prize: Physics 2026 summary",
+        "url": "https://www.nobelprize.org/prizes/physics/2026/summary/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "IceCube spans a cubic kilometer of ice, using 86 boreholes.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "IceCube: Facts",
+        "url": "https://icecube.wisc.edu/about-us/facts/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The holes go nearly three times deeper than the tallest building is tall.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "IceCube: Facts",
+        "url": "https://icecube.wisc.edu/about-us/facts/"
+       },
+       {
+        "name": "CTBUH: Burj Khalifa official height (828 m)",
+        "url": "https://newsletter.ctbuh.org/eblast/BurjKhalifa/BurjKhalifaHeight.html"
+       }
+      ],
+      "note": "2,450 m deep vs Burj Khalifa's 828 m."
+     },
+     {
+      "text": "Over 5,000 detectors were dropped into the ice.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "IceCube: Facts",
+        "url": "https://icecube.wisc.edu/about-us/facts/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "In 2017 a neutrino was traced to a blazar about 4 billion light-years away.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+        "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "The IceCube neutrino detector uses 5,160 sensors buried in a cubic kilometer of Antarctic ice."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: thick ice shields the sensors from almost everything except neutrinos; when a neutrino hits an atom in the ice, the sensors catch the flash.",
+       {
+        "text": "In 2017 IceCube detected a high-energy neutrino traced to a blazar about 4 billion light-years away.",
+        "src": {
+         "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+         "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Neutrino: a nearly massless particle that rarely interacts with matter.",
+       "Blazar: a galaxy with a giant black hole firing a jet toward Earth.",
+       "Digital optical module: one IceCube light sensor."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "IceCube: Facts",
+        "src": {
+         "name": "IceCube: Facts",
+         "url": "https://icecube.wisc.edu/about-us/facts/"
+        }
+       },
+       {
+        "text": "Nobel Prize: Physics 2026 summary",
+        "src": {
+         "name": "Nobel Prize: Physics 2026 summary",
+         "url": "https://www.nobelprize.org/prizes/physics/2026/summary/"
+        }
+       },
+       {
+        "text": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+        "src": {
+         "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+         "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:m098QCfId0w",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "m098QCfId0w",
+   "url": "https://www.youtube.com/shorts/m098QCfId0w",
+   "creator": "Cleo Abram",
+   "title": "How Is Jonathan SO OLD?!",
+   "fact": {
+    "id": "f-ani-11",
+    "text": "Jonathan, a Seychelles giant tortoise on St Helena, is the oldest known living land animal, hatched around 1832.",
+    "source_url": "https://www.guinnessworldrecords.com/world-records/511806-oldest-living-land-animal",
+    "source_name": "Guinness World Records"
+   }
+  },
+  {
+   "id": "youtube:H636ZgZeA8U",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "H636ZgZeA8U",
+   "url": "https://www.youtube.com/shorts/H636ZgZeA8U",
+   "creator": "BBC Earth",
+   "title": "🦈 Tiger sharks 🤝 scientists 🔬 #FixingThePlanet #BBCEarth #Ocean #Biodiversity #Bahamas #Shorts",
+   "fact": {
+    "id": "f-ani-12",
+    "text": "Camera-tagged tiger sharks helped scientists map the world's largest known seagrass ecosystem, in the Bahamas.",
+    "source_url": "https://www.nature.com/articles/s41467-022-33926-1",
+    "source_name": "Nature Communications"
+   }
+  },
+  {
+   "id": "youtube:RC9RCV7FVqM",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "RC9RCV7FVqM",
+   "url": "https://www.youtube.com/shorts/RC9RCV7FVqM",
+   "creator": "BBC Earth",
+   "title": "The latest trend in underwater fashion 🦪 🐚 | BBC Earth",
+   "fact": {
+    "id": "f-ani-13",
+    "text": "Some sea urchins hold shells over themselves like hats, and they cover up more under UV light.",
+    "source_url": "https://doi.org/10.3354/meps213087",
+    "source_name": "Marine Ecology Progress Series"
+   }
+  },
+  {
+   "id": "youtube:MKG75j5lbog",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "MKG75j5lbog",
+   "url": "https://www.youtube.com/shorts/MKG75j5lbog",
+   "creator": "BBC Earth",
+   "title": "Dugongs 🤝 After dinner naps | BBC Earth",
+   "fact": {
+    "id": "f-ani-14",
+    "text": "Dugongs are called 'sea cows' because they graze on seagrass.",
+    "source_url": "https://www.dcceew.gov.au/environment/marine/marine-species/dugongs",
+    "source_name": "Australian Government DCCEEW"
+   }
+  },
+  {
+   "id": "youtube:rWXTARdR6C4",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "rWXTARdR6C4",
+   "url": "https://www.youtube.com/shorts/rWXTARdR6C4",
+   "creator": "BBC Earth",
+   "title": "Dinner, a spa treatment, and a sunbed session... not a bad day for a Mola mola 🪼☀️ | BBC Earth",
+   "fact": {
+    "id": "f-ani-15",
+    "text": "Ocean sunfish bask at the surface to rewarm after dives into cold, deep water.",
+    "source_url": "https://ocean.si.edu/ocean-life/fish/mola-mola-oceans-gentle-giant",
+    "source_name": "Smithsonian Ocean"
+   }
+  },
+  {
+   "id": "youtube:Gnh-NsSaCXE",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "Gnh-NsSaCXE",
+   "url": "https://www.youtube.com/shorts/Gnh-NsSaCXE",
+   "creator": "BBC Earth",
+   "title": "Hitching a ride! 🌊💨 #BluePlanet3",
+   "fact": {
+    "id": "f-ani-16",
+    "text": "Female argonauts are octopuses that build a thin shell-like case to carry their eggs.",
+    "source_url": "https://www.nhm.ac.uk/discover/argonauts-worlds-weirdest-octopuses.html",
+    "source_name": "Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:HaBmJc2FXdY",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "HaBmJc2FXdY",
+   "url": "https://www.youtube.com/shorts/HaBmJc2FXdY",
+   "creator": "BBC Earth",
+   "title": "It takes a village to raise a shark. 🦈💙 #BluePlanet3",
+   "fact": {
+    "id": "f-ani-17",
+    "text": "Aquarium-bred Indo-Pacific leopard sharks are being released in Raja Ampat, Indonesia, to bring the species back.",
+    "source_url": "https://reshark.org/",
+    "source_name": "ReShark"
+   }
+  },
+  {
+   "id": "youtube:o8q03Y7jc1Y",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "o8q03Y7jc1Y",
+   "url": "https://www.youtube.com/shorts/o8q03Y7jc1Y",
+   "creator": "BBC Earth",
+   "title": "For these tiny turtles, the journey to the ocean is anything but easy | BBC Earth",
+   "fact": {
+    "id": "f-ani-18",
+    "text": "Green sea turtle eggs incubate in warm sand for about two months before the hatchlings head for the sea.",
+    "source_url": "https://www.fisheries.noaa.gov/species/green-turtle",
+    "source_name": "NOAA Fisheries"
+   }
+  },
+  {
+   "id": "youtube:ycAyFu7VQAE",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "ycAyFu7VQAE",
+   "url": "https://www.youtube.com/shorts/ycAyFu7VQAE",
+   "creator": "Colossal Biosciences",
+   "title": "Why the Dodo Often Looks Wrong",
+   "fact": {
+    "id": "f-ani-19",
+    "text": "The classic chunky dodo image comes from Roelant Savery's 1620s painting, widely copied ever since.",
+    "source_url": "https://www.theguardian.com/culture/2011/jan/16/dodo-painting-natural-history-museum",
+    "source_name": "The Guardian / Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:GNatcGIV18A",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "GNatcGIV18A",
+   "url": "https://www.youtube.com/shorts/GNatcGIV18A",
+   "creator": "Cleo Abram",
+   "title": "Sharks Are WAY OLDER Than You Think",
+   "fact": {
+    "id": "f-ani-20",
+    "text": "Sharks appear in the fossil record before trees existed and have survived five mass extinctions.",
+    "source_url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html",
+    "source_name": "Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:hfjwGEZqLB0",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "hfjwGEZqLB0",
+   "url": "https://www.youtube.com/shorts/hfjwGEZqLB0",
+   "creator": "PBS Origins ",
+   "title": "Who Came On The Last Slave Ship To The U.S.?",
+   "fact": {
+    "id": "f-his-21",
+    "text": "The Clotilda, the last known slave ship to reach the U.S., arrived in Alabama in 1860, over 50 years after the trade was banned.",
+    "source_url": "https://ahc.alabama.gov/Clotilda.aspx",
+    "source_name": "Alabama Historical Commission"
+   }
+  },
+  {
+   "id": "youtube:Ig-R9NMGwwE",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "Ig-R9NMGwwE",
+   "url": "https://www.youtube.com/shorts/Ig-R9NMGwwE",
+   "creator": "PBS Origins ",
+   "title": "The Lesbian Conductor Who Defied the Nazis",
+   "fact": {
+    "id": "f-his-22",
+    "text": "Frieda Belinfante, one of Europe's first female professional conductors, joined the Dutch resistance against the Nazis.",
+    "source_url": "https://www.ushmm.org/learn/podcasts-and-audio/12-years-that-shook-the-world/looking-danger-in-the-eye",
+    "source_name": "U.S. Holocaust Memorial Museum"
+   }
+  },
+  {
+   "id": "youtube:DjrTqF24s34",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "DjrTqF24s34",
+   "url": "https://www.youtube.com/shorts/DjrTqF24s34",
+   "creator": "Epic History",
+   "title": "Waterloo 1815: Charge of the Heavy Brigade",
+   "fact": {
+    "id": "f-his-23",
+    "text": "General Sir Thomas Picton was killed at Waterloo by a musket ball to the head.",
+    "source_url": "https://collection.nam.ac.uk/detail.php?acc=1963-10-270-1",
+    "source_name": "National Army Museum"
+   }
+  },
+  {
+   "id": "youtube:JnibGaMgRSY",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "JnibGaMgRSY",
+   "url": "https://www.youtube.com/shorts/JnibGaMgRSY",
+   "creator": "PBS Origins ",
+   "title": "The truth about the Lavender Scare",
+   "fact": {
+    "id": "f-his-24",
+    "text": "In 1953, Eisenhower's Executive Order 10450 led to thousands of gay federal workers being fired: the Lavender Scare.",
+    "source_url": "https://www.nps.gov/articles/000/lavender-scare.htm",
+    "source_name": "U.S. National Park Service"
+   }
+  },
+  {
+   "id": "youtube:5DW4OmS8DQc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "5DW4OmS8DQc",
+   "url": "https://www.youtube.com/shorts/5DW4OmS8DQc",
+   "creator": "PBS Origins ",
+   "title": "Wait, when did Native Americans become citizens?",
+   "fact": {
+    "id": "f-his-25",
+    "text": "The Indian Citizenship Act of 1924 made all Native Americans born in the U.S. citizens.",
+    "source_url": "https://loc.gov/item/today-in-history/june-02",
+    "source_name": "Library of Congress"
+   }
+  },
+  {
+   "id": "youtube:ajAcM45XzKc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "ajAcM45XzKc",
+   "url": "https://www.youtube.com/shorts/ajAcM45XzKc",
+   "creator": "Epic History",
+   "title": "Stalin's Brutal Invasion of Finland: The Unexpected Military Disaster",
+   "fact": {
+    "id": "f-his-26",
+    "text": "The name 'Molotov cocktail' comes from the Winter War, when Finns used fire bottles against Soviet tanks.",
+    "source_url": "https://www.wordorigins.org/big-list-entries/molotov-cocktail",
+    "source_name": "Wordorigins.org"
+   }
+  },
+  {
+   "id": "youtube:ghjNmPxThto",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "ghjNmPxThto",
+   "url": "https://www.youtube.com/shorts/ghjNmPxThto",
+   "creator": "Epic History",
+   "title": "Battle of Trafalgar: Nelson’s Final Victory and Death",
+   "fact": {
+    "id": "f-his-27",
+    "text": "Nelson was fatally shot by a musket ball from the French ship Redoutable at Trafalgar in 1805.",
+    "source_url": "https://www.rmg.co.uk/collections/objects/rmgc-object-147978",
+    "source_name": "Royal Museums Greenwich"
+   }
+  },
+  {
+   "id": "youtube:HG_DHfv3ChI",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "HG_DHfv3ChI",
+   "url": "https://www.youtube.com/shorts/HG_DHfv3ChI",
+   "creator": "Epic History",
+   "title": "How Vikings and Slavs Founded Russia: the Romanov Dynasty",
+   "fact": {
+    "id": "f-his-28",
+    "text": "Mikhail Romanov was 16 when he was elected tsar in 1613, starting a dynasty that ruled Russia for 300 years.",
+    "source_url": "https://www.loc.gov/item/2021666631/",
+    "source_name": "Library of Congress"
+   }
+  },
+  {
+   "id": "youtube:GiJB4M5YoGI",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "GiJB4M5YoGI",
+   "url": "https://www.youtube.com/shorts/GiJB4M5YoGI",
+   "creator": "Epic History",
+   "title": "London Burnt Down, so Charles II Mothballed the Royal Navy?",
+   "fact": {
+    "id": "f-his-29",
+    "text": "The Great Fire of London in 1666 destroyed about 13,200 houses and 87 parish churches.",
+    "source_url": "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/fires-and-incidents-that-changed-history/the-great-fire-of-london/",
+    "source_name": "London Fire Brigade Museum"
+   }
+  },
+  {
+   "id": "youtube:kCD532ylVGc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "kCD532ylVGc",
+   "url": "https://www.youtube.com/shorts/kCD532ylVGc",
+   "creator": "Cleo Abram",
+   "title": "They Found Something In King Tut’s Tomb",
+   "fact": {
+    "id": "f-his-30",
+    "text": "Tutankhamun died at about 19, and was buried in a small tomb likely adapted in a hurry.",
+    "source_url": "https://www.nationalgeographic.com/history/article/king-tut-died-from-broken-leg--not-murder--scientists-conclude",
+    "source_name": "National Geographic"
+   }
+  },
+  {
+   "id": "youtube:poXYqJ5cb4Q",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "poXYqJ5cb4Q",
+   "url": "https://www.youtube.com/shorts/poXYqJ5cb4Q",
+   "creator": "Cleo Abram",
+   "title": "Clouds Are Way Heavier Than You Think",
+   "fact": {
+    "id": "f-sci-31",
+    "text": "A typical puffy cumulus cloud holds about 500 tonnes of water.",
+    "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh",
+    "source_name": "USGS"
+   }
+  },
+  {
+   "id": "youtube:zEmabFZvdqA",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "zEmabFZvdqA",
+   "url": "https://www.youtube.com/shorts/zEmabFZvdqA",
+   "creator": "Veritasium",
+   "title": "What happens if I lower this weight into the water?",
+   "fact": {
+    "id": "f-sci-32",
+    "text": "Lower a hanging weight into water and the scale under the water reads heavier, by the weight of the water displaced.",
+    "source_url": "https://www.physics.purdue.edu/demos/display_page.php?item=2B-09",
+    "source_name": "Purdue Physics Demos"
+   }
+  },
+  {
+   "id": "youtube:rL0qEmTRI-I",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "rL0qEmTRI-I",
+   "url": "https://www.youtube.com/shorts/rL0qEmTRI-I",
+   "creator": "Veritasium",
+   "title": "Why do deserts get cold at night?",
+   "fact": {
+    "id": "f-sci-33",
+    "text": "Deserts get cold at night mostly because their dry air has little water vapor to trap heat.",
+    "source_url": "https://www.livescience.com/why-do-deserts-get-cold-at-night.html",
+    "source_name": "Live Science"
+   }
+  },
+  {
+   "id": "youtube:2QSkkhbl3v4",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "2QSkkhbl3v4",
+   "url": "https://www.youtube.com/shorts/2QSkkhbl3v4",
+   "creator": "Veritasium",
+   "title": "Why you can't trust a test that's 99% accurate",
+   "fact": {
+    "id": "f-sci-34",
+    "text": "With a 1-in-1,000 disease and a 1% false-positive rate, a positive test means only about a 9% chance you have it.",
+    "source_url": "https://math.hmc.edu/funfacts/medical-tests-and-bayes-theorem/",
+    "source_name": "Harvey Mudd College Math"
+   }
+  },
+  {
+   "id": "youtube:yXJFIm-VBVU",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "yXJFIm-VBVU",
+   "url": "https://www.youtube.com/shorts/yXJFIm-VBVU",
+   "creator": "Cleo Abram",
+   "title": "How Quiet Are the World’s Quietest Rooms?",
+   "fact": {
+    "id": "f-sci-35",
+    "text": "Microsoft's anechoic chamber set a world record for silence at about -20.6 decibels.",
+    "source_url": "https://www.bbc.com/future/article/20170526-inside-the-quietest-place-on-earth",
+    "source_name": "BBC Future"
+   }
+  },
+  {
+   "id": "youtube:ZUirpasicHQ",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "ZUirpasicHQ",
+   "url": "https://www.youtube.com/shorts/ZUirpasicHQ",
+   "creator": "Cleo Abram",
+   "title": "Your Map Shows Antarctica Wrong",
+   "fact": {
+    "id": "f-sci-36",
+    "text": "When sea ice forms, the salty water left behind gets denser and sinks, helping drive deep ocean currents.",
+    "source_url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html",
+    "source_name": "NOAA Ocean Service"
+   }
+  },
+  {
+   "id": "youtube:V8rT6UI3Crg",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "V8rT6UI3Crg",
+   "url": "https://www.youtube.com/shorts/V8rT6UI3Crg",
+   "creator": "Veritasium",
+   "title": "Making Gunpowder From Scratch",
+   "fact": {
+    "id": "f-sci-37",
+    "text": "One of the earliest recorded gunpowder-like mixtures, from Chinese alchemists, used saltpeter, sulfur and honey.",
+    "source_url": "https://en.wikipedia.org/wiki/Zhenyuan_Miaodao_Yaolue",
+    "source_name": "Wikipedia (citing Needham, Science and Civilisation in China)"
+   }
+  },
+  {
+   "id": "youtube:2i-S2N7cENw",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "2i-S2N7cENw",
+   "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+   "creator": "Veritasium",
+   "title": "What produces most of the oxygen on Earth?",
+   "fact": {
+    "id": "f-sci-38",
+    "text": "One tiny ocean microbe, Prochlorococcus, produces up to 20% of the oxygen in our biosphere.",
+    "source_url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+    "source_name": "NOAA Ocean Service"
+   }
+  },
+  {
+   "id": "youtube:R4viO9hnz8U",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "R4viO9hnz8U",
+   "url": "https://www.youtube.com/shorts/R4viO9hnz8U",
+   "creator": "Cleo Abram",
+   "title": "What’s In This Giant Hole?",
+   "fact": {
+    "id": "f-sci-39",
+    "text": "ITER, a fusion machine built by 35 countries in France, will heat plasma to 150 million °C, 10x the Sun's core.",
+    "source_url": "https://www.iter.org/facts-figures",
+    "source_name": "ITER Organization"
+   }
+  },
+  {
+   "id": "youtube:LDloLvb3yno",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "LDloLvb3yno",
+   "url": "https://www.youtube.com/shorts/LDloLvb3yno",
+   "creator": "Veritasium",
+   "title": "This is not a thread...",
+   "fact": {
+    "id": "f-sci-40",
+    "text": "ASML's chipmaking machines make EUV light by blasting 50,000 tin droplets every second.",
+    "source_url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+    "source_name": "ASML"
+   }
+  },
+  {
+   "id": "body-Tqj_iQORgLI",
+   "interest": "body",
+   "platform": "youtube",
+   "embedId": "Tqj_iQORgLI",
+   "url": "https://www.youtube.com/shorts/Tqj_iQORgLI",
+   "creator": "Zack D. Films",
+   "title": "Why Lifting With One Arm Helps The Other",
+   "fact": {
+    "id": "f-body-Tqj_iQORgLI",
+    "text": "Training one arm can limit strength loss in the other arm while it's in a cast, an effect called cross-education.",
+    "source_url": "https://journals.physiology.org/doi/full/10.1152/japplphysiol.91331.2008",
+    "source_name": "Journal of Applied Physiology (2009)"
+   }
+  },
+  {
+   "id": "body-m1wfEKLD8t0",
+   "interest": "body",
+   "platform": "youtube",
+   "embedId": "m1wfEKLD8t0",
+   "url": "https://www.youtube.com/shorts/m1wfEKLD8t0",
+   "creator": "Zack D. Films",
+   "title": "How Doctors Preserve Removed Skull Bone",
+   "fact": {
+    "id": "f-body-m1wfEKLD8t0",
+    "text": "When part of the skull is removed to relieve brain swelling, surgeons sometimes store the bone under the skin of the belly until it can go back.",
+    "source_url": "https://thejns.org/view/journals/j-neurosurg/129/6/article-p1604.xml",
+    "source_name": "Journal of Neurosurgery (2018)"
+   }
+  },
+  {
+   "id": "body-JKu-fdhvbB8",
+   "interest": "body",
+   "platform": "youtube",
+   "embedId": "JKu-fdhvbB8",
+   "url": "https://www.youtube.com/shorts/JKu-fdhvbB8",
+   "creator": "Cleo Abram",
+   "title": "How Laparoscopic Surgery Works",
+   "fact": {
+    "id": "f-body-JKu-fdhvbB8",
+    "text": "Laparoscopic (keyhole) surgery works through small cuts, which usually means less pain and a faster recovery than open surgery.",
+    "source_url": "https://medlineplus.gov/lab-tests/laparoscopy/",
+    "source_name": "MedlinePlus (NIH)"
+   }
+  },
+  {
+   "id": "body-GBMZAl8C7ig",
+   "interest": "body",
+   "platform": "youtube",
+   "embedId": "GBMZAl8C7ig",
+   "url": "https://www.youtube.com/shorts/GBMZAl8C7ig",
+   "creator": "Cleo Abram",
+   "title": "Why Are Zombies Green?",
+   "fact": {
+    "id": "f-body-GBMZAl8C7ig",
+    "text": "After death, muscles stiffen within hours (rigor mortis), then relax again over the next one to two days as muscle proteins break down.",
+    "source_url": "https://emedicine.medscape.com/article/1680032-overview",
+    "source_name": "Medscape: Postmortem Changes"
+   }
+  },
+  {
+   "id": "body-3Bc2UXVk5ug",
+   "interest": "body",
+   "platform": "youtube",
+   "embedId": "3Bc2UXVk5ug",
+   "url": "https://www.youtube.com/shorts/3Bc2UXVk5ug",
+   "creator": "Cleo Abram",
+   "title": "You're Dead. What Next?",
+   "fact": {
+    "id": "f-body-3Bc2UXVk5ug",
+    "text": "Brain cells are so sensitive to oxygen loss that some start dying less than 5 minutes after their supply stops.",
+    "source_url": "https://medlineplus.gov/ency/article/001435.htm",
+    "source_name": "MedlinePlus (NIH): Cerebral hypoxia"
+   }
+  },
+  {
+   "id": "psychology-JP9am9UYRUo",
+   "interest": "psychology",
+   "platform": "youtube",
+   "embedId": "JP9am9UYRUo",
+   "url": "https://www.youtube.com/shorts/JP9am9UYRUo",
+   "creator": "Zack D. Films",
+   "title": "Why Half-Done Tasks Stay In Your Mind",
+   "fact": {
+    "id": "f-psychology-JP9am9UYRUo",
+    "text": "Interrupted, unfinished tasks tend to be remembered better than finished ones. It's called the Zeigarnik effect, first described in 1927.",
+    "source_url": "https://dictionary.apa.org/zeigarnik-effect",
+    "source_name": "APA Dictionary of Psychology"
+   }
+  },
+  {
+   "id": "psychology-lYHr5TjpVBE",
+   "interest": "psychology",
+   "platform": "youtube",
+   "embedId": "lYHr5TjpVBE",
+   "url": "https://www.youtube.com/shorts/lYHr5TjpVBE",
+   "creator": "Big Think",
+   "title": "How gaslighting actually works | Ramani Durvasula",
+   "fact": {
+    "id": "f-psychology-lYHr5TjpVBE",
+    "text": "Gaslighting means manipulating someone into doubting their own perceptions, experiences or memory of events.",
+    "source_url": "https://dictionary.apa.org/gaslight",
+    "source_name": "APA Dictionary of Psychology"
+   }
+  },
+  {
+   "id": "psychology-9UtyrAipobI",
+   "interest": "psychology",
+   "platform": "youtube",
+   "embedId": "9UtyrAipobI",
+   "url": "https://www.youtube.com/shorts/9UtyrAipobI",
+   "creator": "Big Think",
+   "title": "The hidden trap of overthinking | Lisa Damour",
+   "fact": {
+    "id": "f-psychology-9UtyrAipobI",
+    "text": "Talking through feelings usually helps, but rumination, repeatedly dwelling on distress, can make you feel worse and is linked to depression and anxiety.",
+    "source_url": "https://www.psychiatry.org/news-room/apa-blogs/rumination-a-cycle-of-negative-thinking/",
+    "source_name": "American Psychiatric Association"
+   }
+  },
+  {
+   "id": "psychology-eXv6fWonvUM",
+   "interest": "psychology",
+   "platform": "youtube",
+   "embedId": "eXv6fWonvUM",
+   "url": "https://www.youtube.com/shorts/eXv6fWonvUM",
+   "creator": "Mark Rober",
+   "title": "Can You Scientifically Measure Fun?",
+   "fact": {
+    "id": "f-psychology-eXv6fWonvUM",
+    "text": "Cortisol, a stress hormone, can be measured in saliva, so researchers widely use spit samples as a stress marker.",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/19095358/",
+    "source_name": "Psychoneuroendocrinology (Hellhammer et al., 2009)"
+   }
+  },
+  {
+   "id": "psychology-wNUZ7xZIx80",
+   "interest": "psychology",
+   "platform": "youtube",
+   "embedId": "wNUZ7xZIx80",
+   "url": "https://www.youtube.com/shorts/wNUZ7xZIx80",
+   "creator": "Zack D. Films",
+   "title": "How Fear Can Turn Into Attachment",
+   "fact": {
+    "id": "f-psychology-wNUZ7xZIx80",
+    "text": "Psychologists call strong attachments to an abuser traumatic bonding, driven by a power imbalance and alternating good and bad treatment.",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/8193053/",
+    "source_name": "Violence and Victims (Dutton & Painter, 1993)"
+   }
+  },
+  {
+   "id": "technology-ai1gIWacf0I",
+   "interest": "technology",
+   "platform": "youtube",
+   "embedId": "ai1gIWacf0I",
+   "url": "https://www.youtube.com/shorts/ai1gIWacf0I",
+   "creator": "Marques Brownlee",
+   "title": "This can SEE Sound!",
+   "fact": {
+    "id": "f-technology-ai1gIWacf0I",
+    "text": "Acoustic cameras locate sounds by comparing when they reach each of many microphones, then overlay a color map on the video image.",
+    "source_url": "https://www.ibp.fraunhofer.de/en/building-physics-testing/acoustic-camera.html",
+    "source_name": "Fraunhofer Institute for Building Physics"
+   }
+  },
+  {
+   "id": "technology-2JOWMS3X-nM",
+   "interest": "technology",
+   "platform": "youtube",
+   "embedId": "2JOWMS3X-nM",
+   "url": "https://www.youtube.com/shorts/2JOWMS3X-nM",
+   "creator": "The B1M",
+   "title": "Russia is Building a Nuclear Power Plant Inside NATO",
+   "fact": {
+    "id": "f-technology-2JOWMS3X-nM",
+    "text": "Turkey's first nuclear plant, Akkuyu, is being built by Russia with four 1,200 MW reactors, 4,800 MW in total.",
+    "source_url": "https://world-nuclear.org/information-library/country-profiles/countries-t-z/turkey",
+    "source_name": "World Nuclear Association"
+   }
+  },
+  {
+   "id": "technology-zvhsJFAS-pk",
+   "interest": "technology",
+   "platform": "youtube",
+   "embedId": "zvhsJFAS-pk",
+   "url": "https://www.youtube.com/shorts/zvhsJFAS-pk",
+   "creator": "The B1M",
+   "title": "The World's MOST DANGEROUS Demolition Project",
+   "fact": {
+    "id": "f-technology-zvhsJFAS-pk",
+    "text": "Melted fuel at Fukushima Daiichi is so radioactive that it's being retrieved with remotely operated telescopic devices and robotic arms.",
+    "source_url": "https://spectrum.ieee.org/fukushima-reactor",
+    "source_name": "IEEE Spectrum"
+   }
+  },
+  {
+   "id": "technology-sY4SaeDwM_Y",
+   "interest": "technology",
+   "platform": "youtube",
+   "embedId": "sY4SaeDwM_Y",
+   "url": "https://www.youtube.com/shorts/sY4SaeDwM_Y",
+   "creator": "Cleo Abram",
+   "title": "This Plane Is Bringing Supersonic BACK",
+   "fact": {
+    "id": "f-technology-sY4SaeDwM_Y",
+    "text": "In January 2025, Boom's XB-1 broke the sound barrier without its sonic boom reaching the ground, thanks to an effect called Mach cutoff.",
+    "source_url": "https://www.newscientist.com/article/2467745-how-the-xb-1-aircraft-went-supersonic-without-a-sonic-boom/",
+    "source_name": "New Scientist"
+   }
+  },
+  {
+   "id": "technology-UlBFeDhGzx0",
+   "interest": "technology",
+   "platform": "youtube",
+   "embedId": "UlBFeDhGzx0",
+   "url": "https://www.youtube.com/shorts/UlBFeDhGzx0",
+   "creator": "Cleo Abram",
+   "title": "Why Robots Suck At Hands",
+   "fact": {
+    "id": "f-technology-UlBFeDhGzx0",
+    "text": "Each human hand has 27 bones, so your hands hold about a quarter of your body's 206 bones. That's one reason robot hands are so hard to build.",
+    "source_url": "https://my.clevelandclinic.org/health/diseases/broken-hand",
+    "source_name": "Cleveland Clinic"
+   }
+  },
+  {
+   "id": "geography-jZm9btwgav0",
+   "interest": "geography",
+   "platform": "youtube",
+   "embedId": "jZm9btwgav0",
+   "url": "https://www.youtube.com/shorts/jZm9btwgav0",
+   "creator": "Johnny Harris",
+   "title": "How the Nile created a civilization",
+   "fact": {
+    "id": "f-geography-jZm9btwgav0",
+    "text": "Egypt's yearly Nile flood left dark, fertile silt on the fields. Ancient Egyptians called their land Kemet, meaning black land.",
+    "source_url": "https://www.nationalgeographic.com/history/article/nile-flooding-ancient-egypt",
+    "source_name": "National Geographic"
+   }
+  },
+  {
+   "id": "geography-HELyBiuMG5c",
+   "interest": "geography",
+   "platform": "youtube",
+   "embedId": "HELyBiuMG5c",
+   "url": "https://www.youtube.com/shorts/HELyBiuMG5c",
+   "creator": "Johnny Harris",
+   "title": "This is life along the Nile",
+   "fact": {
+    "id": "f-geography-HELyBiuMG5c",
+    "text": "The Blue Nile starts at Lake Tana in Ethiopia, and rivers from the Ethiopian highlands supply 85 to 90% of the Nile's yearly flow.",
+    "source_url": "https://nilebasin.org/sites/default/files/2023-09/Nile%2520SoB%2520Report%2520Chpater%25202%2520-%2520Water%2520resources.pdf",
+    "source_name": "Nile Basin Initiative"
+   }
+  },
+  {
+   "id": "geography-vVvPtfCukBE",
+   "interest": "geography",
+   "platform": "youtube",
+   "embedId": "vVvPtfCukBE",
+   "url": "https://www.youtube.com/shorts/vVvPtfCukBE",
+   "creator": "Cleo Abram",
+   "title": "Lightning Strikes This Spot 300 Days A Year",
+   "fact": {
+    "id": "f-geography-vVvPtfCukBE",
+    "text": "Lake Maracaibo in Venezuela is Earth's top lightning hotspot, averaging about 233 flashes per square kilometer each year.",
+    "source_url": "https://www.nasa.gov/missions/trmm/earths-new-lightning-capital-revealed/",
+    "source_name": "NASA"
+   }
+  },
+  {
+   "id": "geography-RNBYuirhCnQ",
+   "interest": "geography",
+   "platform": "youtube",
+   "embedId": "RNBYuirhCnQ",
+   "url": "https://www.youtube.com/shorts/RNBYuirhCnQ",
+   "creator": "The B1M",
+   "title": "Saudi Arabia is Planting a MILLION Trees In The DESERT",
+   "fact": {
+    "id": "f-geography-RNBYuirhCnQ",
+    "text": "Cities form heat islands: US urban areas run about 1 to 7°F hotter than outlying areas by day, and trees help cool them.",
+    "source_url": "https://www.epa.gov/heatislands/what-are-heat-islands",
+    "source_name": "US EPA"
+   }
+  },
+  {
+   "id": "geography-D4QNDBfNwGM",
+   "interest": "geography",
+   "platform": "youtube",
+   "embedId": "D4QNDBfNwGM",
+   "url": "https://www.youtube.com/shorts/D4QNDBfNwGM",
+   "creator": "The B1M",
+   "title": "The UAE's New Passenger Railway",
+   "fact": {
+    "id": "f-geography-D4QNDBfNwGM",
+    "text": "Each freight train on the UAE's national railway can take up to 300 trucks off the road.",
+    "source_url": "https://corporate.etihadrail.ae/en/newsroom/press/etihad-rail-launches-regions-first-carbon-emission-avoidance-and-reduction-certificates",
+    "source_name": "Etihad Rail"
+   }
+  },
+  {
+   "id": "food-THHMU7vBeco",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "THHMU7vBeco",
+   "url": "https://www.youtube.com/shorts/THHMU7vBeco",
+   "creator": "Business Insider",
+   "title": "Sudan produces 80% of the world's gum arabic. Here is how farmers collect it.",
+   "fact": {
+    "id": "f-food-THHMU7vBeco",
+    "text": "Gum arabic, a food additive collected as dried sap from acacia trees, comes mostly from Sudan, which supplies roughly 70 to 80% of world production.",
+    "source_url": "https://www.fao.org/4/x5326e/x5326e08.htm",
+    "source_name": "FAO (UN)"
+   }
+  },
+  {
+   "id": "food-Twvo0Jhaw14",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "Twvo0Jhaw14",
+   "url": "https://www.youtube.com/shorts/Twvo0Jhaw14",
+   "creator": "Great Big Story",
+   "title": "Welcome to Eat German, Speak German",
+   "fact": {
+    "id": "f-food-Twvo0Jhaw14",
+    "text": "Germany has more than 3,000 bread varieties, and its bread culture is on the national UNESCO list of intangible cultural heritage.",
+    "source_url": "https://www.deutschland.de/en/topic/life/german-bread-and-bread-culture",
+    "source_name": "deutschland.de"
+   }
+  },
+  {
+   "id": "food-YaBdae2Hqjg",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "YaBdae2Hqjg",
+   "url": "https://www.youtube.com/shorts/YaBdae2Hqjg",
+   "creator": "Business Insider",
+   "title": "Take an inside look at Sysco's massive warehouses",
+   "fact": {
+    "id": "f-food-YaBdae2Hqjg",
+    "text": "Sysco is a broadline distributor: it supplies restaurants, hospitals and schools with a full line of food plus non-food items.",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/96021/000009602126000033/syy-20260627.htm",
+    "source_name": "Sysco annual report (SEC filing)"
+   }
+  },
+  {
+   "id": "food-xlNKNnXdtN4",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "xlNKNnXdtN4",
+   "url": "https://www.youtube.com/shorts/xlNKNnXdtN4",
+   "creator": "Veritasium",
+   "title": "These ponds help support half the people on Earth",
+   "fact": {
+    "id": "f-food-xlNKNnXdtN4",
+    "text": "Potassium is named after potash, a substance people once recovered from wood ashes.",
+    "source_url": "https://www.usgs.gov/publications/mineral-month-potash",
+    "source_name": "US Geological Survey"
+   }
+  },
+  {
+   "id": "food-KNUvtyqbqDc",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "KNUvtyqbqDc",
+   "url": "https://www.youtube.com/shorts/KNUvtyqbqDc",
+   "creator": "Zack D. Films",
+   "title": "How Food Companies Make You Eat More",
+   "fact": {
+    "id": "f-food-KNUvtyqbqDc",
+    "text": "Food scientist Howard Moskowitz popularized the bliss point, the amount of sugar, salt or fat at which people like a food most.",
+    "source_url": "https://retroreport.org/video/bliss-point-how-food-companies-make-us-crave-their-products/",
+    "source_name": "Retro Report"
+   }
+  },
+  {
+   "id": "art-M_hr2SbTx2c",
+   "interest": "art",
+   "platform": "youtube",
+   "embedId": "M_hr2SbTx2c",
+   "url": "https://www.youtube.com/shorts/M_hr2SbTx2c",
+   "creator": "The B1M",
+   "title": "What is a GROUNDscraper?",
+   "fact": {
+    "id": "f-art-M_hr2SbTx2c",
+    "text": "A groundscraper is like a skyscraper on its side: only a few stories tall but spread out horizontally. The Pentagon is a classic example.",
+    "source_url": "https://www.ube.ac.uk/whats-happening/articles/groundscrapers/",
+    "source_name": "University of the Built Environment"
+   }
+  },
+  {
+   "id": "art-RA6vVzepMZU",
+   "interest": "art",
+   "platform": "youtube",
+   "embedId": "RA6vVzepMZU",
+   "url": "https://www.youtube.com/shorts/RA6vVzepMZU",
+   "creator": "Architectural Digest",
+   "title": "Why America's Richest Families Copied European Palaces",
+   "fact": {
+    "id": "f-art-RA6vVzepMZU",
+    "text": "The Elms, a Gilded Age mansion in Newport, Rhode Island, was modeled on the 18th-century Château d'Asnières outside Paris.",
+    "source_url": "https://www.newportmansions.org/mansions-and-gardens/the-elms/history/",
+    "source_name": "Preservation Society of Newport County"
+   }
+  },
+  {
+   "id": "art-5Ct2nE3o8qQ",
+   "interest": "art",
+   "platform": "youtube",
+   "embedId": "5Ct2nE3o8qQ",
+   "url": "https://www.youtube.com/shorts/5Ct2nE3o8qQ",
+   "creator": "The B1M",
+   "title": "The World's OLDEST Construction Project",
+   "fact": {
+    "id": "f-art-5Ct2nE3o8qQ",
+    "text": "In 2026, Barcelona's Sagrada Família reached its full height of 172.5 m with the cross on its central tower, but the basilica still isn't finished.",
+    "source_url": "https://apnews.com/article/spain-barcelona-gaudi-sagrada-familia-church-ba90e5211913fa954ff63d54dd6efa69",
+    "source_name": "AP News"
+   }
+  },
+  {
+   "id": "art-PpIfxDziscg",
+   "interest": "art",
+   "platform": "youtube",
+   "embedId": "PpIfxDziscg",
+   "url": "https://www.youtube.com/shorts/PpIfxDziscg",
+   "creator": "The B1M",
+   "title": "Why NORTH KOREA Built a Beach Resort",
+   "fact": {
+    "id": "f-art-PpIfxDziscg",
+    "text": "North Korea's Wonsan Kalma beach resort started construction in 2018 and opened in 2025, after years of delays.",
+    "source_url": "https://www.bbc.com/news/articles/cwyrk588dlro",
+    "source_name": "BBC"
+   }
+  },
+  {
+   "id": "art-SlHi0eWaibk",
+   "interest": "art",
+   "platform": "youtube",
+   "embedId": "SlHi0eWaibk",
+   "url": "https://www.youtube.com/shorts/SlHi0eWaibk",
+   "creator": "The B1M",
+   "title": "Russia's Most REMOTE Megaproject",
+   "fact": {
+    "id": "f-art-SlHi0eWaibk",
+    "text": "Russia built the Vostochny Cosmodrome in its Far East to reduce reliance on the Baikonur Cosmodrome in Kazakhstan.",
+    "source_url": "https://www.reuters.com/world/what-is-space-launch-facility-where-kim-putin-are-meeting-2023-09-13/",
+    "source_name": "Reuters"
+   }
+  },
+  {
+   "id": "youtube:gnjyNtJW9S0",
+   "interest": "techfix",
+   "platform": "youtube",
+   "embedId": "gnjyNtJW9S0",
+   "url": "https://www.youtube.com/shorts/gnjyNtJW9S0",
+   "creator": "This is Tech Today",
+   "title": "Freeform home screen on a Samsung Galaxy",
+   "fact": {
+    "id": "f-tfx-01",
+    "text": "Samsung's Good Lock app has a Home Up module whose DIY Home mode lets widgets overlap and rotate freely, off the grid.",
+    "source_url": "https://news.samsung.com/global/exploring-good-lock-%e2%91%a0-the-ultimate-personalization-tool-discover-the-all-new-home-up",
+    "source_name": "Samsung Newsroom"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Good Lock is available from Samsung's Galaxy Store.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Explore Good Lock",
+        "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Home Up inside Good Lock lets you redesign the home screen with DIY Home, overlapping items freely.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Galaxy Store: Home Up",
+        "url": "https://galaxystore.samsung.com/detail/com.samsung.android.app.homestar?langCd=da"
+       },
+       {
+        "name": "Samsung Newsroom: the all-new Home Up",
+        "url": "https://news.samsung.com/global/exploring-good-lock-%e2%91%a0-the-ultimate-personalization-tool-discover-the-all-new-home-up"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Home Up can back up and restore your settings.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Explore Good Lock",
+        "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+       }
+      ],
+      "note": "Samsung lists 'Restore Home screen layout'."
+     },
+     {
+      "text": "Home Up also adjusts the Edge panel and share menu.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Explore Good Lock",
+        "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Home screen icons and widgets are locked to a grid."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)",
+       "Galaxy Store app",
+       "Good Lock app",
+       "Home Up (inside Good Lock)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open the Galaxy Store and search for Good Lock; install it.",
+       "In Good Lock, find Home Up and open it.",
+       "Turn Home Up on.",
+       "Tap Home screen, then DIY Home screen.",
+       "Add a widget, then tap and hold it to move, overlap or rotate it."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Home Up's DIY Home needs One UI 8 or later.",
+        "src": {
+         "name": "Galaxy Store: Home Up",
+         "url": "https://galaxystore.samsung.com/detail/com.samsung.android.app.homestar?langCd=da"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:2koHHG1ZWMI",
+   "interest": "techfix",
+   "platform": "youtube",
+   "embedId": "2koHHG1ZWMI",
+   "url": "https://www.youtube.com/shorts/2koHHG1ZWMI",
+   "creator": "This is Tech Today",
+   "title": "Keep an app floating with Samsung pop-up view",
+   "fact": {
+    "id": "f-tfx-02",
+    "text": "On Galaxy phones, tap an app's icon in Recents and choose 'Open in pop-up view' to float it over other apps.",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10001359/",
+    "source_name": "Samsung Support"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "In Recents, tapping an app icon offers 'Open in pop-up view'.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Manage Recent apps",
+        "url": "https://www.samsung.com/us/support/answer/ANS10001359/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "A pop-up window can be moved, minimised to an icon and expanded again.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung Gulf: split screen and pop-up view",
+        "url": "https://www.samsung.com/ae/support/mobile-devices/how-to-use-split-screen-and-multi-windows-on-galaxy-phones/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The feature works on other Samsung devices, not only the S26 Ultra.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Multi window and App pairs",
+        "url": "https://www.samsung.com/us/support/answer/ANS10002022/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Switching back and forth to check one app is clunky."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open the Recents (app overview) screen.",
+       "Tap the icon at the top of the app you want.",
+       "Choose 'Open in pop-up view'.",
+       "Drag the window to move it, or collapse it into a small bubble.",
+       "Tap the bubble to expand it; tap the full-screen button to go back to full screen."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Pop-up view isn't supported on the front screen of Galaxy Z Fold or Z Flip phones.",
+        "src": {
+         "name": "Samsung: Multi window and App pairs",
+         "url": "https://www.samsung.com/us/support/answer/ANS10002022/"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:SqhzWjhZRC0",
+   "interest": "techfix",
+   "platform": "youtube",
+   "embedId": "SqhzWjhZRC0",
+   "url": "https://www.youtube.com/shorts/SqhzWjhZRC0",
+   "creator": "This is Tech Today",
+   "title": "Take a screenshot with a palm swipe",
+   "fact": {
+    "id": "f-tfx-03",
+    "text": "Galaxy phones can take a screenshot when you swipe the edge of your hand across the screen ('Palm swipe to capture').",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10003415/",
+    "source_name": "Samsung Support"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Motions and gestures is under Settings > Advanced features.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Use motions and gestures",
+        "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Options include lift to wake, double tap to turn the screen on or off, mute with gestures and palm swipe to capture.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Samsung: Use motions and gestures",
+        "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Hard to remember the button combination for a screenshot."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open Settings.",
+       "Go to Advanced features, then Motions and gestures.",
+       "Turn on 'Palm swipe to capture'.",
+       "Swipe the edge of your hand across the screen to take a screenshot."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "The gesture doesn't work while the keyboard is showing.",
+        "src": {
+         "name": "Samsung: Use motions and gestures",
+         "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:m-cRRUvMEKQ",
+   "interest": "techfix",
+   "platform": "youtube",
+   "embedId": "m-cRRUvMEKQ",
+   "url": "https://www.youtube.com/shorts/m-cRRUvMEKQ",
+   "creator": "This is Tech Today",
+   "title": "Switch from iPhone to Google Pixel",
+   "fact": {
+    "id": "f-tfx-04",
+    "text": "A new Pixel can copy data from an iPhone during setup: pick 'iPhone or iPad' and scan the Pixel's QR code with the iPhone.",
+    "source_url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en",
+    "source_name": "Google Pixel Help"
+   },
+   "score": {
+    "value": 80,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "To switch, choose iPhone or iPad on the Pixel and scan a QR code.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Google Pixel Help: transfer from iPhone",
+        "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+       },
+       {
+        "name": "Apple Support: transfer from iPhone to Android",
+        "url": "https://support.apple.com/en-us/126058"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "You can bring over passwords, passkeys, contacts, calendars, call history and messages.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Google Pixel Help: transfer from iPhone",
+        "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+       },
+       {
+        "name": "Apple Support: transfer from iPhone to Android",
+        "url": "https://support.apple.com/en-us/126058"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Google and Apple worked together to make the transfer easy.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "Apple Support: transfer from iPhone to Android",
+        "url": "https://support.apple.com/en-us/126058"
+       }
+      ],
+      "note": "Apple's iOS 26.3 has a built-in 'Transfer to Android' option; no source describes a joint project."
+     },
+     {
+      "text": "AirDrop now works with Pixel phones.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Google: Quick Share works with AirDrop",
+        "url": "https://blog.google/products-and-platforms/platforms/android/quick-share-airdrop/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "You can download or sync cloud data like iCloud Photos.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "Google Pixel Help: transfer from iPhone",
+        "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+       }
+      ],
+      "note": "Only photos stored on the iPhone transfer directly; iCloud photos need Google Photos sync or Apple's migration tool."
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Moving from an iPhone to an Android phone without losing your stuff."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "iPhone",
+       "New Google Pixel"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "On the Pixel, choose 'iPhone or iPad' on the setup screen.",
+       "Scan the Pixel's QR code with the iPhone.",
+       "On the iPhone, choose 'Transfer to Android'.",
+       "Pick what to bring over (passwords, passkeys, contacts, messages and more) and continue.",
+       "Install the suggested apps from your iPhone on the Pixel."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Turn off iMessage and FaceTime on the iPhone before transferring, or new texts may not arrive.",
+        "src": {
+         "name": "Google Pixel Help: transfer from iPhone",
+         "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:FNOnylMO7wU",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "FNOnylMO7wU",
+   "url": "https://www.youtube.com/shorts/FNOnylMO7wU",
+   "creator": "Bon Appétit",
+   "title": "Restaurant-style fried rice",
+   "fact": {
+    "id": "f-fod-06",
+    "text": "For fried rice, cook the egg before the rice goes in, so it sets in pieces instead of coating the grains.",
+    "source_url": "https://www.seriouseats.com/perfect-egg-fried-rice",
+    "source_name": "Serious Eats"
+   },
+   "score": {
+    "value": 75,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Add the eggs first so they set; adding them on top of the rice makes them coat the rice instead.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Serious Eats: Perfect egg fried rice",
+        "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+       },
+       {
+        "name": "The Woks of Life: fried rice formula",
+        "url": "https://thewoksoflife.com/how-to-make-fried-rice-formula/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Pouring soy sauce around the hot side of the pan makes it caramelise and reduce quickly.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "Serious Eats: Perfect egg fried rice",
+        "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+       }
+      ],
+      "note": "One secondary source (Serious Eats) says this reduces it rapidly for a smoky flavour."
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "Restaurant-style fried rice in a very hot wok."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "Neutral oil",
+       "Onions",
+       "Eggs",
+       "Cooked rice",
+       "Peas and carrots",
+       "Scallions",
+       "Salt",
+       "MSG",
+       "Soy sauce",
+       "A small piece of butter",
+       "Wok",
+       "Quantities: Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Heat the wok until the oil smokes as soon as it goes in.",
+       "Add the onions.",
+       "Add the eggs and let them set.",
+       "Add the rice, peas and carrots, scallions, salt and MSG.",
+       "Keep everything moving.",
+       "Pour soy sauce around the side of the pan and let it reduce slightly.",
+       "Finish with a tiny bit of butter for shine."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Add the eggs before the rice so they set.",
+       "Keep the rice moving so it doesn't burn.",
+       "Add soy sauce around the edge of the wok, not on the rice."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "In a very hot wok, beaten egg can scorch within seconds; take the wok off high heat when the egg goes in.",
+        "src": {
+         "name": "Serious Eats: Perfect egg fried rice",
+         "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:4CyPrCd451M",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "4CyPrCd451M",
+   "url": "https://www.youtube.com/shorts/4CyPrCd451M",
+   "creator": "NYT Cooking",
+   "title": "Make-ahead spinach egg bites",
+   "fact": {
+    "id": "f-fod-07",
+    "text": "Eric Kim's Spinach Egg Bites topped NYT Cooking's list of most popular recipes for the first half of 2026.",
+    "source_url": "https://cooking.nytimes.com/article/most-popular-recipes-2026-so-far",
+    "source_name": "NYT Cooking"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "This is the most popular recipe on NYT Cooking this year so far.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NYT Cooking: most popular recipes of 2026 so far",
+        "url": "https://cooking.nytimes.com/article/most-popular-recipes-2026-so-far"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "Make-ahead egg bites to keep in the fridge for quick breakfasts."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "Thawed frozen spinach",
+       "Scallions",
+       "Cottage cheese",
+       "Parmesan",
+       "Eggs",
+       "Nutmeg",
+       "Salt and pepper",
+       "Flour",
+       "Baking powder",
+       "Quantities and pan: Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Wring as much water as you can out of the thawed spinach.",
+       "Stir in scallions, cottage cheese, Parmesan, eggs and a little nutmeg.",
+       "Season with salt and pepper.",
+       "Add a little flour and baking powder.",
+       "Bake at 375°F for about 20 minutes."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Keep them in the fridge for easy breakfasts."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:2lQvChZJ7_M",
+   "interest": "food",
+   "platform": "youtube",
+   "embedId": "2lQvChZJ7_M",
+   "url": "https://www.youtube.com/shorts/2lQvChZJ7_M",
+   "creator": "Tasty (recipe by @mimoahmedbakes)",
+   "title": "2-ingredient persimmon chocolate mousse",
+   "fact": {
+    "id": "f-fod-08",
+    "text": "Hachiya persimmons are astringent until fully ripe and soft, which is when their flesh can be scooped and blended.",
+    "source_url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf",
+    "source_name": "UC ANR"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Ripe persimmons have soft flesh you can scoop out and purée.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "UC Agriculture & Natural Resources: persimmons",
+        "url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf"
+       },
+       {
+        "name": "UC Davis SAREP: Hoshigaki persimmons",
+        "url": "https://sarepdb.ucdavis.edu/sites/g/files/dgvnsk9171/files/inline-files/HoshigakiHandDriedPersimmons_2004.pdf"
+       }
+      ],
+      "note": "Applies to Hachiya, the variety shown on screen."
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "A two-ingredient chocolate mousse."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "6 Hachiya persimmons, ripe",
+       "1/4 cup unsweetened cocoa powder",
+       "Blender",
+       "Serving dishes"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Scoop the soft flesh out of the ripe persimmons.",
+       "Blend until silky smooth.",
+       "Add the cocoa powder and blend until rich and creamy.",
+       "Spoon into serving dishes.",
+       "Chill in the fridge for a couple of hours."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Use persimmons that are soft and fully ripe."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Unripe Hachiya persimmons are extremely astringent; wait until they are jelly-soft.",
+        "src": {
+         "name": "UC Agriculture & Natural Resources: persimmons",
+         "url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:97AiEYd7Tcs",
+   "interest": "lifehacks",
+   "platform": "youtube",
+   "embedId": "97AiEYd7Tcs",
+   "url": "https://www.youtube.com/shorts/97AiEYd7Tcs",
+   "creator": "Unisport",
+   "title": "The runner's loop lacing trick",
+   "fact": {
+    "id": "f-hak-01",
+    "text": "The runner's loop (heel lock) uses the top eyelets to make loops that lock the laces and hold your heel in place.",
+    "source_url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html",
+    "source_name": "REI"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "The runner's loop reduces slipping and locks the heel in place.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "REI: How to lace running shoes",
+        "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+       },
+       {
+        "name": "ASICS: Ways to tie your laces",
+        "url": "https://www.asics.com/us/en-us/blog/how-to-tie-your-laces/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Pulling the loops tight locks the lacing so it holds securely.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "REI: How to lace running shoes",
+        "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+       },
+       {
+        "name": "ASICS: Ways to tie your laces",
+        "url": "https://www.asics.com/us/en-us/blog/how-to-tie-your-laces/"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "hack",
+    "sections": [
+     {
+      "title": "The trick",
+      "text": "The runner's loop: lock your foot in your boot or shoe so your heel stops slipping."
+     },
+     {
+      "title": "What you need",
+      "items": [
+       "Laced boots or shoes with a spare top eyelet on each side"
+      ]
+     },
+     {
+      "title": "How to do it",
+      "items": [
+       "Lace normally until the last eyelets.",
+       "Instead of crossing over, go straight up on the same side and feed the lace in from the outside, making a small loop on each side.",
+       "Pass each lace end through the loop on the opposite side.",
+       "Pull tight so the loops lock, then tie as usual."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "When it won't work",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Lacing doesn't fix shoes that are the wrong size.",
+        "src": {
+         "name": "REI: How to lace running shoes",
+         "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:dUN-K9UuDxk",
+   "interest": "lifehacks",
+   "platform": "youtube",
+   "embedId": "dUN-K9UuDxk",
+   "url": "https://www.youtube.com/shorts/dUN-K9UuDxk",
+   "creator": "Perkins Builder Brothers",
+   "title": "Wring grout sponges with a roller bucket",
+   "fact": {
+    "id": "f-hak-02",
+    "text": "When cleaning fresh grout, squeeze the sponge until it is just damp; excess water weakens grout.",
+    "source_url": "https://www.finehomebuilding.com/project-guides/tiling/applying-grout",
+    "source_name": "Fine Homebuilding"
+   },
+   "score": {
+    "value": 100,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "For grout cleanup you want the sponge about as dry as you can wring it.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Fine Homebuilding: Applying grout",
+        "url": "https://www.finehomebuilding.com/project-guides/tiling/applying-grout"
+       },
+       {
+        "name": "Custom Building Products: installing grout (TB77)",
+        "url": "https://www.custombuildingproducts.com/media/60093533/tb77-installing-and-cleaning-fusion-pro-grout.pdf"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Handling grout-covered sponges dries out your skin.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "OSHA: Skin problems from portland cement",
+        "url": "https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf"
+       },
+       {
+        "name": "UK HSE: Cement",
+        "url": "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cement.htm"
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "breakdown": {
+    "template": "hack",
+    "sections": [
+     {
+      "title": "The trick",
+      "text": "Use a roller wash bucket to wring out your grout sponge instead of your hands."
+     },
+     {
+      "title": "What you need",
+      "items": [
+       "Grout sponge",
+       "Roller wash bucket",
+       "Water"
+      ]
+     },
+     {
+      "title": "How to do it",
+      "items": [
+       "Dunk both ends of the sponge in the bucket.",
+       "Roll it through the wringer until it's about as dry as you can get it.",
+       "Wipe the grout, then do a quick second pass.",
+       "Let the grout haze up."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "When it won't work",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Wet cement-based grout can burn and dry out skin; wear waterproof gloves suitable for alkaline materials.",
+        "src": {
+         "name": "OSHA: Skin problems from portland cement",
+         "url": "https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:N8kXdFAj_O0",
+   "interest": "satisfying",
+   "platform": "youtube",
+   "embedId": "N8kXdFAj_O0",
+   "url": "https://www.youtube.com/shorts/N8kXdFAj_O0",
+   "creator": "Hercules Candy",
+   "title": "Making peanut brittle by hand",
+   "summary": "Peanut brittle made by hand in a candy shop kitchen.",
+   "score": {
+    "value": null,
+    "checked": "2026-12-12",
+    "claims": []
+   },
+   "breakdown": {
+    "template": "relax",
+    "sections": [
+     {
+      "title": "What you're seeing and hearing",
+      "text": "A batch of peanut brittle being made by hand at Hercules Candy. The title says it nearly boiled over."
+     },
+     {
+      "title": "Materials",
+      "items": [
+       "Peanuts (shown in on-screen text)",
+       "Other ingredients: Not shown in video"
+      ]
+     },
+     {
+      "title": "How it's made",
+      "text": "Not shown in video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "youtube:tg-o53SmgOo",
+   "interest": "asmr",
+   "platform": "youtube",
+   "embedId": "tg-o53SmgOo",
+   "url": "https://www.youtube.com/shorts/tg-o53SmgOo",
+   "creator": "Purichiki",
+   "title": "Making soap squeezies",
+   "summary": "Soap squeezies being made, with squishy sounds.",
+   "score": {
+    "value": null,
+    "checked": "2026-12-12",
+    "claims": []
+   },
+   "breakdown": {
+    "template": "relax",
+    "sections": [
+     {
+      "title": "What you're seeing and hearing",
+      "text": "Soap squeezies (squishy soap toys) being made, with squeezing sounds. The only spoken word is 'Heat'."
+     },
+     {
+      "title": "Materials",
+      "items": [
+       "Laundry soap bar (packaging shown on screen)",
+       "Other materials: Not shown in video"
+      ]
+     },
+     {
+      "title": "How it's made",
+      "text": "The soap is heated. Other steps: Not shown in video."
+     }
+    ]
+   }
+  }
+ ]
 }

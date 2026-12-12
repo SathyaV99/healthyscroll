@@ -1,0 +1,1938 @@
+{
+ "checked": "2026-12-12",
+ "entries": {
+  "youtube:aJv3QJrFp_Q": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Most shooting stars are specks of space rock, from a grain of sand to a small pebble, hitting the air at up to 160,000 mph."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: a tiny fleck of rock vaporises as it hits the atmosphere, making the glowing streak.",
+       {
+        "text": "Meteors enter the atmosphere at 11 to 72 km/s (25,000 to 160,000 mph); the light comes from the particle's kinetic energy exciting air along its path, not from its size.",
+        "src": {
+         "name": "American Meteor Society: Meteor FAQ",
+         "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Meteoroid: the rock while it is still in space.",
+       "Meteor (shooting star): the streak of light in the air.",
+       {
+        "text": "Meteorite: a piece that survives to reach the ground.",
+        "src": {
+         "name": "NASA: Meteors & Meteorites facts",
+         "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "American Meteor Society: Meteor FAQ",
+        "src": {
+         "name": "American Meteor Society: Meteor FAQ",
+         "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+        }
+       },
+       {
+        "text": "Royal Belgian Institute for Space Aeronomy",
+        "src": {
+         "name": "Royal Belgian Institute for Space Aeronomy",
+         "url": "https://www.aeronomie.be/en/encyclopedia/meteor-space-debris-particle-flying-through-atmosphere"
+        }
+       },
+       {
+        "text": "NASA: Meteors & Meteorites facts",
+        "src": {
+         "name": "NASA: Meteors & Meteorites facts",
+         "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Most shooting stars are smaller than a single grain of sand.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "American Meteor Society: Meteor FAQ",
+       "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+      },
+      {
+       "name": "NASA: Meteors & Meteorites facts",
+       "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"
+      }
+     ],
+     "note": "Sources say most visible meteors come from particles between a grain of sand and a small pebble, so 'smaller than a grain of sand' is only true for some."
+    },
+    {
+     "text": "Meteoroids hit the atmosphere at up to 160,000 mph.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "American Meteor Society: Meteor FAQ",
+       "url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/"
+      },
+      {
+       "name": "Royal Belgian Institute for Space Aeronomy",
+       "url": "https://www.aeronomie.be/en/encyclopedia/meteor-space-debris-particle-flying-through-atmosphere"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "RJ (Scaringe) is the CEO of Rivian.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Rivian: Our Company (leadership)",
+       "url": "https://rivian.com/our-company"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:d2jE022Zg6M": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "A day on Venus (243 Earth days) is longer than its year (225 Earth days)."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: your age depends on how long a planet takes to orbit the Sun, and your 'days' depend on how fast it spins.",
+       {
+        "text": "Venus spins very slowly (one rotation takes 243 Earth days) while it orbits the Sun every 225 Earth days.",
+        "src": {
+         "name": "NASA: Venus facts",
+         "url": "https://science.nasa.gov/venus/venus-facts/"
+        }
+       },
+       {
+        "text": "Jupiter spins once about every 10 hours, the shortest day of any planet, and that fast spin makes it bulge at the equator.",
+        "src": {
+         "name": "NASA Ames: Jupiter is the fastest spinning planet",
+         "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Orbital period (year): time to go once around the Sun.",
+       "Rotation period (day): time to spin once.",
+       {
+        "text": "Equatorial bulge: extra width at the equator caused by spinning.",
+        "src": {
+         "name": "NASA Space Place: Why are planets round?",
+         "url": "https://spaceplace.nasa.gov/planets-round/en/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: Venus facts",
+        "src": {
+         "name": "NASA: Venus facts",
+         "url": "https://science.nasa.gov/venus/venus-facts/"
+        }
+       },
+       {
+        "text": "NASA: Mercury facts",
+        "src": {
+         "name": "NASA: Mercury facts",
+         "url": "https://science.nasa.gov/mercury/facts/"
+        }
+       },
+       {
+        "text": "NASA: Jupiter facts",
+        "src": {
+         "name": "NASA: Jupiter facts",
+         "url": "https://science.nasa.gov/jupiter/facts/"
+        }
+       },
+       {
+        "text": "NASA: Neptune facts",
+        "src": {
+         "name": "NASA: Neptune facts",
+         "url": "https://science.nasa.gov/neptune/facts/"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Mercury goes around the Sun every 88 Earth days, so a 30-year-old would be about to turn 125 there.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Mercury facts",
+       "url": "https://science.nasa.gov/mercury/facts/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Mercury spins so slowly that you'd have a birthday every day and a half.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA: Mercury facts",
+       "url": "https://science.nasa.gov/mercury/facts/"
+      }
+     ],
+     "note": "True for Mercury's 59-day spin, but a full Mercury solar day (sunrise to sunrise) lasts 176 Earth days, two Mercury years."
+    },
+    {
+     "text": "One Venus day is longer than its year of 225 Earth days; a 30-year-old would be 48 there.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Venus facts",
+       "url": "https://science.nasa.gov/venus/venus-facts/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "A 30-year-old would be about 16 on Mars, 2 on Jupiter, just past 1 on Saturn and not yet 1 on Uranus.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Mars facts",
+       "url": "https://science.nasa.gov/mars/facts/"
+      },
+      {
+       "name": "NASA: Jupiter facts",
+       "url": "https://science.nasa.gov/jupiter/facts/"
+      },
+      {
+       "name": "NASA: Saturn facts",
+       "url": "https://science.nasa.gov/saturn/facts/"
+      },
+      {
+       "name": "NASA: Uranus facts",
+       "url": "https://science.nasa.gov/uranus/facts/"
+      }
+     ],
+     "note": "Worked out from NASA's orbital periods: 687 days, 11.9, 29.4 and 84 years."
+    },
+    {
+     "text": "Jupiter spins faster than any other planet, so a 30-year-old would be about 26,000 Jupiter days old.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Jupiter facts",
+       "url": "https://science.nasa.gov/jupiter/facts/"
+      },
+      {
+       "name": "NASA Ames: Jupiter is the fastest spinning planet",
+       "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Jupiter spins so fast it bulges at the middle.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA Ames: Jupiter is the fastest spinning planet",
+       "url": "https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2018/"
+      },
+      {
+       "name": "NASA Space Place: Why are planets round?",
+       "url": "https://spaceplace.nasa.gov/planets-round/en/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Neptune was discovered in 1846 and completed its first orbit since then in 2011.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Neptune facts",
+       "url": "https://science.nasa.gov/neptune/facts/"
+      },
+      {
+       "name": "NASA Hubble: Neptune completes its first circuit since discovery",
+       "url": "https://science.nasa.gov/missions/hubble/neptune-completes-its-first-circuit-around-the-sun-since-its-discovery/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:rkPSB5WjL5o": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Cassini data suggest Saturn's rings are at most a few hundred million years old, far younger than the planet."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: ring particles are ground up by tiny meteors, electrically charged by sunlight, then pulled along Saturn's magnetic field and gravity into the planet as 'ring rain'.",
+       {
+        "text": "Cassini's final orbits measured material falling from the rings into Saturn's atmosphere at up to 10,000 kg per second.",
+        "src": {
+         "name": "Southwest Research Institute: ring downpour",
+         "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Ring rain: ring material falling into Saturn.",
+       "Micrometeoroid: a dust-sized space rock.",
+       "Cassini: the NASA spacecraft that orbited Saturn until 2017."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA Ames: Saturn's rings young and ephemeral",
+        "src": {
+         "name": "NASA Ames: Saturn's rings young and ephemeral",
+         "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+        }
+       },
+       {
+        "text": "NASA: Saturn is losing its rings at worst-case rate",
+        "src": {
+         "name": "NASA: Saturn is losing its rings at worst-case rate",
+         "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+        }
+       },
+       {
+        "text": "Southwest Research Institute: ring downpour",
+        "src": {
+         "name": "Southwest Research Institute: ring downpour",
+         "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+        }
+       },
+       {
+        "text": "Natural History Museum: shark evolution timeline",
+        "src": {
+         "name": "Natural History Museum: shark evolution timeline",
+         "url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Scientists first thought Saturn's rings were as old as the planet, over 4.5 billion years.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA: Saturn is losing its rings at worst-case rate",
+       "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+      }
+     ],
+     "note": "NASA notes the long-standing question of whether the rings formed with Saturn; the source describes the debate rather than a single earlier consensus."
+    },
+    {
+     "text": "Cassini found the rings are likely only about 100 to 400 million years old.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA Ames: Saturn's rings young and ephemeral",
+       "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Sharks have been on Earth longer than Saturn has had rings.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Natural History Museum: shark evolution timeline",
+       "url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html"
+      },
+      {
+       "name": "NASA Ames: Saturn's rings young and ephemeral",
+       "url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/"
+      }
+     ],
+     "note": "Earliest shark evidence is about 450 million years old."
+    },
+    {
+     "text": "Ring particles are ground up by tiny meteors, charged by sunlight and pulled by Saturn's magnetic field into the planet.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Saturn is losing its rings at worst-case rate",
+       "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "In 2017 Cassini measured up to 10,000 kg of ring material raining onto Saturn every second.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Southwest Research Institute: ring downpour",
+       "url": "https://www.swri.org/newsroom/press-releases/swri-scientists-study-saturn-s-rings-discover-downpour"
+      },
+      {
+       "name": "NASA: Saturn is losing its rings at worst-case rate",
+       "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The rings could be gone in about 100 million years.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Saturn is losing its rings at worst-case rate",
+       "url": "https://science.nasa.gov/missions/cassini/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:Jt7gjSnGWvM": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "The 1908 Tunguska airburst over Siberia flattened about 80 million trees."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: small rocks hit Earth all the time and burn up; bigger ones can release huge energy even without reaching the ground.",
+       {
+        "text": "The Tunguska object exploded in the air several kilometres above the ground, releasing roughly 10 to 30 megatons of energy.",
+        "src": {
+         "name": "NASA: 115 years ago, the Tunguska impact event",
+         "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Airburst: an asteroid exploding in the air before impact.",
+       "Megaton: energy of one million tons of TNT.",
+       "Impact structure: the remains of an ancient crater, like Sudbury or Vredefort."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: 115 years ago, the Tunguska impact event",
+        "src": {
+         "name": "NASA: 115 years ago, the Tunguska impact event",
+         "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+        }
+       },
+       {
+        "text": "NASA podcast: The Sky Is Falling",
+        "src": {
+         "name": "NASA podcast: The Sky Is Falling",
+         "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/"
+        }
+       },
+       {
+        "text": "NASA Earth Observatory: Sudbury impact structure",
+        "src": {
+         "name": "NASA Earth Observatory: Sudbury impact structure",
+         "url": "https://earthobservatory.nasa.gov/images/148844/sudbury-impact-structure"
+        }
+       },
+       {
+        "text": "UNESCO: Vredefort Dome",
+        "src": {
+         "name": "UNESCO: Vredefort Dome",
+         "url": "https://whc.unesco.org/en/list/1162"
+        }
+       },
+       {
+        "text": "NASA Planetary Defense Strategy (2023)",
+        "src": {
+         "name": "NASA Planetary Defense Strategy (2023)",
+         "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "There are likely millions of small asteroids (dog- to building-sized) near Earth.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA Planetary Defense Strategy (2023)",
+       "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+      }
+     ],
+     "note": "NASA estimates tens of millions of small near-Earth objects."
+    },
+    {
+     "text": "The 1908 object released about 15 megatons of TNT and flattened 80 million trees.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: 115 years ago, the Tunguska impact event",
+       "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+      },
+      {
+       "name": "NASA podcast: The Sky Is Falling",
+       "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The 1908 object only glanced off our atmosphere.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA: 115 years ago, the Tunguska impact event",
+       "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/"
+      }
+     ],
+     "note": "It didn't hit the ground, but NASA describes it as exploding in the air, not glancing off."
+    },
+    {
+     "text": "The dinosaur-killing rock was roughly 10 km across.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA JPL: More evidence points to impact as dinosaur killer",
+       "url": "https://www.jpl.nasa.gov/news/more-evidence-points-to-impact-as-dinosaur-killer/"
+      }
+     ],
+     "note": "JPL cites a 10 to 14 km impactor."
+    },
+    {
+     "text": "1.8 billion years ago a nearly 15 km rock hit what is now Canada (Sudbury).",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA Earth Observatory: Sudbury impact structure",
+       "url": "https://earthobservatory.nasa.gov/images/148844/sudbury-impact-structure"
+      },
+      {
+       "name": "EGU 2020 abstract: Sudbury impact (10-15 km impactor)",
+       "url": "https://doi.org/10.5194/egusphere-egu2020-11"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "About 170 million years before that, a 20 km rock made the largest known impact structure, in South Africa (Vredefort).",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "UNESCO: Vredefort Dome",
+       "url": "https://whc.unesco.org/en/list/1162"
+      },
+      {
+       "name": "Allen et al. 2022, JGR Planets (NASA ADS abstract)",
+       "url": "https://ui.adsabs.harvard.edu/abs/2022JGRE..12707186A/abstract"
+      },
+      {
+       "name": "University of Rochester: Vredefort asteroid bigger than thought",
+       "url": "https://www.rochester.edu/newscenter/vredefort-crater-earth-asteroid-impact-structure-534222/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "We've found about 99% of the biggest asteroids near us.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA Planetary Defense Strategy (2023)",
+       "url": "https://www.nasa.gov/wp-content/uploads/2023/09/nasa-planetary-defense-strategy-final-508.pdf"
+      }
+     ],
+     "note": "NASA puts it at about 95% of near-Earth objects larger than 1 km."
+    }
+   ]
+  },
+  "youtube:EAuscabJPAk": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "Astronauts on the ISS still feel about 90% of Earth's gravity. They float because they're in constant free fall."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: the station and everyone inside fall at the same rate, while moving sideways so fast that they keep missing the Earth.",
+       {
+        "text": "The station travels at about 5 miles (8 km) per second and circles Earth about every 90 minutes.",
+        "src": {
+         "name": "NASA: Space station facts and figures",
+         "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Microgravity: the floating feeling of free fall.",
+       "Free fall: moving only under gravity.",
+       "Orbit: falling around a planet while moving fast enough to miss it."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "NASA: What is microgravity?",
+        "src": {
+         "name": "NASA: What is microgravity?",
+         "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+        }
+       },
+       {
+        "text": "NASA: Space station facts and figures",
+        "src": {
+         "name": "NASA: Space station facts and figures",
+         "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+        }
+       },
+       {
+        "text": "NASA: International Space Station reference",
+        "src": {
+         "name": "NASA: International Space Station reference",
+         "url": "https://www.nasa.gov/reference/international-space-station/"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "The ISS is only about 350 km up.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA: International Space Station reference",
+       "url": "https://www.nasa.gov/reference/international-space-station/"
+      }
+     ],
+     "note": "NASA gives an altitude of about 370 to 460 km."
+    },
+    {
+     "text": "At that height astronauts still feel about 90% of Earth's gravity.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: What is microgravity?",
+       "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Astronauts float because they and the station are constantly falling around Earth.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: What is microgravity?",
+       "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The station moves at about 28,000 km per hour.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: Space station facts and figures",
+       "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+      }
+     ],
+     "note": "NASA: 5 miles (8 km) per second, about 28,800 km/h."
+    }
+   ]
+  },
+  "youtube:TZd3xs5A3mE": {
+   "breakdown": {
+    "template": "learn",
+    "sections": [
+     {
+      "title": "The fact",
+      "text": "The IceCube neutrino detector uses 5,160 sensors buried in a cubic kilometer of Antarctic ice."
+     },
+     {
+      "title": "Why it happens",
+      "items": [
+       "The video: thick ice shields the sensors from almost everything except neutrinos; when a neutrino hits an atom in the ice, the sensors catch the flash.",
+       {
+        "text": "In 2017 IceCube detected a high-energy neutrino traced to a blazar about 4 billion light-years away.",
+        "src": {
+         "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+         "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Key terms",
+      "items": [
+       "Neutrino: a nearly massless particle that rarely interacts with matter.",
+       "Blazar: a galaxy with a giant black hole firing a jet toward Earth.",
+       "Digital optical module: one IceCube light sensor."
+      ]
+     },
+     {
+      "title": "Sources",
+      "items": [
+       {
+        "text": "IceCube: Facts",
+        "src": {
+         "name": "IceCube: Facts",
+         "url": "https://icecube.wisc.edu/about-us/facts/"
+        }
+       },
+       {
+        "text": "Nobel Prize: Physics 2026 summary",
+        "src": {
+         "name": "Nobel Prize: Physics 2026 summary",
+         "url": "https://www.nobelprize.org/prizes/physics/2026/summary/"
+        }
+       },
+       {
+        "text": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+        "src": {
+         "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+         "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "The detector's builder won the Nobel Prize in Physics.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Nobel Prize: Physics 2026 summary",
+       "url": "https://www.nobelprize.org/prizes/physics/2026/summary/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "IceCube spans a cubic kilometer of ice, using 86 boreholes.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "IceCube: Facts",
+       "url": "https://icecube.wisc.edu/about-us/facts/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The holes go nearly three times deeper than the tallest building is tall.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "IceCube: Facts",
+       "url": "https://icecube.wisc.edu/about-us/facts/"
+      },
+      {
+       "name": "CTBUH: Burj Khalifa official height (828 m)",
+       "url": "https://newsletter.ctbuh.org/eblast/BurjKhalifa/BurjKhalifaHeight.html"
+      }
+     ],
+     "note": "2,450 m deep vs Burj Khalifa's 828 m."
+    },
+    {
+     "text": "Over 5,000 detectors were dropped into the ice.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "IceCube: Facts",
+       "url": "https://icecube.wisc.edu/about-us/facts/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "In 2017 a neutrino was traced to a blazar about 4 billion light-years away.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "IceCube: neutrinos point to cosmic ray accelerator (2018)",
+       "url": "https://icecube.wisc.edu/news/press-releases/2018/07/icecube-neutrinos-point-to-long-sought-cosmic-ray-accelerator/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:gzYBSy_2bxU": {
+   "claims": [
+    {
+     "text": "At light speed you'd reach Mars in 22 minutes.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "NASA: Mars Relay Network",
+       "url": "https://science.nasa.gov/mars/mars-relay-network/"
+      }
+     ],
+     "note": "22 minutes is the maximum; it ranges from about 3 to 22."
+    },
+    {
+     "text": "At light speed you'd exit the solar system into interstellar space after 22 hours.",
+     "status": "contradicted",
+     "sources": [
+      {
+       "name": "NASA: Voyager interstellar mission",
+       "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/"
+      }
+     ],
+     "note": "Voyager 1 crossed the heliopause at about 121 AU, roughly 17 light-hours from the Sun."
+    }
+   ]
+  },
+  "youtube:HG1fpkGk7Fw": {
+   "claims": [
+    {
+     "text": "The CHAPEA crew lived over a year in a 3D-printed habitat.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NASA: CHAPEA",
+       "url": "https://www.nasa.gov/humans-in-space/chapea/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "A signal from Mars takes 22 minutes minimum.",
+     "status": "contradicted",
+     "sources": [
+      {
+       "name": "NASA: Mars Relay Network",
+       "url": "https://science.nasa.gov/mars/mars-relay-network/"
+      },
+      {
+       "name": "NASA: Speaking Percy's language",
+       "url": "https://science.nasa.gov/blog/speaking-percys-language-how-to-talk-so-perseverance-will-listen/"
+      }
+     ],
+     "note": "NASA: 3 to 22 minutes depending on planet positions; 22 is the maximum."
+    }
+   ]
+  },
+  "youtube:lG4atCDzv0E": {
+   "claims": [
+    {
+     "text": "Down by Mars' south pole there are mountains three times taller than Everest.",
+     "status": "contradicted",
+     "sources": [
+      {
+       "name": "USGS Gazetteer: Olympus Mons",
+       "url": "https://planetarynames.wr.usgs.gov/Feature/4453"
+      },
+      {
+       "name": "NASA: Mars facts",
+       "url": "https://science.nasa.gov/mars/facts/"
+      }
+     ],
+     "note": "Mars' tallest mountain, Olympus Mons, is in the northern hemisphere (about 18°N) and about 2.5 times Everest's height."
+    }
+   ]
+  },
+  "youtube:PBPLhvsR9V8": {
+   "claims": [
+    {
+     "text": "Webb is finding many 'little red dots' that aren't ordinary galaxies or stars.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Max Planck Society: Black hole stars",
+       "url": "https://www.mpg.de/25316826/black-hole-stars"
+      },
+      {
+       "name": "de Graaff et al. 2025, A&A: The Cliff",
+       "url": "https://www.aanda.org/articles/aa/full_html/2025/09/aa54681-25/aa54681-25.html"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Scientists call one model a 'black hole star': a black hole inside a dense gas cloud.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Max Planck Society: Black hole stars",
+       "url": "https://www.mpg.de/25316826/black-hole-stars"
+      },
+      {
+       "name": "de Graaff et al. 2025, A&A: The Cliff",
+       "url": "https://www.aanda.org/articles/aa/full_html/2025/09/aa54681-25/aa54681-25.html"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The dot produces a hundred billion times more energy than fusion alone could create.",
+     "status": "unsupported",
+     "sources": [],
+     "note": "No reliable source found for this figure."
+    },
+    {
+     "text": "The central black hole is a hundred thousand times the Sun's mass.",
+     "status": "unsupported",
+     "sources": [],
+     "note": "No reliable source found for this mass."
+    },
+    {
+     "text": "The gas cloud is the size of our entire solar system.",
+     "status": "unsupported",
+     "sources": [],
+     "note": "No reliable source found for this size."
+    }
+   ]
+  },
+  "youtube:gnjyNtJW9S0": {
+   "new": {
+    "id": "youtube:gnjyNtJW9S0",
+    "interest": "techfix",
+    "platform": "youtube",
+    "embedId": "gnjyNtJW9S0",
+    "url": "https://www.youtube.com/shorts/gnjyNtJW9S0",
+    "creator": "This is Tech Today",
+    "title": "Freeform home screen on a Samsung Galaxy",
+    "fact": {
+     "id": "f-tfx-01",
+     "text": "Samsung's Good Lock app has a Home Up module whose DIY Home mode lets widgets overlap and rotate freely, off the grid.",
+     "source_url": "https://news.samsung.com/global/exploring-good-lock-%e2%91%a0-the-ultimate-personalization-tool-discover-the-all-new-home-up",
+     "source_name": "Samsung Newsroom"
+    }
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Home screen icons and widgets are locked to a grid."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)",
+       "Galaxy Store app",
+       "Good Lock app",
+       "Home Up (inside Good Lock)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open the Galaxy Store and search for Good Lock; install it.",
+       "In Good Lock, find Home Up and open it.",
+       "Turn Home Up on.",
+       "Tap Home screen, then DIY Home screen.",
+       "Add a widget, then tap and hold it to move, overlap or rotate it."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Home Up's DIY Home needs One UI 8 or later.",
+        "src": {
+         "name": "Galaxy Store: Home Up",
+         "url": "https://galaxystore.samsung.com/detail/com.samsung.android.app.homestar?langCd=da"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Good Lock is available from Samsung's Galaxy Store.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Explore Good Lock",
+       "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Home Up inside Good Lock lets you redesign the home screen with DIY Home, overlapping items freely.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Galaxy Store: Home Up",
+       "url": "https://galaxystore.samsung.com/detail/com.samsung.android.app.homestar?langCd=da"
+      },
+      {
+       "name": "Samsung Newsroom: the all-new Home Up",
+       "url": "https://news.samsung.com/global/exploring-good-lock-%e2%91%a0-the-ultimate-personalization-tool-discover-the-all-new-home-up"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Home Up can back up and restore your settings.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Explore Good Lock",
+       "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+      }
+     ],
+     "note": "Samsung lists 'Restore Home screen layout'."
+    },
+    {
+     "text": "Home Up also adjusts the Edge panel and share menu.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Explore Good Lock",
+       "url": "https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:2koHHG1ZWMI": {
+   "new": {
+    "id": "youtube:2koHHG1ZWMI",
+    "interest": "techfix",
+    "platform": "youtube",
+    "embedId": "2koHHG1ZWMI",
+    "url": "https://www.youtube.com/shorts/2koHHG1ZWMI",
+    "creator": "This is Tech Today",
+    "title": "Keep an app floating with Samsung pop-up view",
+    "fact": {
+     "id": "f-tfx-02",
+     "text": "On Galaxy phones, tap an app's icon in Recents and choose 'Open in pop-up view' to float it over other apps.",
+     "source_url": "https://www.samsung.com/us/support/answer/ANS10001359/",
+     "source_name": "Samsung Support"
+    }
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Switching back and forth to check one app is clunky."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open the Recents (app overview) screen.",
+       "Tap the icon at the top of the app you want.",
+       "Choose 'Open in pop-up view'.",
+       "Drag the window to move it, or collapse it into a small bubble.",
+       "Tap the bubble to expand it; tap the full-screen button to go back to full screen."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Pop-up view isn't supported on the front screen of Galaxy Z Fold or Z Flip phones.",
+        "src": {
+         "name": "Samsung: Multi window and App pairs",
+         "url": "https://www.samsung.com/us/support/answer/ANS10002022/"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "In Recents, tapping an app icon offers 'Open in pop-up view'.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Manage Recent apps",
+       "url": "https://www.samsung.com/us/support/answer/ANS10001359/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "A pop-up window can be moved, minimised to an icon and expanded again.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung Gulf: split screen and pop-up view",
+       "url": "https://www.samsung.com/ae/support/mobile-devices/how-to-use-split-screen-and-multi-windows-on-galaxy-phones/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "The feature works on other Samsung devices, not only the S26 Ultra.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Multi window and App pairs",
+       "url": "https://www.samsung.com/us/support/answer/ANS10002022/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:SqhzWjhZRC0": {
+   "new": {
+    "id": "youtube:SqhzWjhZRC0",
+    "interest": "techfix",
+    "platform": "youtube",
+    "embedId": "SqhzWjhZRC0",
+    "url": "https://www.youtube.com/shorts/SqhzWjhZRC0",
+    "creator": "This is Tech Today",
+    "title": "Take a screenshot with a palm swipe",
+    "fact": {
+     "id": "f-tfx-03",
+     "text": "Galaxy phones can take a screenshot when you swipe the edge of your hand across the screen ('Palm swipe to capture').",
+     "source_url": "https://www.samsung.com/us/support/answer/ANS10003415/",
+     "source_name": "Samsung Support"
+    }
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Hard to remember the button combination for a screenshot."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "Samsung Galaxy phone (S26 Ultra shown)"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Open Settings.",
+       "Go to Advanced features, then Motions and gestures.",
+       "Turn on 'Palm swipe to capture'.",
+       "Swipe the edge of your hand across the screen to take a screenshot."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "The gesture doesn't work while the keyboard is showing.",
+        "src": {
+         "name": "Samsung: Use motions and gestures",
+         "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Motions and gestures is under Settings > Advanced features.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Use motions and gestures",
+       "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Options include lift to wake, double tap to turn the screen on or off, mute with gestures and palm swipe to capture.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Samsung: Use motions and gestures",
+       "url": "https://www.samsung.com/us/support/answer/ANS10003415/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:m-cRRUvMEKQ": {
+   "new": {
+    "id": "youtube:m-cRRUvMEKQ",
+    "interest": "techfix",
+    "platform": "youtube",
+    "embedId": "m-cRRUvMEKQ",
+    "url": "https://www.youtube.com/shorts/m-cRRUvMEKQ",
+    "creator": "This is Tech Today",
+    "title": "Switch from iPhone to Google Pixel",
+    "fact": {
+     "id": "f-tfx-04",
+     "text": "A new Pixel can copy data from an iPhone during setup: pick 'iPhone or iPad' and scan the Pixel's QR code with the iPhone.",
+     "source_url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en",
+     "source_name": "Google Pixel Help"
+    }
+   },
+   "breakdown": {
+    "template": "fix",
+    "sections": [
+     {
+      "title": "The problem",
+      "text": "Moving from an iPhone to an Android phone without losing your stuff."
+     },
+     {
+      "title": "Tools",
+      "items": [
+       "iPhone",
+       "New Google Pixel"
+      ]
+     },
+     {
+      "title": "Parts and materials",
+      "items": [
+       "Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "On the Pixel, choose 'iPhone or iPad' on the setup screen.",
+       "Scan the Pixel's QR code with the iPhone.",
+       "On the iPhone, choose 'Transfer to Android'.",
+       "Pick what to bring over (passwords, passkeys, contacts, messages and more) and continue.",
+       "Install the suggested apps from your iPhone on the Pixel."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Difficulty",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Time",
+      "text": "Not shown in video"
+     },
+     {
+      "title": "Common mistakes",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Turn off iMessage and FaceTime on the iPhone before transferring, or new texts may not arrive.",
+        "src": {
+         "name": "Google Pixel Help: transfer from iPhone",
+         "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+        }
+       }
+      ]
+     },
+     {
+      "title": "Safety",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "To switch, choose iPhone or iPad on the Pixel and scan a QR code.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Google Pixel Help: transfer from iPhone",
+       "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+      },
+      {
+       "name": "Apple Support: transfer from iPhone to Android",
+       "url": "https://support.apple.com/en-us/126058"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "You can bring over passwords, passkeys, contacts, calendars, call history and messages.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Google Pixel Help: transfer from iPhone",
+       "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+      },
+      {
+       "name": "Apple Support: transfer from iPhone to Android",
+       "url": "https://support.apple.com/en-us/126058"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Google and Apple worked together to make the transfer easy.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "Apple Support: transfer from iPhone to Android",
+       "url": "https://support.apple.com/en-us/126058"
+      }
+     ],
+     "note": "Apple's iOS 26.3 has a built-in 'Transfer to Android' option; no source describes a joint project."
+    },
+    {
+     "text": "AirDrop now works with Pixel phones.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Google: Quick Share works with AirDrop",
+       "url": "https://blog.google/products-and-platforms/platforms/android/quick-share-airdrop/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "You can download or sync cloud data like iCloud Photos.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "Google Pixel Help: transfer from iPhone",
+       "url": "https://support.google.com/pixelphone/answer/7129955?co=GENIE.Platform%3DiOS&hl=en"
+      }
+     ],
+     "note": "Only photos stored on the iPhone transfer directly; iCloud photos need Google Photos sync or Apple's migration tool."
+    }
+   ]
+  },
+  "youtube:FNOnylMO7wU": {
+   "new": {
+    "id": "youtube:FNOnylMO7wU",
+    "interest": "food",
+    "platform": "youtube",
+    "embedId": "FNOnylMO7wU",
+    "url": "https://www.youtube.com/shorts/FNOnylMO7wU",
+    "creator": "Bon Appétit",
+    "title": "Restaurant-style fried rice",
+    "fact": {
+     "id": "f-fod-06",
+     "text": "For fried rice, cook the egg before the rice goes in, so it sets in pieces instead of coating the grains.",
+     "source_url": "https://www.seriouseats.com/perfect-egg-fried-rice",
+     "source_name": "Serious Eats"
+    }
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "Restaurant-style fried rice in a very hot wok."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "Neutral oil",
+       "Onions",
+       "Eggs",
+       "Cooked rice",
+       "Peas and carrots",
+       "Scallions",
+       "Salt",
+       "MSG",
+       "Soy sauce",
+       "A small piece of butter",
+       "Wok",
+       "Quantities: Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Heat the wok until the oil smokes as soon as it goes in.",
+       "Add the onions.",
+       "Add the eggs and let them set.",
+       "Add the rice, peas and carrots, scallions, salt and MSG.",
+       "Keep everything moving.",
+       "Pour soy sauce around the side of the pan and let it reduce slightly.",
+       "Finish with a tiny bit of butter for shine."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Add the eggs before the rice so they set.",
+       "Keep the rice moving so it doesn't burn.",
+       "Add soy sauce around the edge of the wok, not on the rice."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "In a very hot wok, beaten egg can scorch within seconds; take the wok off high heat when the egg goes in.",
+        "src": {
+         "name": "Serious Eats: Perfect egg fried rice",
+         "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Add the eggs first so they set; adding them on top of the rice makes them coat the rice instead.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Serious Eats: Perfect egg fried rice",
+       "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+      },
+      {
+       "name": "The Woks of Life: fried rice formula",
+       "url": "https://thewoksoflife.com/how-to-make-fried-rice-formula/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Pouring soy sauce around the hot side of the pan makes it caramelise and reduce quickly.",
+     "status": "partly",
+     "sources": [
+      {
+       "name": "Serious Eats: Perfect egg fried rice",
+       "url": "https://www.seriouseats.com/perfect-egg-fried-rice"
+      }
+     ],
+     "note": "One secondary source (Serious Eats) says this reduces it rapidly for a smoky flavour."
+    }
+   ]
+  },
+  "youtube:4CyPrCd451M": {
+   "new": {
+    "id": "youtube:4CyPrCd451M",
+    "interest": "food",
+    "platform": "youtube",
+    "embedId": "4CyPrCd451M",
+    "url": "https://www.youtube.com/shorts/4CyPrCd451M",
+    "creator": "NYT Cooking",
+    "title": "Make-ahead spinach egg bites",
+    "fact": {
+     "id": "f-fod-07",
+     "text": "Eric Kim's Spinach Egg Bites topped NYT Cooking's list of most popular recipes for the first half of 2026.",
+     "source_url": "https://cooking.nytimes.com/article/most-popular-recipes-2026-so-far",
+     "source_name": "NYT Cooking"
+    }
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "Make-ahead egg bites to keep in the fridge for quick breakfasts."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "Thawed frozen spinach",
+       "Scallions",
+       "Cottage cheese",
+       "Parmesan",
+       "Eggs",
+       "Nutmeg",
+       "Salt and pepper",
+       "Flour",
+       "Baking powder",
+       "Quantities and pan: Not shown in video"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Wring as much water as you can out of the thawed spinach.",
+       "Stir in scallions, cottage cheese, Parmesan, eggs and a little nutmeg.",
+       "Season with salt and pepper.",
+       "Add a little flour and baking powder.",
+       "Bake at 375°F for about 20 minutes."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Keep them in the fridge for easy breakfasts."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video"
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "This is the most popular recipe on NYT Cooking this year so far.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "NYT Cooking: most popular recipes of 2026 so far",
+       "url": "https://cooking.nytimes.com/article/most-popular-recipes-2026-so-far"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:2lQvChZJ7_M": {
+   "new": {
+    "id": "youtube:2lQvChZJ7_M",
+    "interest": "food",
+    "platform": "youtube",
+    "embedId": "2lQvChZJ7_M",
+    "url": "https://www.youtube.com/shorts/2lQvChZJ7_M",
+    "creator": "Tasty (recipe by @mimoahmedbakes)",
+    "title": "2-ingredient persimmon chocolate mousse",
+    "fact": {
+     "id": "f-fod-08",
+     "text": "Hachiya persimmons are astringent until fully ripe and soft, which is when their flesh can be scooped and blended.",
+     "source_url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf",
+     "source_name": "UC ANR"
+    }
+   },
+   "breakdown": {
+    "template": "everyday",
+    "sections": [
+     {
+      "title": "Goal",
+      "text": "A two-ingredient chocolate mousse."
+     },
+     {
+      "title": "Ingredients and items",
+      "items": [
+       "6 Hachiya persimmons, ripe",
+       "1/4 cup unsweetened cocoa powder",
+       "Blender",
+       "Serving dishes"
+      ]
+     },
+     {
+      "title": "Steps",
+      "items": [
+       "Scoop the soft flesh out of the ripe persimmons.",
+       "Blend until silky smooth.",
+       "Add the cocoa powder and blend until rich and creamy.",
+       "Spoon into serving dishes.",
+       "Chill in the fridge for a couple of hours."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "Tips",
+      "items": [
+       "Use persimmons that are soft and fully ripe."
+      ]
+     },
+     {
+      "title": "Warnings",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Unripe Hachiya persimmons are extremely astringent; wait until they are jelly-soft.",
+        "src": {
+         "name": "UC Agriculture & Natural Resources: persimmons",
+         "url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "Ripe persimmons have soft flesh you can scoop out and purée.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "UC Agriculture & Natural Resources: persimmons",
+       "url": "https://ucanr.edu/sites/default/files/2020-04/324556.pdf"
+      },
+      {
+       "name": "UC Davis SAREP: Hoshigaki persimmons",
+       "url": "https://sarepdb.ucdavis.edu/sites/g/files/dgvnsk9171/files/inline-files/HoshigakiHandDriedPersimmons_2004.pdf"
+      }
+     ],
+     "note": "Applies to Hachiya, the variety shown on screen."
+    }
+   ]
+  },
+  "youtube:97AiEYd7Tcs": {
+   "new": {
+    "id": "youtube:97AiEYd7Tcs",
+    "interest": "lifehacks",
+    "platform": "youtube",
+    "embedId": "97AiEYd7Tcs",
+    "url": "https://www.youtube.com/shorts/97AiEYd7Tcs",
+    "creator": "Unisport",
+    "title": "The runner's loop lacing trick",
+    "fact": {
+     "id": "f-hak-01",
+     "text": "The runner's loop (heel lock) uses the top eyelets to make loops that lock the laces and hold your heel in place.",
+     "source_url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html",
+     "source_name": "REI"
+    }
+   },
+   "breakdown": {
+    "template": "hack",
+    "sections": [
+     {
+      "title": "The trick",
+      "text": "The runner's loop: lock your foot in your boot or shoe so your heel stops slipping."
+     },
+     {
+      "title": "What you need",
+      "items": [
+       "Laced boots or shoes with a spare top eyelet on each side"
+      ]
+     },
+     {
+      "title": "How to do it",
+      "items": [
+       "Lace normally until the last eyelets.",
+       "Instead of crossing over, go straight up on the same side and feed the lace in from the outside, making a small loop on each side.",
+       "Pass each lace end through the loop on the opposite side.",
+       "Pull tight so the loops lock, then tie as usual."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "When it won't work",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Lacing doesn't fix shoes that are the wrong size.",
+        "src": {
+         "name": "REI: How to lace running shoes",
+         "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "The runner's loop reduces slipping and locks the heel in place.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "REI: How to lace running shoes",
+       "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+      },
+      {
+       "name": "ASICS: Ways to tie your laces",
+       "url": "https://www.asics.com/us/en-us/blog/how-to-tie-your-laces/"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Pulling the loops tight locks the lacing so it holds securely.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "REI: How to lace running shoes",
+       "url": "https://www.rei.com/learn/expert-advice/lacing-running-shoes.html"
+      },
+      {
+       "name": "ASICS: Ways to tie your laces",
+       "url": "https://www.asics.com/us/en-us/blog/how-to-tie-your-laces/"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:dUN-K9UuDxk": {
+   "new": {
+    "id": "youtube:dUN-K9UuDxk",
+    "interest": "lifehacks",
+    "platform": "youtube",
+    "embedId": "dUN-K9UuDxk",
+    "url": "https://www.youtube.com/shorts/dUN-K9UuDxk",
+    "creator": "Perkins Builder Brothers",
+    "title": "Wring grout sponges with a roller bucket",
+    "fact": {
+     "id": "f-hak-02",
+     "text": "When cleaning fresh grout, squeeze the sponge until it is just damp; excess water weakens grout.",
+     "source_url": "https://www.finehomebuilding.com/project-guides/tiling/applying-grout",
+     "source_name": "Fine Homebuilding"
+    }
+   },
+   "breakdown": {
+    "template": "hack",
+    "sections": [
+     {
+      "title": "The trick",
+      "text": "Use a roller wash bucket to wring out your grout sponge instead of your hands."
+     },
+     {
+      "title": "What you need",
+      "items": [
+       "Grout sponge",
+       "Roller wash bucket",
+       "Water"
+      ]
+     },
+     {
+      "title": "How to do it",
+      "items": [
+       "Dunk both ends of the sponge in the bucket.",
+       "Roll it through the wringer until it's about as dry as you can get it.",
+       "Wipe the grout, then do a quick second pass.",
+       "Let the grout haze up."
+      ],
+      "ordered": true
+     },
+     {
+      "title": "When it won't work",
+      "items": [
+       "Not shown in video",
+       {
+        "text": "Wet cement-based grout can burn and dry out skin; wear waterproof gloves suitable for alkaline materials.",
+        "src": {
+         "name": "OSHA: Skin problems from portland cement",
+         "url": "https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "claims": [
+    {
+     "text": "For grout cleanup you want the sponge about as dry as you can wring it.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "Fine Homebuilding: Applying grout",
+       "url": "https://www.finehomebuilding.com/project-guides/tiling/applying-grout"
+      },
+      {
+       "name": "Custom Building Products: installing grout (TB77)",
+       "url": "https://www.custombuildingproducts.com/media/60093533/tb77-installing-and-cleaning-fusion-pro-grout.pdf"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "text": "Handling grout-covered sponges dries out your skin.",
+     "status": "supported",
+     "sources": [
+      {
+       "name": "OSHA: Skin problems from portland cement",
+       "url": "https://www.osha.gov/sites/default/files/publications/OSHA-3351-PORTLAND-CEMENT.pdf"
+      },
+      {
+       "name": "UK HSE: Cement",
+       "url": "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cement.htm"
+      }
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "youtube:N8kXdFAj_O0": {
+   "new": {
+    "id": "youtube:N8kXdFAj_O0",
+    "interest": "satisfying",
+    "platform": "youtube",
+    "embedId": "N8kXdFAj_O0",
+    "url": "https://www.youtube.com/shorts/N8kXdFAj_O0",
+    "creator": "Hercules Candy",
+    "title": "Making peanut brittle by hand",
+    "summary": "Peanut brittle made by hand in a candy shop kitchen."
+   },
+   "breakdown": {
+    "template": "relax",
+    "sections": [
+     {
+      "title": "What you're seeing and hearing",
+      "text": "A batch of peanut brittle being made by hand at Hercules Candy. The title says it nearly boiled over."
+     },
+     {
+      "title": "Materials",
+      "items": [
+       "Peanuts (shown in on-screen text)",
+       "Other ingredients: Not shown in video"
+      ]
+     },
+     {
+      "title": "How it's made",
+      "text": "Not shown in video"
+     }
+    ]
+   },
+   "claims": []
+  },
+  "youtube:tg-o53SmgOo": {
+   "new": {
+    "id": "youtube:tg-o53SmgOo",
+    "interest": "asmr",
+    "platform": "youtube",
+    "embedId": "tg-o53SmgOo",
+    "url": "https://www.youtube.com/shorts/tg-o53SmgOo",
+    "creator": "Purichiki",
+    "title": "Making soap squeezies",
+    "summary": "Soap squeezies being made, with squishy sounds."
+   },
+   "breakdown": {
+    "template": "relax",
+    "sections": [
+     {
+      "title": "What you're seeing and hearing",
+      "text": "Soap squeezies (squishy soap toys) being made, with squeezing sounds. The only spoken word is 'Heat'."
+     },
+     {
+      "title": "Materials",
+      "items": [
+       "Laundry soap bar (packaging shown on screen)",
+       "Other materials: Not shown in video"
+      ]
+     },
+     {
+      "title": "How it's made",
+      "text": "The soap is heated. Other steps: Not shown in video."
+     }
+    ]
+   },
+   "claims": []
+  }
+ }
+}

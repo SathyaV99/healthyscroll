@@ -5,13 +5,22 @@ OEMBED = {
     "youtube": "https://www.youtube.com/oembed?format=json&url=",
     "tiktok": "https://www.tiktok.com/oembed?url=",
 }
-REQ = ["id", "interest", "platform", "embedId", "url", "fact"]
+REQ = ["id", "interest", "platform", "embedId", "url"]
+RELAX = {"asmr", "satisfying"}
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "videos.json"))
 ok, seen_v, seen_e, seen_f, seen_t = True, set(), set(), set(), set()
 for v in d["videos"]:
-    miss = [k for k in REQ if k not in v] + [k for k in ("id", "text", "source_url", "source_name") if k not in v.get("fact", {})]
+    miss = [k for k in REQ if k not in v]
+    if v["interest"] in RELAX: miss += [] if v.get("summary") else ["summary"]
+    else: miss += [k for k in ("id", "text", "source_url", "source_name") if k not in v.get("fact", {})]
+    sc = v.get("score")
+    if sc and sc["claims"]:
+        val = round((sum(c["status"] == "supported" for c in sc["claims"]) + 0.5 * sum(c["status"] == "partly" for c in sc["claims"])) / len(sc["claims"]) * 100)
+        if val != sc["value"] or val < 75 or any(c["status"] == "contradicted" for c in sc["claims"]): miss.append("bad score")
     if miss: print("MISSING", v.get("id"), miss); ok = False; continue
-    for s, key in ((seen_v, v["id"]), (seen_e, v["embedId"]), (seen_f, v["fact"]["id"]), (seen_t, v["fact"]["text"].strip().lower())):
+    keys = [(seen_v, v["id"]), (seen_e, v["embedId"])]
+    if "fact" in v: keys += [(seen_f, v["fact"]["id"]), (seen_t, v["fact"]["text"].strip().lower())]
+    for s, key in keys:
         if key in s: print("DUPLICATE", v["id"], key); ok = False
         s.add(key)
     try:

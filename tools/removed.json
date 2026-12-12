@@ -1,0 +1,209 @@
+[
+ {
+  "video": {
+   "id": "youtube:gzYBSy_2bxU",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "gzYBSy_2bxU",
+   "url": "https://www.youtube.com/shorts/gzYBSy_2bxU",
+   "creator": "Cleo Abram",
+   "title": "NASA's Voyager 1 Just Hit A Big Milestone",
+   "fact": {
+    "id": "f-spa-06",
+    "text": "Voyager 1, launched in 1977, is humanity's farthest-flying spacecraft and is now in interstellar space.",
+    "source_url": "https://science.nasa.gov/mission/voyager/",
+    "source_name": "NASA Science"
+   },
+   "score": {
+    "value": 25,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "At light speed you'd reach Mars in 22 minutes.",
+      "status": "partly",
+      "sources": [
+       {
+        "name": "NASA: Mars Relay Network",
+        "url": "https://science.nasa.gov/mars/mars-relay-network/"
+       }
+      ],
+      "note": "22 minutes is the maximum; it ranges from about 3 to 22."
+     },
+     {
+      "text": "At light speed you'd exit the solar system into interstellar space after 22 hours.",
+      "status": "contradicted",
+      "sources": [
+       {
+        "name": "NASA: Voyager interstellar mission",
+        "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/"
+       }
+      ],
+      "note": "Voyager 1 crossed the heliopause at about 121 AU, roughly 17 light-hours from the Sun."
+     }
+    ]
+   }
+  },
+  "reason": "Contradicted claim: At light speed you'd exit the solar system into interstellar space after 22 hours."
+ },
+ {
+  "video": {
+   "id": "youtube:HG1fpkGk7Fw",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "HG1fpkGk7Fw",
+   "url": "https://www.youtube.com/shorts/HG1fpkGk7Fw",
+   "creator": "Cleo Abram",
+   "title": "They Spent 378 Days Locked Inside",
+   "fact": {
+    "id": "f-spa-07",
+    "text": "NASA's CHAPEA crews spend 378 days sealed in a 3D-printed simulated Mars habitat.",
+    "source_url": "https://www.nasa.gov/humans-in-space/chapea/",
+    "source_name": "NASA"
+   },
+   "score": {
+    "value": 50,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "The CHAPEA crew lived over a year in a 3D-printed habitat.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "NASA: CHAPEA",
+        "url": "https://www.nasa.gov/humans-in-space/chapea/"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "A signal from Mars takes 22 minutes minimum.",
+      "status": "contradicted",
+      "sources": [
+       {
+        "name": "NASA: Mars Relay Network",
+        "url": "https://science.nasa.gov/mars/mars-relay-network/"
+       },
+       {
+        "name": "NASA: Speaking Percy's language",
+        "url": "https://science.nasa.gov/blog/speaking-percys-language-how-to-talk-so-perseverance-will-listen/"
+       }
+      ],
+      "note": "NASA: 3 to 22 minutes depending on planet positions; 22 is the maximum."
+     }
+    ]
+   }
+  },
+  "reason": "Contradicted claim: A signal from Mars takes 22 minutes minimum."
+ },
+ {
+  "video": {
+   "id": "youtube:lG4atCDzv0E",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "lG4atCDzv0E",
+   "url": "https://www.youtube.com/shorts/lG4atCDzv0E",
+   "creator": "Cleo Abram",
+   "title": "There’s Something Weird Inside Mars",
+   "fact": {
+    "id": "f-spa-08",
+    "text": "Mars' northern hemisphere is low and smooth, while the cratered south sits about 5 km higher on average.",
+    "source_url": "https://www.jpl.nasa.gov/news/first-global-3-d-view-of-mars-reveals-deep-basin-pathways-for-water-flow/",
+    "source_name": "NASA JPL"
+   },
+   "score": {
+    "value": 0,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Down by Mars' south pole there are mountains three times taller than Everest.",
+      "status": "contradicted",
+      "sources": [
+       {
+        "name": "USGS Gazetteer: Olympus Mons",
+        "url": "https://planetarynames.wr.usgs.gov/Feature/4453"
+       },
+       {
+        "name": "NASA: Mars facts",
+        "url": "https://science.nasa.gov/mars/facts/"
+       }
+      ],
+      "note": "Mars' tallest mountain, Olympus Mons, is in the northern hemisphere (about 18°N) and about 2.5 times Everest's height."
+     }
+    ]
+   }
+  },
+  "reason": "Contradicted claim: Down by Mars' south pole there are mountains three times taller than Everest."
+ },
+ {
+  "video": {
+   "id": "youtube:PBPLhvsR9V8",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "PBPLhvsR9V8",
+   "url": "https://www.youtube.com/shorts/PBPLhvsR9V8",
+   "creator": "Cleo Abram",
+   "title": "What Is That Red Dot?",
+   "fact": {
+    "id": "f-spa-09",
+    "text": "Webb has found mysterious 'little red dots' in the early universe, and many show signs of growing supermassive black holes.",
+    "source_url": "https://science.nasa.gov/missions/webb/newfound-galaxy-class-may-indicate-early-black-hole-growth-webb-finds/",
+    "source_name": "NASA Science"
+   },
+   "score": {
+    "value": 40,
+    "checked": "2026-12-12",
+    "claims": [
+     {
+      "text": "Webb is finding many 'little red dots' that aren't ordinary galaxies or stars.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Max Planck Society: Black hole stars",
+        "url": "https://www.mpg.de/25316826/black-hole-stars"
+       },
+       {
+        "name": "de Graaff et al. 2025, A&A: The Cliff",
+        "url": "https://www.aanda.org/articles/aa/full_html/2025/09/aa54681-25/aa54681-25.html"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "Scientists call one model a 'black hole star': a black hole inside a dense gas cloud.",
+      "status": "supported",
+      "sources": [
+       {
+        "name": "Max Planck Society: Black hole stars",
+        "url": "https://www.mpg.de/25316826/black-hole-stars"
+       },
+       {
+        "name": "de Graaff et al. 2025, A&A: The Cliff",
+        "url": "https://www.aanda.org/articles/aa/full_html/2025/09/aa54681-25/aa54681-25.html"
+       }
+      ],
+      "note": ""
+     },
+     {
+      "text": "The dot produces a hundred billion times more energy than fusion alone could create.",
+      "status": "unsupported",
+      "sources": [],
+      "note": "No reliable source found for this figure."
+     },
+     {
+      "text": "The central black hole is a hundred thousand times the Sun's mass.",
+      "status": "unsupported",
+      "sources": [],
+      "note": "No reliable source found for this mass."
+     },
+     {
+      "text": "The gas cloud is the size of our entire solar system.",
+      "status": "unsupported",
+      "sources": [],
+      "note": "No reliable source found for this size."
+     }
+    ]
+   }
+  },
+  "reason": "Source score 40% (below 75)"
+ }
+]
