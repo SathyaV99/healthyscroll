@@ -107,9 +107,15 @@
     if (t === "mytopics") renderTopics();
     if (t === "factcheck") renderFactCheck();
     if (t === "feed") { const s = slideEl(current); s && s.querySelector("iframe") && play(s); }
+    if (installPending && !videoOnScreen()) { installPending = false; setTimeout(() => installSheet(false), 400); }
   }
   document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => go(b.dataset.go)));
   document.querySelectorAll("[data-seg]").forEach((b) => (b.onclick = () => go(b.dataset.seg)));
+
+  const MOBILE = matchMedia("(max-width:899px)");
+  const isField = (el) => el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !["button", "checkbox", "radio"].includes(el.type)));
+  document.addEventListener("focusin", (e) => { if (MOBILE.matches && isField(e.target)) document.body.classList.add("kb"); });
+  document.addEventListener("focusout", () => setTimeout(() => { if (!isField(document.activeElement)) document.body.classList.remove("kb"); }, 50));
 
   // ---------- topics (grouped) ----------
   const present = () => INTERESTS.filter((i) => ALL.some((v) => v.interest === i.key));
@@ -917,8 +923,11 @@
   const PHONE = IOS || /Android|Mobi/i.test(UA);
   const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const LATER = "hs_install_later";
+  let installPending = false;
+  const videoOnScreen = () => tab === "feed" || !$("playerScreen").hidden || !$("exFeedScreen").hidden;
   function installSheet(force) {
     if (STANDALONE || (!force && (!PHONE || sessionStorage.getItem(LATER)))) return;
+    if (!force && videoOnScreen()) { installPending = true; return; }
     const steps = $("installSteps"), go = $("installGo");
     if (deferred) {
       $("installText").textContent = "Install it like an app: full screen, one tap from your home screen, and your saved topics work offline.";
