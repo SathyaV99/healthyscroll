@@ -201,6 +201,7 @@
     if (!sc.claims || !sc.claims.length) return `<button class="score none" data-score="${esc(v.id)}">No factual claims</button>`;
     return `<button class="score ${sc.value >= 90 ? "hi" : "mid"}" data-score="${esc(v.id)}">Source score ${sc.value}%</button>`;
   }
+  const PH = `<div class="ph" role="status"><div class="ph-spin"></div><span>Loading video</span></div>`;
   const HINT = `<button class="swipe-hint" data-next aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l5-5 5 5"/><path d="M7 19l5-5 5 5" opacity=".45"/></svg><span class="m">Swipe up for next</span><span class="d">Scroll for next</span></button>`;
   const withHint = (html) => html.replace(/<\/div>\s*$/, HINT + "</div>");
   document.addEventListener("click", (e) => {
@@ -208,7 +209,7 @@
     const n = b && b.closest(".slide") && b.closest(".slide").nextElementSibling;
     if (n) n.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  const slideHTML = (v, i) => `<div class="slide" data-i="${i}"><div class="player"><span class="ph">Loading…</span></div>${withHint(infoHTML(v))}</div>`;
+  const slideHTML = (v, i) => `<div class="slide" data-i="${i}"><div class="player">${PH}</div>${withHint(infoHTML(v))}</div>`;
 
   function buildFeed() {
     queue = buildQueue();
@@ -246,13 +247,14 @@
   function setCurrent(i) {
     if (i === current || tab !== "feed") return;
     current = i;
+    { const bd = slideEl(i) && slideEl(i).querySelector("[data-bd]"); queueBD(bd && BYID[bd.dataset.bd]); }
     $("feed").querySelectorAll(".slide").forEach((s) => {
       const idx = +s.dataset.i;
       const pl = s.querySelector(".player");
       if (!pl) return;
       const keep = idx === i || idx === i + 1; // only current + next load
       const fr = pl.querySelector("iframe");
-      if (!keep && fr) pl.innerHTML = '<span class="ph">Loading…</span>';
+      if (!keep && fr) pl.innerHTML = PH;
       if (keep && !fr) {
         const v = queue[idx];
         pl.innerHTML = iframeHTML(v, embedSrc(v, idx === i));
@@ -451,35 +453,53 @@
     $("detailBody").innerHTML = (note ? `<p class="bd-note">${esc(note)}</p>` : "") + breakdownHTML(v) + aiExtra(v);
     $("detailBody").scrollTop = 0;
   }
-  async function loadBD(v) {
-    const tok = ++bdToken;
-    const stage = (t) => { const el = $("bdStage"); if (el && tok === bdToken) el.innerHTML = t; };
-    $("detailBody").innerHTML = `<div class="bd-loading"><div class="spin"></div><h3>Video breakdown is loading…</h3><p id="bdStage" class="muted">Opening the video…</p><p class="muted small">We read the video, then check it against web sources. This takes about 30 seconds the first time.</p></div>`;
-    const timers = [setTimeout(() => stage("Reading what it says…"), 4000), setTimeout(() => stage("Writing simple answers…"), 9000), setTimeout(() => stage("Checking each claim against the web…"), 15000)];
+  const bdBusy = new Set(), bdWant = new Set();
+  const needsBD = (v) => v && v.url && API && !(v.ai || v.web) && !bdCache()[v.id] && v.status !== "checking";
+  let bdQ;
+  function queueBD(v) {
+    clearTimeout(bdQ);
+    if (needsBD(v)) bdQ = setTimeout(() => prepBD(v, true), 800);
+  }
+  async function prepBD(v, auto) {
+    if (!auto) bdWant.add(v.id);
+    if (bdBusy.has(v.id)) return;
+    bdBusy.add(v.id);
+    const sel = `[data-bd="${CSS.escape(v.id)}"]`;
+    const setBtn = (html, busy) => document.querySelectorAll(sel).forEach((b) => { b.disabled = busy; b.classList.toggle("loading", busy); b.innerHTML = html; });
+    const steps = ["Reading the video…", "Writing simple answers…", "Checking web sources…", "Almost ready…"];
+    let i = 0;
+    setBtn(`<span class="spin sm"></span>Breakdown loading…`, true);
+    const tm = setInterval(() => setBtn(`<span class="spin sm"></span>${steps[Math.min(i++, steps.length - 1)]}`, true), 5000);
+    let note = "";
     try {
-      if (!(await wake((h) => stage(h)))) throw new Error("The server isn't responding right now.");
+      if (!(await wake(() => {}))) throw new Error("the server isn't responding");
       const r = await fetch(API + "/factcheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: v.url, uid: uid(), purpose: "bd" }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !d.verdict) throw new Error(d.message || d.error || "Breakdown failed.");
+      if (!r.ok || !d.verdict) throw new Error(d.message || d.error || "it failed");
       const keep = { qa: d.qa, score: d.score, summary: d.summary, web: d.web };
-      if (!d.uncached) { const c = bdCache(); c[v.id] = keep; localStorage.setItem(BD_LS, JSON.stringify(c)); }
-      if (tok === bdToken && !$("detailScreen").hidden) showBD(withAI(v, keep));
-    } catch (e) {
-      if (tok === bdToken && !$("detailScreen").hidden) bdOf(v) ? showBD(v, `Couldn't build the full breakdown right now: ${e.message}`) : ($("detailBody").innerHTML = `<div class="bd-loading"><h3>Breakdown unavailable</h3><p class="muted">${esc(e.message)}</p></div>`);
-    } finally { timers.forEach(clearTimeout); }
+      const c = bdCache(); c[v.id] = keep; localStorage.setItem(BD_LS, JSON.stringify(c));
+    } catch (e) { note = `Couldn't add web sources right now (${e.message}). Showing what we have.`; }
+    finally { clearInterval(tm); bdBusy.delete(v.id); }
+    const want = bdWant.delete(v.id);
+    if (note && !bdOf(v)) { document.querySelectorAll(sel).forEach((b) => { b.disabled = true; b.classList.remove("loading"); b.textContent = "Breakdown unavailable"; }); return; }
+    setBtn("Video breakdown", false);
+    const s = activeSlide();
+    const here = s && s.offsetParent !== null && s.querySelector(sel) && $("detailScreen").hidden;
+    if (want && here) openDetail("bd", v.id, note);
   }
-  function openDetail(kind, id) {
+  function openDetail(kind, id, note) {
     const v = BYID[id];
     if (!v) return;
+    const cached = kind === "bd" && bdCache()[v.id];
+    if (kind === "bd" && !cached && !note && v.url && API && !(v.ai || v.web)) return prepBD(v);
     detailCtx = activeSlide();
     detailCtx && pause(detailCtx);
     $("detailTitle").textContent = kind === "bd" ? "Video breakdown" : "Source score";
     $("detailScreen").hidden = false;
     if (kind !== "bd") { $("detailBody").innerHTML = scoreHTML(v); $("detailBody").scrollTop = 0; return; }
-    const cached = bdCache()[v.id];
     if (cached) return showBD(withAI(v, cached));
-    if (v.url && API && !(v.ai || v.web)) return loadBD(v);
-    showBD(v);
+    if (!bdOf(v)) { $("detailBody").innerHTML = `<div class="bd-loading"><h3>Breakdown unavailable</h3><p class="muted">${esc(note || "Try again in a minute.")}</p></div>`; return; }
+    showBD(v, note);
   }
   $("detailBody").addEventListener("click", (e) => {
     const b = e.target.closest("[data-fcv]");
@@ -710,7 +730,7 @@
     exTopic = key;
     exQueue = (ids || t.videos.map((v) => v.id)).filter((id) => BYID[id]);
     $("exTitle").textContent = t.title;
-    $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player"><span class="ph">Loading…</span></div>${withHint(infoHTML(BYID[id]))}</div>`).join("") +
+    $("exFeed").innerHTML = exQueue.map((id) => `<div class="slide" data-id="${esc(id)}"><div class="player">${PH}</div>${withHint(infoHTML(BYID[id]))}</div>`).join("") +
       `<div class="slide done" data-id="__end"><div class="check">&#10003;</div><h2>That's all for "${esc(t.title)}"</h2>
         <p>Saved to My Topics on this device, so you can rewatch it without searching again.</p>
         <button class="primary" id="exMore">Find more</button><div id="exBroader" class="center-col"></div></div>`;
@@ -726,6 +746,7 @@
   function exSet(id) {
     if (id === exCur || $("exFeedScreen").hidden) return;
     exCur = id;
+    queueBD(BYID[id]);
     const slides = [...$("exFeed").querySelectorAll(".slide")];
     const i = slides.findIndex((s) => s.dataset.id === id);
     slides.forEach((s, idx) => {
@@ -733,7 +754,7 @@
       if (!pl) return;
       const keep = idx === i || idx === i + 1; // only current + next load
       const fr = pl.querySelector("iframe");
-      if (!keep && fr) pl.innerHTML = '<span class="ph">Loading…</span>';
+      if (!keep && fr) pl.innerHTML = PH;
       if (keep && !fr) {
         const v = BYID[s.dataset.id];
         pl.innerHTML = iframeHTML(v, embedSrc(v, idx === i));
@@ -893,7 +914,7 @@
   const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const LATER = "hs_install_later";
   function installSheet(force) {
-    if (STANDALONE || (!force && (!PHONE || +localStorage.getItem(LATER) > Date.now() - 3 * 864e5))) return;
+    if (STANDALONE || (!force && (!PHONE || sessionStorage.getItem(LATER)))) return;
     const steps = $("installSteps"), go = $("installGo");
     if (deferred) {
       $("installText").textContent = "Install it like an app: full screen, one tap from your home screen, and your saved topics work offline.";
@@ -920,8 +941,9 @@
     if (deferred) { deferred.prompt(); const c = await deferred.userChoice; deferred = null; if (c.outcome !== "accepted") localStorage.setItem(LATER, Date.now()); }
     else localStorage.setItem(LATER, Date.now());
   };
-  $("installLater").onclick = () => { $("installSheet").hidden = true; localStorage.setItem(LATER, Date.now()); };
-  setTimeout(() => installSheet(/[?&]install\b/.test(location.search)), 2500);
+  $("installLater").onclick = () => { $("installSheet").hidden = true; sessionStorage.setItem(LATER, 1); };
+  if (PHONE && !STANDALONE) $("installBtn").hidden = false;
+  setTimeout(() => installSheet(/[?&]install\b/.test(location.search)), 1500);
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
   fetch("videos.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {

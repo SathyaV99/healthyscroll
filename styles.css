@@ -453,3 +453,10 @@ h1,h2,h3{letter-spacing:-.02em}
 }
 .chip .ico{background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);border-radius:10px}
 .chip[aria-pressed=true] .ico{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:var(--accent)}
+/* player loading state */
+.player .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-muted);font-size:13px;font-weight:500;background:linear-gradient(110deg,#0f0f11 30%,#1a1a1e 50%,#0f0f11 70%) 0 0/200% 100%;animation:shimmer 1.6s linear infinite}
+.ph-spin{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface-3);border-top-color:var(--text);animation:rot .8s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* sidebar brand: logo vertically centred with the name */
+@media (min-width:900px){.nav::before{display:flex;align-items:center;height:40px;min-height:40px;line-height:1;padding:0 0 0 50px;margin:0 0 18px;background:url(icons/logo-128.png) 8px 50%/32px no-repeat}}

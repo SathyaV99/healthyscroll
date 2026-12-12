@@ -328,7 +328,7 @@ const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify(cache), () => {}
 const usage = { day: TODAY(), total: {}, users: {} };
 const LIMITS = {
   ex: { user: USER_DAILY, global: GLOBAL_DAILY, all: "Explore has reached today's limit for everyone. Try again tomorrow.", mine: `You've explored ${USER_DAILY} new topics today. Saved topics still work. Try again tomorrow.` },
-  bd: { user: 20, global: 200, all: "Breakdowns have reached today's limit for everyone. Try again tomorrow.", mine: "You've opened 20 new breakdowns today. Try again tomorrow." },
+  bd: { user: 60, global: 400, all: "Breakdowns have reached today's limit for everyone. Try again tomorrow.", mine: "You've opened 60 new breakdowns today. Try again tomorrow." },
   fc: { user: FC_USER_DAILY, global: FC_GLOBAL_DAILY, all: "Fact check has reached today's limit for everyone. Try again tomorrow.", mine: `You've used your ${FC_USER_DAILY} fact checks for today. Try again tomorrow.` },
 };
 function takeQuota(uid, ip, kind = "ex") {
