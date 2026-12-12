@@ -190,7 +190,7 @@
         <p class="fact">${esc(headline(v))}</p>
         ${v.fact ? `<a class="src" href="${esc(v.fact.source_url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(v.fact.source_name)}</a>` : ""}
         <div class="actions">${scoreBtn(v)}${likeBtn(v)}</div>
-        ${bdOf(v) ? `<button class="bd-btn" data-bd="${esc(v.id)}">Video breakdown</button>` : ""}
+        ${v.status === "checking" ? `<button class="bd-btn loading" disabled><span class="spin sm"></span>Video breakdown is loading…</button>` : bdOf(v) || (v.url && API) ? `<button class="bd-btn" data-bd="${esc(v.id)}">Video breakdown</button>` : ""}
       </div>`;
   }
   function scoreBtn(v) {
@@ -404,7 +404,7 @@
         (sec.text ? `<p>${esc(sec.text)}</p>` : "") +
         (sec.items && sec.items.length ? (sec.ordered ? `<ol>${sec.items.map(itemLI).join("")}</ol>` : `<ul>${sec.items.map(itemLI).join("")}</ul>`) : "") +
         `</section>`).join("") +
-      (v.url ? `<button class="bd-btn" data-fcv="${esc(v.id)}">Check this video against web sources</button>` : "") +
+      (v.url && !v.ai ? `<button class="bd-btn" data-fcv="${esc(v.id)}">Check this video against web sources</button>` : "") +
       `<p class="d-note">Built from the video's transcript and on-screen text. "Not shown in video" means the video doesn't say. Items marked "From source" were added from the linked source.</p>`;
   }
   function scoreHTML(v) {
@@ -423,15 +423,47 @@
       <section class="d-sec"><h3>Claims in this video</h3>${claims.map((c) => `<div class="claim"><span class="pill ${c.status}">${STATUS[c.status] || c.status}</span><p>${esc(c.text)}</p>${c.note ? `<p class="muted small">${esc(c.note)}</p>` : ""}<div class="links">${(c.sources || []).map(srcLink).join("")}</div></div>`).join("")}</section>${howto}`;
   }
   function activeSlide() { return !$("playerScreen").hidden ? $("playerSlide") : !$("exFeedScreen").hidden ? exSlide(exCur) : slideEl(current); }
+  const BD_LS = "hs_bd";
+  const bdCache = () => { try { return JSON.parse(localStorage.getItem(BD_LS)) || {}; } catch { return {}; } };
+  const withAI = (v, d) => ({ ...v, qa: d.qa || v.qa, score: v.score || d.score, ai: d });
+  let bdToken = 0;
+  function aiExtra(v) {
+    const cl = ((v.ai && v.ai.score) || {}).claims || [];
+    return cl.length ? `<section class="d-sec"><h3>Every claim, checked on the web</h3>${cl.map(claimHTML).join("")}</section>` : "";
+  }
+  function showBD(v, note) {
+    $("detailBody").innerHTML = (note ? `<p class="bd-note">${esc(note)}</p>` : "") + breakdownHTML(v) + aiExtra(v);
+    $("detailBody").scrollTop = 0;
+  }
+  async function loadBD(v) {
+    const tok = ++bdToken;
+    const stage = (t) => { const el = $("bdStage"); if (el && tok === bdToken) el.innerHTML = t; };
+    $("detailBody").innerHTML = `<div class="bd-loading"><div class="spin"></div><h3>Video breakdown is loading…</h3><p id="bdStage" class="muted">Opening the video…</p><p class="muted small">We read the video, then check it against web sources. This takes about 30 seconds the first time.</p></div>`;
+    const timers = [setTimeout(() => stage("Reading what it says…"), 4000), setTimeout(() => stage("Writing simple answers…"), 9000), setTimeout(() => stage("Checking each claim against the web…"), 15000)];
+    try {
+      if (!(await wake((h) => stage(h)))) throw new Error("The server isn't responding right now.");
+      const r = await fetch(API + "/factcheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: v.url, uid: uid(), purpose: "bd" }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.verdict) throw new Error(d.message || d.error || "Breakdown failed.");
+      const keep = { qa: d.qa, score: d.score, summary: d.summary };
+      if (!d.uncached) { const c = bdCache(); c[v.id] = keep; localStorage.setItem(BD_LS, JSON.stringify(c)); }
+      if (tok === bdToken && !$("detailScreen").hidden) showBD(withAI(v, keep));
+    } catch (e) {
+      if (tok === bdToken && !$("detailScreen").hidden) bdOf(v) ? showBD(v, `Couldn't build the full breakdown right now: ${e.message}`) : ($("detailBody").innerHTML = `<div class="bd-loading"><h3>Breakdown unavailable</h3><p class="muted">${esc(e.message)}</p></div>`);
+    } finally { timers.forEach(clearTimeout); }
+  }
   function openDetail(kind, id) {
     const v = BYID[id];
     if (!v) return;
     detailCtx = activeSlide();
     detailCtx && pause(detailCtx);
     $("detailTitle").textContent = kind === "bd" ? "Video breakdown" : "Source score";
-    $("detailBody").innerHTML = kind === "bd" ? breakdownHTML(v) : scoreHTML(v);
-    $("detailBody").scrollTop = 0;
     $("detailScreen").hidden = false;
+    if (kind !== "bd") { $("detailBody").innerHTML = scoreHTML(v); $("detailBody").scrollTop = 0; return; }
+    const cached = bdCache()[v.id];
+    if (cached) return showBD(withAI(v, cached));
+    if (!v.breakdown && !v.qa && v.url && API) return loadBD(v);
+    showBD(v);
   }
   $("detailBody").addEventListener("click", (e) => {
     const b = e.target.closest("[data-fcv]");
@@ -444,6 +476,7 @@
   });
   function closeDetail(resume = true) {
     if ($("detailScreen").hidden) return;
+    bdToken++;
     $("detailScreen").hidden = true;
     $("detailBody").innerHTML = "";
     if (resume && detailCtx) play(detailCtx);
@@ -640,7 +673,7 @@
     saveTopics(done && !t.videos.length ? a.filter((x) => x !== t) : a);
     registerVideos(t.videos);
     if (exTopic === key && !$("exFeedScreen").hidden) {
-      t.videos.forEach((v) => { const s = exSlide(v.id); const info = s && s.querySelector(".info"); if (info) info.outerHTML = infoHTML(v); });
+      t.videos.forEach((v) => { const s = exSlide(v.id); const info = s && s.querySelector(".info"); if (info) info.outerHTML = withHint(infoHTML(v)); });
       removed.forEach((id) => {
         const s = exSlide(id);
         if (!s) return;

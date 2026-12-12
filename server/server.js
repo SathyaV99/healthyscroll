@@ -305,6 +305,7 @@ const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify(cache), () => {}
 const usage = { day: TODAY(), total: {}, users: {} };
 const LIMITS = {
   ex: { user: USER_DAILY, global: GLOBAL_DAILY, all: "Explore has reached today's limit for everyone. Try again tomorrow.", mine: `You've explored ${USER_DAILY} new topics today. Saved topics still work. Try again tomorrow.` },
+  bd: { user: 20, global: 200, all: "Breakdowns have reached today's limit for everyone. Try again tomorrow.", mine: "You've opened 20 new breakdowns today. Try again tomorrow." },
   fc: { user: FC_USER_DAILY, global: FC_GLOBAL_DAILY, all: "Fact check has reached today's limit for everyone. Try again tomorrow.", mine: `You've used your ${FC_USER_DAILY} fact checks for today. Try again tomorrow.` },
 };
 function takeQuota(uid, ip, kind = "ex") {
@@ -421,15 +422,16 @@ function verdictOf(claims, value) {
   if (value >= 50) return { label: "Mixed", tone: "mid" };
   return { label: "Mostly unverified", tone: "bad" };
 }
-async function factCheck({ url, uid }, ip) {
+async function factCheck({ url, uid, purpose }, ip) {
+  const qk = purpose === "bd" ? "bd" : "fc";
   let ref = parseLink(url);
   if (ref && ref.short) ref = await resolveShort(ref.short).catch(() => null);
   if (!ref || !ref.id) return [400, { error: "Paste a link to a YouTube, TikTok or Instagram video." }];
   const key = `fc:${ref.platform}:${ref.id}`;
   const hit = cache[key];
-  if (hit && Date.now() - hit.at < CACHE_TTL) return [200, { ...hit.result, cached: true, remaining: remaining(uid, "fc") }];
+  if (hit && Date.now() - hit.at < CACHE_TTL) return [200, { ...hit.result, cached: true, remaining: remaining(uid, qk) }];
   if (!LLM_KEY) return [503, { error: "Fact check isn't configured yet." }];
-  const quota = takeQuota(uid, ip, "fc");
+  const quota = takeQuota(uid, ip, qk);
   if (!quota.ok) return [429, { error: "limit", message: quota.message }];
   const raw = await getContent(ref);
   if (!raw) return [404, { error: "We couldn't open that video. It may be private, deleted or too new." }];
@@ -483,7 +485,7 @@ const server = http.createServer(async (req, res) => {
       for await (const c of req) { body += c; if (body.length > 8e3) return send(res, 413, { error: "Too large" }, origin); }
       let data; try { data = JSON.parse(body || "{}"); } catch { return send(res, 400, { error: "Bad JSON" }, origin); }
       if (!ORIANE_KEY) return send(res, 503, { error: "Fact check isn't configured yet." }, origin);
-      const [code, obj] = await factCheck({ url: data.url, uid: String(data.uid || ip).slice(0, 64) }, ip);
+      const [code, obj] = await factCheck({ url: data.url, uid: String(data.uid || ip).slice(0, 64), purpose: data.purpose }, ip);
       return send(res, code, obj, origin);
     }
     if (req.method === "POST" && url.pathname === "/explore") {
