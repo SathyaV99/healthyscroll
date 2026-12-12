@@ -129,13 +129,13 @@
   function embedSrc(v, autoplay, api = true) {
     const p = new URLSearchParams({ autoplay: autoplay ? 1 : 0, mute: 1, playsinline: 1, controls: 1, rel: 0, modestbranding: 1 });
     if (api) { p.set("enablejsapi", 1); p.set("origin", location.origin); p.set("loop", 1); p.set("playlist", v.embedId); }
-    return `https://www.youtube-nocookie.com/embed/${v.embedId}?${p}`;
+    return `https://www.youtube.com/embed/${v.embedId}?${p}`;
   }
-  const iframeHTML = (v, src) => `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title || LABEL[v.interest] + " video")}"></iframe>`;
+  const iframeHTML = (v, src) => `<iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title || LABEL[v.interest] + " video")}"></iframe>`;
 
   function infoHTML(v) {
     return `<div class="info">
-        <div class="meta"><span class="tag">${esc(LABEL[v.interest] || v.interest)}</span><span class="creator">${esc(v.creator || "")}</span></div>
+        <div class="meta"><span class="tag">${esc(LABEL[v.interest] || v.interest)}</span><span class="creator">${esc(v.creator || "")}</span><a class="yt" href="${esc(v.url)}" target="_blank" rel="noopener">Open in YouTube</a></div>
         <p class="fact">${esc(v.fact.text)}</p>
         <div class="actions">
           <a class="src" href="${esc(v.fact.source_url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(v.fact.source_name)}</a>

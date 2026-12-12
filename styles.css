@@ -88,3 +88,5 @@ a{color:inherit}
 .nav button[aria-current=page]{color:var(--text)}
 .nav button[aria-current=page] svg{stroke:var(--accent)}
 .nav button[data-go=feed][aria-current=page] svg,.nav button[data-go=liked][aria-current=page] svg{fill:var(--accent)}
+
+.yt{margin-left:auto;font-size:12px;color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

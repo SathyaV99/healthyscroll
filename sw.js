@@ -1,5 +1,5 @@
 // App-shell-only service worker. Never caches videos, thumbnails, videos.json or any cross-origin request.
-const CACHE = "hs-shell-v1";
+const CACHE = "hs-shell-v2";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
