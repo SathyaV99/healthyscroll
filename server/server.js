@@ -257,6 +257,7 @@ async function finishVerify(claims, { vj, cites }) {
   }
   return out;
 }
+const cleanQA = (q) => (q && typeof q === "object" ? Object.fromEntries(["what", "when", "why", "how", "says"].map((k) => [k, String(q[k] || "Not shown in video").slice(0, 300)])) : null);
 async function checkVideo(v, raw, topic) {
   const media = (raw.media || [])[0] || {};
   const transcript = (media.transcript || "").slice(0, 6000);
@@ -272,18 +273,18 @@ Transcript: ${transcript}
 Choose kind: learn (explains how the world works), fix (repair/build/restore), everyday (cooking, cleaning, daily skills, gardening), hack (a single trick), relax (ASMR / satisfying, no teaching).
 Section titles per kind:
 ${tpl}
-Return {"relevant": is it about the topic, "unsafe": true if it shows mains electrical, gas, car work under a vehicle, chemical mixing, weapons or medical treatment, "kind": ..., "fact": one short interesting factual sentence the video states (null for relax), "claims": the main checkable factual claims the video makes, each a self-contained sentence (max 5, first one = the fact; [] for relax), "summary": one sentence describing the video, "sections": {"<section title>": string or array of strings}}` }], { maxTokens: 1500 });
+Return {"relevant": is it about the topic, "unsafe": true if it shows mains electrical, gas, car work under a vehicle, chemical mixing, weapons or medical treatment, "kind": ..., "fact": one short interesting factual sentence the video states (null for relax), "claims": the main checkable factual claims the video makes, each a self-contained sentence (max 5, first one = the fact; [] for relax), "summary": one sentence describing the video, "qa": {"what": what this is, "when": when or where it happens, "why": why it happens or matters, "how": how it works or is done, "says": what the video says} (each 1 short sentence in simple words a 12-year-old understands; write "Not shown in video" when the video and common knowledge don't say; never invent), "sections": {"<section title>": string or array of strings}}` }], { maxTokens: 1900 });
   const x = parseJSON(text);
   if (!x || !TEMPLATES[x.kind]) throw new Error("extract: bad JSON");
   if (x.unsafe || x.relevant === false) return { status: "hidden", reason: x.unsafe ? "unsafe" : "off-topic" };
   const breakdown = buildBreakdown(x.kind, x.sections);
   const claims = (Array.isArray(x.claims) ? x.claims : []).map(String).filter(Boolean).slice(0, 6);
   if (x.kind === "relax" || !claims.length) {
-    return { status: "done", summary: String(x.summary || raw.title || ""), breakdown, score: { value: null, checked: TODAY(), claims: [] } };
+    return { status: "done", qa: cleanQA(x.qa), summary: String(x.summary || raw.title || ""), breakdown, score: { value: null, checked: TODAY(), claims: [] } };
   }
   let out;
   try { out = await verifyClaims(claims, topic); }
-  catch (e) { console.warn("verify", v.embedId, e.message); return { status: "unchecked", summary: String(x.summary || raw.title || ""), breakdown }; }
+  catch (e) { console.warn("verify", v.embedId, e.message); return { status: "unchecked", qa: cleanQA(x.qa), summary: String(x.summary || raw.title || ""), breakdown }; }
   const sup = out.filter((c) => c.status === "supported").length, part = out.filter((c) => c.status === "partly").length;
   const value = Math.round(((sup + 0.5 * part) / out.length) * 100);
   if (out.some((c) => c.status === "contradicted")) return { status: "hidden", reason: "contradicted" };
@@ -294,7 +295,7 @@ Return {"relevant": is it about the topic, "unsafe": true if it shows mains elec
     const all = []; out.forEach((c) => c.sources.forEach((s) => all.some((a) => a.url === s.url) || all.push(s)));
     breakdown.sections.push({ title: "Sources", items: all.map((s) => ({ text: s.name, src: s })) });
   }
-  return { status: "done", fact, breakdown, score: { value, checked: TODAY(), claims: out } };
+  return { status: "done", qa: cleanQA(x.qa), fact, breakdown, score: { value, checked: TODAY(), claims: out } };
 }
 
 // ---------- state: cache, limits, jobs ----------
@@ -438,7 +439,7 @@ async function factCheck({ url, uid }, ip) {
   const base = { platform: ref.platform, id: ref.id, url: CANON[ref.platform](raw, ref.id), title: raw.title || (raw.caption || "").slice(0, 90), creator: raw.profileDisplayName || raw.profileHandle || "", handle: raw.profileHandle || "", checked: TODAY(), basis: transcript ? "transcript" : "caption" };
   if (!transcript && !(raw.caption || "").trim() && !onscreen) return [200, { ...base, summary: "", verdict: { label: "Can't check", tone: "none" }, score: { value: null, checked: TODAY(), claims: [] }, note: "This video has no speech, captions or on-screen text we could read.", remaining: quota.remaining }];
   const { text } = await llm([{ role: "system", content: "You list the factual claims a short social video makes, strictly from its transcript, caption and on-screen text. Never add claims that are not there. Reply with JSON only." }, {
-    role: "user", content: `Title: ${raw.title || ""}\nCaption: ${(raw.caption || "").slice(0, 800)}\nOn-screen text: ${onscreen || "(none)"}\nTranscript: ${transcript || "(none)"}\n\nReturn {"topic": 2-5 word topic, "summary": one neutral sentence on what the video says, "claims": up to 6 checkable factual claims, each a self-contained sentence (skip opinions, jokes, promos and personal stories; [] if none)}` }], { maxTokens: 900 });
+    role: "user", content: `Title: ${raw.title || ""}\nCaption: ${(raw.caption || "").slice(0, 800)}\nOn-screen text: ${onscreen || "(none)"}\nTranscript: ${transcript || "(none)"}\n\nReturn {"topic": 2-5 word topic, "summary": one neutral sentence on what the video says, "qa": {"what": what this is, "when": when or where it happens, "why": why it happens or matters, "how": how it works or is done, "says": what the video says} (each 1 short sentence in simple words a 12-year-old understands; write "Not shown in video" when the video and common knowledge don't say; never invent), "claims": up to 6 checkable factual claims, each a self-contained sentence (skip opinions, jokes, promos and personal stories; [] if none)}` }], { maxTokens: 1300 });
   const x = parseJSON(text) || {};
   const claims = (Array.isArray(x.claims) ? x.claims : []).map(String).filter(Boolean).slice(0, 6);
   let out = [];
@@ -446,12 +447,12 @@ async function factCheck({ url, uid }, ip) {
     try { out = await verifyClaims(claims, String(x.topic || base.title)); }
     catch (e) {
       console.warn("fc verify", e.message);
-      return [200, { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), verdict: { label: "Not fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: claims.map((text) => ({ text, status: "unchecked", sources: [], note: "" })) }, note: "We listed the claims but couldn't check them against sources right now.", uncached: true, remaining: quota.remaining }];
+      return [200, { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), verdict: { label: "Not fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: claims.map((text) => ({ text, status: "unchecked", sources: [], note: "" })) }, note: "We listed the claims but couldn't check them against sources right now.", uncached: true, remaining: quota.remaining }];
     }
   }
   const sup = out.filter((c) => c.status === "supported").length, part = out.filter((c) => c.status === "partly").length;
   const value = out.length ? Math.round(((sup + 0.5 * part) / out.length) * 100) : null;
-  const result = { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), verdict: verdictOf(out, value), score: { value, checked: TODAY(), claims: out } };
+  const result = { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), verdict: verdictOf(out, value), score: { value, checked: TODAY(), claims: out } };
   cache[key] = { at: Date.now(), result }; saveCache();
   return [200, { ...result, remaining: quota.remaining }];
 }

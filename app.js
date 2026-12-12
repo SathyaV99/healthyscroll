@@ -366,9 +366,33 @@
       { title: "Key terms", text: "Not shown in video" },
       { title: "Sources", items: src.length ? src : ["Not shown in video"] }] };
   }
+  const NS = "Not shown in video";
+  function actualOf(claims) {
+    if (!claims || !claims.length) return { text: "Nothing to check here: the video makes no factual claims." };
+    const bad = claims.filter((c) => c.status !== "supported");
+    if (!bad.length) return { same: true, text: "Same as the video ✓" };
+    if (claims.every((c) => c.status === "unchecked")) return { text: "Not checked yet." };
+    return { text: bad.length === claims.length ? "Sources don't back this up:" : "Mostly the same as the video, except:", items: bad.map((c) => `${STATUS[c.status] || c.status}: ${c.text}${c.note ? " (" + c.note + ")" : ""}`) };
+  }
+  function qaOf(v) {
+    if (v.qa) return v.qa;
+    const b = v.breakdown, sec = (t) => b && b.sections.find((x) => x.title.toLowerCase().startsWith(t));
+    const first = (x) => { if (!x) return NS; if (x.text) return x.text; const i = (x.items || [])[0]; return i ? (typeof i === "string" ? i : i.text) : NS; };
+    return { what: first(sec("key term") || sec("goal") || sec("the trick") || sec("the problem")), when: NS, why: first(sec("why")), how: first(sec("steps") || sec("how to")), says: (v.fact && v.fact.text) || v.summary || v.title || NS };
+  }
+  function qaHTML(v) {
+    const q = qaOf(v), act = actualOf((v.score || {}).claims);
+    const row = (ico, k, val) => `<div class="qa-row${val === NS ? " ns" : ""}"><span class="qa-ico">${ico}</span><div><h4>${k}</h4><p>${esc(val || NS)}</p></div></div>`;
+    return `<section class="qa"><h3 class="qa-title">Quick answers</h3>
+      ${row("?", "What is it?", q.what)}${row("⏱", "When?", q.when)}${row("💡", "Why?", q.why)}${row("⚙", "How?", q.how)}
+      <div class="qa-pair">${row("▶", "What the video says", q.says)}
+      <div class="qa-row actual${act.same ? " same" : ""}"><span class="qa-ico">✓</span><div><h4>What's actually true</h4><p>${esc(act.text)}</p>${act.items ? `<ul>${act.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div></div>
+    </section>`;
+  }
   function breakdownHTML(v) {
     const b = bdOf(v);
     return `<div class="d-head"><span class="tag">${esc(TPL[b.template] || "Breakdown")}</span><h2>${esc(v.title || "")}</h2><p class="muted small">${esc(v.creator || "")} · ${esc(LABEL[v.interest] || "")}</p></div>` +
+      (b.template !== "relax" ? qaHTML(v) + `<h3 class="qa-more">More detail</h3>` : "") +
       b.sections.map((sec) => `<section class="d-sec"><h3>${esc(sec.title)}</h3>` +
         (sec.text ? `<p>${esc(sec.text)}</p>` : "") +
         (sec.items && sec.items.length ? (sec.ordered ? `<ol>${sec.items.map(itemLI).join("")}</ol>` : `<ul>${sec.items.map(itemLI).join("")}</ul>`) : "") +
@@ -732,6 +756,7 @@
       </div>
       <div class="fc-player ${esc(r.platform)}">${fcEmbed(r)}</div>
       <div class="fc-body">
+        ${claims.length ? qaHTML(r) : ""}
         ${claims.length ? `<p class="muted small">${claims.length} claim${claims.length > 1 ? "s" : ""} · ${n("supported")} supported · ${n("partly")} partly · ${n("unsupported")} unsupported · ${n("contradicted")} contradicted · Checked ${esc(sc.checked || "")}${r.basis === "caption" ? " · from the caption (no speech found)" : ""}</p>
         <section class="d-sec"><h3>Every claim, checked</h3>${claims.map(claimHTML).join("")}</section>` : ""}
         <section class="d-sec how"><h3>How this works</h3><ul>
