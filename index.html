@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Healthy Scroll</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <section id="picker" class="screen picker" hidden>
+    <header class="picker-head">
+      <h1 id="brand" class="brand">Healthy Scroll</h1>
+      <p class="sub">Short videos, one verified fact each. Pick what you're into.</p>
+    </header>
+    <div id="chips" class="chips" role="group" aria-label="Interests"></div>
+    <footer class="picker-foot">
+      <span id="selCount" class="muted">0 selected</span>
+      <button id="startBtn" class="primary" disabled>Start scrolling</button>
+    </footer>
+  </section>
+
+  <section id="feedScreen" class="screen feed-screen" hidden>
+    <div id="feed" class="feed"></div>
+    <button id="backBtn" class="icon-btn back" aria-label="Change interests">&#8249;</button>
+    <button id="muteBtn" class="icon-btn mute" aria-label="Unmute">Sound off</button>
+  </section>
+</main>
+<button id="resetBtn" class="reset" aria-label="Reset demo">reset</button>
+<script src="app.js"></script>
+</body>
+</html>

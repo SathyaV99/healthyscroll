@@ -1,0 +1,47 @@
+:root{--bg:#000;--surface:#141414;--text:#fff;--text-muted:rgba(255,255,255,.62);--border:rgba(255,255,255,.18);--accent:#4ade80;--accent-fg:#04210f;--radius:999px;--font:system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+#app{max-width:480px;margin:0 auto;height:100dvh;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0}
+.muted{color:var(--text-muted)}
+/* picker */
+.picker{display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 48px) 20px calc(env(safe-area-inset-bottom) + 20px)}
+.brand{font-size:30px;font-weight:800;letter-spacing:-.02em;user-select:none}
+.sub{margin-top:8px;color:var(--text-muted);font-size:16px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-content:flex-start;flex:1}
+.chip{display:flex;align-items:center;gap:10px;padding:14px 20px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:18px;font-weight:600;transition:all .15s}
+.chip .ico{width:22px;height:22px;display:inline-block}
+.chip .n{font-size:13px;font-weight:500;color:var(--text-muted)}
+.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(74,222,128,.12)}
+.picker-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.primary{background:var(--accent);color:var(--accent-fg);padding:14px 26px;border-radius:var(--radius);font-weight:700;font-size:16px}
+.primary:disabled{opacity:.35}
+/* feed */
+.feed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100dvh;width:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.player{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.player iframe{width:100%;height:100%;border:0}
+.player .ph{color:var(--text-muted);font-size:14px}
+.tap{position:absolute;inset:0 0 38% 0;z-index:2}
+.overlay{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:64px 16px calc(env(safe-area-inset-bottom) + 20px);background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
+.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px}
+.creator{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text-muted)}
+.fact{font-size:17px;line-height:1.4;font-weight:600}
+.fact-label{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.src{display:inline-block;margin-top:10px;font-size:13px;color:var(--text);text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.paused-ind{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:56px;opacity:0;transition:opacity .2s}
+.slide.paused .paused-ind{opacity:.8}
+.icon-btn{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 12px);background:rgba(0,0,0,.45);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
+.back{left:12px;font-size:22px;line-height:1;padding:6px 14px}
+.mute{right:12px}
+/* caught up */
+.done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px}
+.done h2{font-size:28px;font-weight:800}
+.done p{color:var(--text-muted);line-height:1.5;max-width:300px}
+.check{width:72px;height:72px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:36px}
+.ghost{border:1.5px solid var(--border);padding:12px 22px;border-radius:999px;font-weight:600}
+/* hidden reset: bottom-right corner, invisible */
+.reset{position:fixed;right:0;bottom:0;width:44px;height:44px;opacity:0;z-index:99;font-size:0}

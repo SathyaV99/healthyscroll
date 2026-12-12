@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-12",
+  "videos": [
+    {
+      "id": "tiktok:6718335390845095173",
+      "interest": "animals",
+      "platform": "tiktok",
+      "embedId": "6718335390845095173",
+      "url": "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+      "creator": "@scout2015",
+      "title": "Embed proof (TikTok docs sample)",
+      "fact": {
+        "id": "proof-tiktok",
+        "text": "Embed proof: this is TikTok's official player sample. Real verified videos replace it next.",
+        "source_url": "https://developers.tiktok.com/doc/embed-player",
+        "source_name": "TikTok for Developers"
+      }
+    }
+  ]
+}
