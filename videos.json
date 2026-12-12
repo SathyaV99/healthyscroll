@@ -1,20 +1,606 @@
 {
-  "generated_at": "2026-12-12",
-  "videos": [
-    {
-      "id": "youtube:0uWzj4AiiZ8",
-      "interest": "space",
-      "platform": "youtube",
-      "embedId": "0uWzj4AiiZ8",
-      "url": "https://www.youtube.com/shorts/0uWzj4AiiZ8",
-      "creator": "NASA",
-      "title": "Artemis II Astronauts' First Look at Their Lunar Spacecraft",
-      "fact": {
-        "id": "proof-youtube",
-        "text": "Embed proof: official YouTube player. Verified facts replace this next.",
-        "source_url": "https://developers.google.com/youtube/iframe_api_reference",
-        "source_name": "YouTube IFrame API"
-      }
-    }
-  ]
+ "generated_at": "2026-12-12",
+ "source": "Oriane search_contents (YouTube Shorts with transcripts); facts checked by hand",
+ "videos": [
+  {
+   "id": "youtube:aJv3QJrFp_Q",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "aJv3QJrFp_Q",
+   "url": "https://www.youtube.com/shorts/aJv3QJrFp_Q",
+   "creator": "Mark Rober",
+   "title": "How Big Is a Shooting Star?",
+   "fact": {
+    "id": "f-spa-01",
+    "text": "Most shooting stars come from specks between a sand grain and a small pebble, hitting the air at up to 160,000 mph.",
+    "source_url": "https://www.amsmeteors.org/meteor-showers/meteor-faq/",
+    "source_name": "American Meteor Society"
+   }
+  },
+  {
+   "id": "youtube:d2jE022Zg6M",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "d2jE022Zg6M",
+   "url": "https://www.youtube.com/shorts/d2jE022Zg6M",
+   "creator": "Cleo Abram",
+   "title": "How Old Are You On Each Planet?",
+   "fact": {
+    "id": "f-spa-02",
+    "text": "A day on Venus (243 Earth days) is longer than its year (225 Earth days).",
+    "source_url": "https://science.nasa.gov/venus/venus-facts/",
+    "source_name": "NASA Science"
+   }
+  },
+  {
+   "id": "youtube:rkPSB5WjL5o",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "rkPSB5WjL5o",
+   "url": "https://www.youtube.com/shorts/rkPSB5WjL5o",
+   "creator": "Cleo Abram",
+   "title": "Saturn’s Rings Are Disappearing",
+   "fact": {
+    "id": "f-spa-03",
+    "text": "Cassini data suggest Saturn's rings are at most a few hundred million years old, far younger than the planet.",
+    "source_url": "https://www.nasa.gov/solar-system/saturns-rings-young-and-ephemeral-three-nasa-ames-studies-say/",
+    "source_name": "NASA"
+   }
+  },
+  {
+   "id": "youtube:Jt7gjSnGWvM",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "Jt7gjSnGWvM",
+   "url": "https://www.youtube.com/shorts/Jt7gjSnGWvM",
+   "creator": "Cleo Abram",
+   "title": "The Biggest Asteroid That Ever Hit Earth",
+   "fact": {
+    "id": "f-spa-04",
+    "text": "The 1908 Tunguska airburst over Siberia flattened about 80 million trees.",
+    "source_url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/",
+    "source_name": "NASA"
+   }
+  },
+  {
+   "id": "youtube:EAuscabJPAk",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "EAuscabJPAk",
+   "url": "https://www.youtube.com/shorts/EAuscabJPAk",
+   "creator": "Veritasium",
+   "title": "Why do astronauts on the International Space Station float?",
+   "fact": {
+    "id": "f-spa-05",
+    "text": "Astronauts on the ISS still feel about 90% of Earth's gravity. They float because they're in constant free fall.",
+    "source_url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "source_name": "NASA"
+   }
+  },
+  {
+   "id": "youtube:gzYBSy_2bxU",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "gzYBSy_2bxU",
+   "url": "https://www.youtube.com/shorts/gzYBSy_2bxU",
+   "creator": "Cleo Abram",
+   "title": "NASA's Voyager 1 Just Hit A Big Milestone",
+   "fact": {
+    "id": "f-spa-06",
+    "text": "Voyager 1, launched in 1977, is humanity's farthest-flying spacecraft and is now in interstellar space.",
+    "source_url": "https://science.nasa.gov/mission/voyager/",
+    "source_name": "NASA Science"
+   }
+  },
+  {
+   "id": "youtube:HG1fpkGk7Fw",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "HG1fpkGk7Fw",
+   "url": "https://www.youtube.com/shorts/HG1fpkGk7Fw",
+   "creator": "Cleo Abram",
+   "title": "They Spent 378 Days Locked Inside",
+   "fact": {
+    "id": "f-spa-07",
+    "text": "NASA's CHAPEA crews spend 378 days sealed in a 3D-printed simulated Mars habitat.",
+    "source_url": "https://www.nasa.gov/humans-in-space/chapea/",
+    "source_name": "NASA"
+   }
+  },
+  {
+   "id": "youtube:lG4atCDzv0E",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "lG4atCDzv0E",
+   "url": "https://www.youtube.com/shorts/lG4atCDzv0E",
+   "creator": "Cleo Abram",
+   "title": "There’s Something Weird Inside Mars",
+   "fact": {
+    "id": "f-spa-08",
+    "text": "Mars' northern hemisphere is low and smooth, while the cratered south sits about 5 km higher on average.",
+    "source_url": "https://www.jpl.nasa.gov/news/first-global-3-d-view-of-mars-reveals-deep-basin-pathways-for-water-flow/",
+    "source_name": "NASA JPL"
+   }
+  },
+  {
+   "id": "youtube:PBPLhvsR9V8",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "PBPLhvsR9V8",
+   "url": "https://www.youtube.com/shorts/PBPLhvsR9V8",
+   "creator": "Cleo Abram",
+   "title": "What Is That Red Dot?",
+   "fact": {
+    "id": "f-spa-09",
+    "text": "Webb has found mysterious 'little red dots' in the early universe, and many show signs of growing supermassive black holes.",
+    "source_url": "https://science.nasa.gov/missions/webb/newfound-galaxy-class-may-indicate-early-black-hole-growth-webb-finds/",
+    "source_name": "NASA Science"
+   }
+  },
+  {
+   "id": "youtube:TZd3xs5A3mE",
+   "interest": "space",
+   "platform": "youtube",
+   "embedId": "TZd3xs5A3mE",
+   "url": "https://www.youtube.com/shorts/TZd3xs5A3mE",
+   "creator": "Cleo Abram",
+   "title": "This Discovery Just Won the Nobel Prize in Physics",
+   "fact": {
+    "id": "f-spa-10",
+    "text": "The IceCube neutrino detector uses 5,160 sensors buried in a cubic kilometer of Antarctic ice.",
+    "source_url": "https://icecube.wisc.edu/about-us/facts/",
+    "source_name": "IceCube Neutrino Observatory"
+   }
+  },
+  {
+   "id": "youtube:m098QCfId0w",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "m098QCfId0w",
+   "url": "https://www.youtube.com/shorts/m098QCfId0w",
+   "creator": "Cleo Abram",
+   "title": "How Is Jonathan SO OLD?!",
+   "fact": {
+    "id": "f-ani-11",
+    "text": "Jonathan, a Seychelles giant tortoise on St Helena, is the oldest known living land animal, hatched around 1832.",
+    "source_url": "https://www.guinnessworldrecords.com/world-records/511806-oldest-living-land-animal",
+    "source_name": "Guinness World Records"
+   }
+  },
+  {
+   "id": "youtube:H636ZgZeA8U",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "H636ZgZeA8U",
+   "url": "https://www.youtube.com/shorts/H636ZgZeA8U",
+   "creator": "BBC Earth",
+   "title": "🦈 Tiger sharks 🤝 scientists 🔬 #FixingThePlanet #BBCEarth #Ocean #Biodiversity #Bahamas #Shorts",
+   "fact": {
+    "id": "f-ani-12",
+    "text": "Camera-tagged tiger sharks helped scientists map the world's largest known seagrass ecosystem, in the Bahamas.",
+    "source_url": "https://www.nature.com/articles/s41467-022-33926-1",
+    "source_name": "Nature Communications"
+   }
+  },
+  {
+   "id": "youtube:RC9RCV7FVqM",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "RC9RCV7FVqM",
+   "url": "https://www.youtube.com/shorts/RC9RCV7FVqM",
+   "creator": "BBC Earth",
+   "title": "The latest trend in underwater fashion 🦪 🐚 | BBC Earth",
+   "fact": {
+    "id": "f-ani-13",
+    "text": "Some sea urchins hold shells over themselves like hats, and they cover up more under UV light.",
+    "source_url": "https://doi.org/10.3354/meps213087",
+    "source_name": "Marine Ecology Progress Series"
+   }
+  },
+  {
+   "id": "youtube:MKG75j5lbog",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "MKG75j5lbog",
+   "url": "https://www.youtube.com/shorts/MKG75j5lbog",
+   "creator": "BBC Earth",
+   "title": "Dugongs 🤝 After dinner naps | BBC Earth",
+   "fact": {
+    "id": "f-ani-14",
+    "text": "Dugongs are called 'sea cows' because they graze on seagrass.",
+    "source_url": "https://www.dcceew.gov.au/environment/marine/marine-species/dugongs",
+    "source_name": "Australian Government DCCEEW"
+   }
+  },
+  {
+   "id": "youtube:rWXTARdR6C4",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "rWXTARdR6C4",
+   "url": "https://www.youtube.com/shorts/rWXTARdR6C4",
+   "creator": "BBC Earth",
+   "title": "Dinner, a spa treatment, and a sunbed session... not a bad day for a Mola mola 🪼☀️ | BBC Earth",
+   "fact": {
+    "id": "f-ani-15",
+    "text": "Ocean sunfish bask at the surface to rewarm after dives into cold, deep water.",
+    "source_url": "https://ocean.si.edu/ocean-life/fish/mola-mola-oceans-gentle-giant",
+    "source_name": "Smithsonian Ocean"
+   }
+  },
+  {
+   "id": "youtube:Gnh-NsSaCXE",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "Gnh-NsSaCXE",
+   "url": "https://www.youtube.com/shorts/Gnh-NsSaCXE",
+   "creator": "BBC Earth",
+   "title": "Hitching a ride! 🌊💨 #BluePlanet3",
+   "fact": {
+    "id": "f-ani-16",
+    "text": "Female argonauts are octopuses that build a thin shell-like case to carry their eggs.",
+    "source_url": "https://www.nhm.ac.uk/discover/argonauts-worlds-weirdest-octopuses.html",
+    "source_name": "Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:HaBmJc2FXdY",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "HaBmJc2FXdY",
+   "url": "https://www.youtube.com/shorts/HaBmJc2FXdY",
+   "creator": "BBC Earth",
+   "title": "It takes a village to raise a shark. 🦈💙 #BluePlanet3",
+   "fact": {
+    "id": "f-ani-17",
+    "text": "Aquarium-bred Indo-Pacific leopard sharks are being released in Raja Ampat, Indonesia, to bring the species back.",
+    "source_url": "https://reshark.org/",
+    "source_name": "ReShark"
+   }
+  },
+  {
+   "id": "youtube:o8q03Y7jc1Y",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "o8q03Y7jc1Y",
+   "url": "https://www.youtube.com/shorts/o8q03Y7jc1Y",
+   "creator": "BBC Earth",
+   "title": "For these tiny turtles, the journey to the ocean is anything but easy | BBC Earth",
+   "fact": {
+    "id": "f-ani-18",
+    "text": "Green sea turtle eggs incubate in warm sand for about two months before the hatchlings head for the sea.",
+    "source_url": "https://www.fisheries.noaa.gov/species/green-turtle",
+    "source_name": "NOAA Fisheries"
+   }
+  },
+  {
+   "id": "youtube:ycAyFu7VQAE",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "ycAyFu7VQAE",
+   "url": "https://www.youtube.com/shorts/ycAyFu7VQAE",
+   "creator": "Colossal Biosciences",
+   "title": "Why the Dodo Often Looks Wrong",
+   "fact": {
+    "id": "f-ani-19",
+    "text": "The classic chunky dodo image comes from Roelant Savery's 1620s painting, widely copied ever since.",
+    "source_url": "https://www.theguardian.com/culture/2011/jan/16/dodo-painting-natural-history-museum",
+    "source_name": "The Guardian / Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:GNatcGIV18A",
+   "interest": "animals",
+   "platform": "youtube",
+   "embedId": "GNatcGIV18A",
+   "url": "https://www.youtube.com/shorts/GNatcGIV18A",
+   "creator": "Cleo Abram",
+   "title": "Sharks Are WAY OLDER Than You Think",
+   "fact": {
+    "id": "f-ani-20",
+    "text": "Sharks appear in the fossil record before trees existed and have survived five mass extinctions.",
+    "source_url": "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html",
+    "source_name": "Natural History Museum"
+   }
+  },
+  {
+   "id": "youtube:hfjwGEZqLB0",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "hfjwGEZqLB0",
+   "url": "https://www.youtube.com/shorts/hfjwGEZqLB0",
+   "creator": "PBS Origins ",
+   "title": "Who Came On The Last Slave Ship To The U.S.?",
+   "fact": {
+    "id": "f-his-21",
+    "text": "The Clotilda, the last known slave ship to reach the U.S., arrived in Alabama in 1860, over 50 years after the trade was banned.",
+    "source_url": "https://ahc.alabama.gov/Clotilda.aspx",
+    "source_name": "Alabama Historical Commission"
+   }
+  },
+  {
+   "id": "youtube:Ig-R9NMGwwE",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "Ig-R9NMGwwE",
+   "url": "https://www.youtube.com/shorts/Ig-R9NMGwwE",
+   "creator": "PBS Origins ",
+   "title": "The Lesbian Conductor Who Defied the Nazis",
+   "fact": {
+    "id": "f-his-22",
+    "text": "Frieda Belinfante, one of Europe's first female professional conductors, joined the Dutch resistance against the Nazis.",
+    "source_url": "https://www.ushmm.org/learn/podcasts-and-audio/12-years-that-shook-the-world/looking-danger-in-the-eye",
+    "source_name": "U.S. Holocaust Memorial Museum"
+   }
+  },
+  {
+   "id": "youtube:DjrTqF24s34",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "DjrTqF24s34",
+   "url": "https://www.youtube.com/shorts/DjrTqF24s34",
+   "creator": "Epic History",
+   "title": "Waterloo 1815: Charge of the Heavy Brigade",
+   "fact": {
+    "id": "f-his-23",
+    "text": "General Sir Thomas Picton was killed at Waterloo by a musket ball to the head.",
+    "source_url": "https://collection.nam.ac.uk/detail.php?acc=1963-10-270-1",
+    "source_name": "National Army Museum"
+   }
+  },
+  {
+   "id": "youtube:JnibGaMgRSY",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "JnibGaMgRSY",
+   "url": "https://www.youtube.com/shorts/JnibGaMgRSY",
+   "creator": "PBS Origins ",
+   "title": "The truth about the Lavender Scare",
+   "fact": {
+    "id": "f-his-24",
+    "text": "In 1953, Eisenhower's Executive Order 10450 led to thousands of gay federal workers being fired: the Lavender Scare.",
+    "source_url": "https://www.nps.gov/articles/000/lavender-scare.htm",
+    "source_name": "U.S. National Park Service"
+   }
+  },
+  {
+   "id": "youtube:5DW4OmS8DQc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "5DW4OmS8DQc",
+   "url": "https://www.youtube.com/shorts/5DW4OmS8DQc",
+   "creator": "PBS Origins ",
+   "title": "Wait, when did Native Americans become citizens?",
+   "fact": {
+    "id": "f-his-25",
+    "text": "The Indian Citizenship Act of 1924 made all Native Americans born in the U.S. citizens.",
+    "source_url": "https://loc.gov/item/today-in-history/june-02",
+    "source_name": "Library of Congress"
+   }
+  },
+  {
+   "id": "youtube:ajAcM45XzKc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "ajAcM45XzKc",
+   "url": "https://www.youtube.com/shorts/ajAcM45XzKc",
+   "creator": "Epic History",
+   "title": "Stalin's Brutal Invasion of Finland: The Unexpected Military Disaster",
+   "fact": {
+    "id": "f-his-26",
+    "text": "The name 'Molotov cocktail' comes from the Winter War, when Finns used fire bottles against Soviet tanks.",
+    "source_url": "https://www.wordorigins.org/big-list-entries/molotov-cocktail",
+    "source_name": "Wordorigins.org"
+   }
+  },
+  {
+   "id": "youtube:ghjNmPxThto",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "ghjNmPxThto",
+   "url": "https://www.youtube.com/shorts/ghjNmPxThto",
+   "creator": "Epic History",
+   "title": "Battle of Trafalgar: Nelson’s Final Victory and Death",
+   "fact": {
+    "id": "f-his-27",
+    "text": "Nelson was fatally shot by a musket ball from the French ship Redoutable at Trafalgar in 1805.",
+    "source_url": "https://www.rmg.co.uk/collections/objects/rmgc-object-147978",
+    "source_name": "Royal Museums Greenwich"
+   }
+  },
+  {
+   "id": "youtube:HG_DHfv3ChI",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "HG_DHfv3ChI",
+   "url": "https://www.youtube.com/shorts/HG_DHfv3ChI",
+   "creator": "Epic History",
+   "title": "How Vikings and Slavs Founded Russia: the Romanov Dynasty",
+   "fact": {
+    "id": "f-his-28",
+    "text": "Mikhail Romanov was 16 when he was elected tsar in 1613, starting a dynasty that ruled Russia for 300 years.",
+    "source_url": "https://www.loc.gov/item/2021666631/",
+    "source_name": "Library of Congress"
+   }
+  },
+  {
+   "id": "youtube:GiJB4M5YoGI",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "GiJB4M5YoGI",
+   "url": "https://www.youtube.com/shorts/GiJB4M5YoGI",
+   "creator": "Epic History",
+   "title": "London Burnt Down, so Charles II Mothballed the Royal Navy?",
+   "fact": {
+    "id": "f-his-29",
+    "text": "The Great Fire of London in 1666 destroyed about 13,200 houses and 87 parish churches.",
+    "source_url": "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/fires-and-incidents-that-changed-history/the-great-fire-of-london/",
+    "source_name": "London Fire Brigade Museum"
+   }
+  },
+  {
+   "id": "youtube:kCD532ylVGc",
+   "interest": "history",
+   "platform": "youtube",
+   "embedId": "kCD532ylVGc",
+   "url": "https://www.youtube.com/shorts/kCD532ylVGc",
+   "creator": "Cleo Abram",
+   "title": "They Found Something In King Tut’s Tomb",
+   "fact": {
+    "id": "f-his-30",
+    "text": "Tutankhamun died at about 19, and was buried in a small tomb likely adapted in a hurry.",
+    "source_url": "https://www.nationalgeographic.com/history/article/king-tut-died-from-broken-leg--not-murder--scientists-conclude",
+    "source_name": "National Geographic"
+   }
+  },
+  {
+   "id": "youtube:poXYqJ5cb4Q",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "poXYqJ5cb4Q",
+   "url": "https://www.youtube.com/shorts/poXYqJ5cb4Q",
+   "creator": "Cleo Abram",
+   "title": "Clouds Are Way Heavier Than You Think",
+   "fact": {
+    "id": "f-sci-31",
+    "text": "A typical puffy cumulus cloud holds about 500 tonnes of water.",
+    "source_url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh",
+    "source_name": "USGS"
+   }
+  },
+  {
+   "id": "youtube:zEmabFZvdqA",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "zEmabFZvdqA",
+   "url": "https://www.youtube.com/shorts/zEmabFZvdqA",
+   "creator": "Veritasium",
+   "title": "What happens if I lower this weight into the water?",
+   "fact": {
+    "id": "f-sci-32",
+    "text": "Lower a hanging weight into water and the scale under the water reads heavier, by the weight of the water displaced.",
+    "source_url": "https://www.physics.purdue.edu/demos/display_page.php?item=2B-09",
+    "source_name": "Purdue Physics Demos"
+   }
+  },
+  {
+   "id": "youtube:rL0qEmTRI-I",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "rL0qEmTRI-I",
+   "url": "https://www.youtube.com/shorts/rL0qEmTRI-I",
+   "creator": "Veritasium",
+   "title": "Why do deserts get cold at night?",
+   "fact": {
+    "id": "f-sci-33",
+    "text": "Deserts get cold at night mostly because their dry air has little water vapor to trap heat.",
+    "source_url": "https://www.livescience.com/why-do-deserts-get-cold-at-night.html",
+    "source_name": "Live Science"
+   }
+  },
+  {
+   "id": "youtube:2QSkkhbl3v4",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "2QSkkhbl3v4",
+   "url": "https://www.youtube.com/shorts/2QSkkhbl3v4",
+   "creator": "Veritasium",
+   "title": "Why you can't trust a test that's 99% accurate",
+   "fact": {
+    "id": "f-sci-34",
+    "text": "With a 1-in-1,000 disease and a 1% false-positive rate, a positive test means only about a 9% chance you have it.",
+    "source_url": "https://math.hmc.edu/funfacts/medical-tests-and-bayes-theorem/",
+    "source_name": "Harvey Mudd College Math"
+   }
+  },
+  {
+   "id": "youtube:yXJFIm-VBVU",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "yXJFIm-VBVU",
+   "url": "https://www.youtube.com/shorts/yXJFIm-VBVU",
+   "creator": "Cleo Abram",
+   "title": "How Quiet Are the World’s Quietest Rooms?",
+   "fact": {
+    "id": "f-sci-35",
+    "text": "Microsoft's anechoic chamber set a world record for silence at about -20.6 decibels.",
+    "source_url": "https://www.bbc.com/future/article/20170526-inside-the-quietest-place-on-earth",
+    "source_name": "BBC Future"
+   }
+  },
+  {
+   "id": "youtube:ZUirpasicHQ",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "ZUirpasicHQ",
+   "url": "https://www.youtube.com/shorts/ZUirpasicHQ",
+   "creator": "Cleo Abram",
+   "title": "Your Map Shows Antarctica Wrong",
+   "fact": {
+    "id": "f-sci-36",
+    "text": "When sea ice forms, the salty water left behind gets denser and sinks, helping drive deep ocean currents.",
+    "source_url": "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor1.html",
+    "source_name": "NOAA Ocean Service"
+   }
+  },
+  {
+   "id": "youtube:V8rT6UI3Crg",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "V8rT6UI3Crg",
+   "url": "https://www.youtube.com/shorts/V8rT6UI3Crg",
+   "creator": "Veritasium",
+   "title": "Making Gunpowder From Scratch",
+   "fact": {
+    "id": "f-sci-37",
+    "text": "One of the earliest recorded gunpowder-like mixtures, from Chinese alchemists, used saltpeter, sulfur and honey.",
+    "source_url": "https://en.wikipedia.org/wiki/Zhenyuan_Miaodao_Yaolue",
+    "source_name": "Wikipedia (citing Needham, Science and Civilisation in China)"
+   }
+  },
+  {
+   "id": "youtube:2i-S2N7cENw",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "2i-S2N7cENw",
+   "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+   "creator": "Veritasium",
+   "title": "What produces most of the oxygen on Earth?",
+   "fact": {
+    "id": "f-sci-38",
+    "text": "One tiny ocean microbe, Prochlorococcus, produces up to 20% of the oxygen in our biosphere.",
+    "source_url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+    "source_name": "NOAA Ocean Service"
+   }
+  },
+  {
+   "id": "youtube:R4viO9hnz8U",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "R4viO9hnz8U",
+   "url": "https://www.youtube.com/shorts/R4viO9hnz8U",
+   "creator": "Cleo Abram",
+   "title": "What’s In This Giant Hole?",
+   "fact": {
+    "id": "f-sci-39",
+    "text": "ITER, a fusion machine built by 35 countries in France, will heat plasma to 150 million °C, 10x the Sun's core.",
+    "source_url": "https://www.iter.org/facts-figures",
+    "source_name": "ITER Organization"
+   }
+  },
+  {
+   "id": "youtube:LDloLvb3yno",
+   "interest": "science",
+   "platform": "youtube",
+   "embedId": "LDloLvb3yno",
+   "url": "https://www.youtube.com/shorts/LDloLvb3yno",
+   "creator": "Veritasium",
+   "title": "This is not a thread...",
+   "fact": {
+    "id": "f-sci-40",
+    "text": "ASML's chipmaking machines make EUV light by blasting 50,000 tin droplets every second.",
+    "source_url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+    "source_name": "ASML"
+   }
+  }
+ ]
 }
