@@ -69,7 +69,7 @@
 
   function embedSrc(v, autoplay) {
     if (v.platform === "youtube") {
-      const p = new URLSearchParams({ autoplay: autoplay ? 1 : 0, mute: 1, playsinline: 1, controls: 0, rel: 0, loop: 1, playlist: v.embedId, modestbranding: 1, enablejsapi: 1, origin: location.origin });
+      const p = new URLSearchParams({ autoplay: autoplay ? 1 : 0, mute: 1, playsinline: 1, controls: 1, rel: 0, loop: 1, playlist: v.embedId, modestbranding: 1, enablejsapi: 1, origin: location.origin });
       return `https://www.youtube-nocookie.com/embed/${v.embedId}?${p}`;
     }
     if (v.platform === "tiktok") {
@@ -83,8 +83,7 @@
   function slideHTML(v, i) {
     return `<div class="slide" data-i="${i}">
       <div class="player"><span class="ph">Loading…</span></div>
-      <div class="tap"></div><div class="paused-ind">&#10074;&#10074;</div>
-      <div class="overlay">
+            <div class="overlay">
         <span class="tag">${esc(v.interest)}</span>
         <div class="creator">${esc(v.creator || "")}</div>
         <div class="fact-label">Fact</div>
@@ -103,7 +102,6 @@
         <p>That's every verified video for your interests. Go do something offline.</p>
         <button class="ghost" id="changeBtn">Change interests</button></div>`;
     $("changeBtn").onclick = showPicker;
-    feed.querySelectorAll(".slide .tap").forEach((t) => t.onclick = () => togglePause(t.parentElement));
     feed.scrollTop = 0;
     $("picker").hidden = true;
     $("feedScreen").hidden = false;
@@ -177,14 +175,13 @@
     s && send(s, muted ? "mute" : "unmute");
   };
 
-  // ---------- hidden reset (invisible bottom-right corner, or triple-tap the title) ----------
+  // ---------- hidden reset (triple-tap the title, or ?reset) ----------
   function reset() {
     if (!confirm("Reset demo? Clears seen videos, facts and interests.")) return;
     Object.values(LS).forEach((k) => localStorage.removeItem(k));
     selected = new Set();
     showPicker();
   }
-  $("resetBtn").onclick = reset;
   let taps = 0, tapT;
   $("brand").onclick = () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => (taps = 0), 600); if (taps >= 3) { taps = 0; reset(); } };
   if (new URLSearchParams(location.search).has("reset")) { Object.values(LS).forEach((k) => localStorage.removeItem(k)); history.replaceState(null, "", location.pathname); }
