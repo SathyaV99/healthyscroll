@@ -224,6 +224,29 @@ async function verifyWithSearchApi(claims, topic) {
   vj.claims.forEach((c) => (c.sources = (c.sources || []).map((n) => pool[+n] && pool[+n].url).filter(Boolean)));
   return { vj, cites: pool.map((p) => ({ url: p.url, title: p.title })) };
 }
+async function webAnswers(topic, qa) {
+  if (!TAVILY_KEY || !LLM_KEY || !topic) return null;
+  const rs = (await Promise.all([`${topic} explained`, `${topic} how and why`].map((q) => tavily(q).catch(() => [])))).flat();
+  const pool = [];
+  rs.forEach((r) => { const u = normUrl(r.url); if (pool.length < 8 && !pool.some((p) => p.url === u)) pool.push({ url: u, title: (r.title || host(u)).slice(0, 90), content: String(r.content || "").slice(0, 900) }); });
+  if (!pool.length) return null;
+  const { text } = await llm([{ role: "system", content: "You explain topics to curious people in simple words a 12-year-old understands, using ONLY the numbered search results given. Prefer government, science agency, university, museum, journal and established publisher results. Never add facts that are not in the results. Reply with JSON only." }, {
+    role: "user", content: `Topic: ${topic}\nWhat the video says: ${(qa && qa.says) || "(unknown)"}\n\nSearch results:\n${pool.map((p, i) => `[${i + 1}] ${p.title} (${host(p.url)})\n${p.content}`).join("\n\n")}\n\nAnswer each question with 1-2 short sentences that add detail beyond the video, and cite the result numbers you used. Use null when the results don't answer it.\nReturn {"what":{"text":"...","cites":[1]} or null,"when":...,"why":...,"how":...,"details":[{"text":"one extra interesting detail","cites":[2]}] (max 4)}` }], { maxTokens: 1200, model: VERIFY_MODEL });
+  const x = parseJSON(text);
+  if (!x) return null;
+  const used = new Set();
+  const fix = (a) => {
+    if (!a || !a.text) return null;
+    const cites = [...new Set((Array.isArray(a.cites) ? a.cites : []).map(Number))].filter((n) => n >= 1 && n <= pool.length);
+    if (!cites.length) return null;
+    cites.forEach((n) => used.add(n));
+    return { text: String(a.text).slice(0, 400), cites };
+  };
+  const answers = Object.fromEntries(["what", "when", "why", "how"].map((k) => [k, fix(x[k])]));
+  const details = (Array.isArray(x.details) ? x.details : []).map(fix).filter(Boolean).slice(0, 4);
+  if (!details.length && !Object.values(answers).some(Boolean)) return null;
+  return { answers, details, sources: pool.map((p, i) => ({ n: i + 1, name: p.title, url: p.url })).filter((p) => used.has(p.n)) };
+}
 async function verifyClaims(claims, topic) {
   if (TAVILY_KEY) return finishVerify(claims, await verifyWithSearchApi(claims, topic));
   if (!IS_OPENROUTER) throw new Error("verify: no web search configured (set TAVILY_API_KEY)");
@@ -444,17 +467,18 @@ async function factCheck({ url, uid, purpose }, ip) {
     role: "user", content: `Title: ${raw.title || ""}\nCaption: ${(raw.caption || "").slice(0, 800)}\nOn-screen text: ${onscreen || "(none)"}\nTranscript: ${transcript || "(none)"}\n\nReturn {"topic": 2-5 word topic, "summary": one neutral sentence on what the video says, "qa": {"what": what this is, "when": when or where it happens, "why": why it happens or matters, "how": how it works or is done, "says": what the video says} (each 1 short sentence in simple words a 12-year-old understands; write "Not shown in video" when the video and common knowledge don't say; never invent), "claims": up to 6 checkable factual claims, each a self-contained sentence (skip opinions, jokes, promos and personal stories; [] if none)}` }], { maxTokens: 1300 });
   const x = parseJSON(text) || {};
   const claims = (Array.isArray(x.claims) ? x.claims : []).map(String).filter(Boolean).slice(0, 6);
+  const webP = webAnswers(String(x.topic || base.title || ""), x.qa).catch((e) => { console.warn("web", e.message); return null; });
   let out = [];
   if (claims.length) {
     try { out = await verifyClaims(claims, String(x.topic || base.title)); }
     catch (e) {
       console.warn("fc verify", e.message);
-      return [200, { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), verdict: { label: "Not fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: claims.map((text) => ({ text, status: "unchecked", sources: [], note: "" })) }, note: "We listed the claims but couldn't check them against sources right now.", uncached: true, remaining: quota.remaining }];
+      return [200, { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), web: await webP, verdict: { label: "Not fact-checked", tone: "none" }, score: { value: null, checked: TODAY(), claims: claims.map((text) => ({ text, status: "unchecked", sources: [], note: "" })) }, note: "We listed the claims but couldn't check them against sources right now.", uncached: true, remaining: quota.remaining }];
     }
   }
   const sup = out.filter((c) => c.status === "supported").length, part = out.filter((c) => c.status === "partly").length;
   const value = out.length ? Math.round(((sup + 0.5 * part) / out.length) * 100) : null;
-  const result = { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), verdict: verdictOf(out, value), score: { value, checked: TODAY(), claims: out } };
+  const result = { ...base, topic: String(x.topic || ""), summary: String(x.summary || ""), qa: cleanQA(x.qa), web: await webP, verdict: verdictOf(out, value), score: { value, checked: TODAY(), claims: out } };
   cache[key] = { at: Date.now(), result }; saveCache();
   return [200, { ...result, remaining: quota.remaining }];
 }

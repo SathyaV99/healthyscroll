@@ -388,12 +388,19 @@
     return { what: first(sec("key term") || sec("goal") || sec("the trick") || sec("the problem")), when: NS, why: first(sec("why")), how: first(sec("steps") || sec("how to")), says: (v.fact && v.fact.text) || v.summary || v.title || NS };
   }
   function qaHTML(v) {
-    const q = qaOf(v), act = actualOf((v.score || {}).claims);
-    const row = (ico, k, val) => `<div class="qa-row${val === NS ? " ns" : ""}"><span class="qa-ico">${ico}</span><div><h4>${k}</h4><p>${esc(val || NS)}</p></div></div>`;
+    const q = qaOf(v), act = actualOf((v.score || {}).claims), web = v.web || (v.ai && v.ai.web) || null;
+    const SRC = {}; ((web && web.sources) || []).forEach((x) => (SRC[x.n] = x));
+    const cite = (a) => a.cites.filter((n) => SRC[n]).map((n) => `<a class="cite" href="${esc(SRC[n].url)}" target="_blank" rel="noopener noreferrer" title="${esc(SRC[n].name)}">${n}</a>`).join("");
+    const webLine = (k) => { const a = web && web.answers && web.answers[k]; return a ? `<p class="qa-web"><span class="qa-web-lbl">From the web</span>${esc(a.text)} ${cite(a)}</p>` : ""; };
+    const key = { "What is it?": "what", "When?": "when", "Why?": "why", "How?": "how" };
+    const row = (ico, k, val) => `<div class="qa-row${val === NS ? " ns" : ""}"><span class="qa-ico">${ico}</span><div><h4>${k}</h4><p>${esc(val || NS)}</p>${key[k] ? webLine(key[k]) : ""}</div></div>`;
+    const webMore = web ? ((web.details || []).length ? `<h3 class="qa-title">More from the web</h3><ul class="qa-details">${web.details.map((d) => `<li>${esc(d.text)} ${cite(d)}</li>`).join("")}</ul>` : "") +
+      (web.sources.length ? `<h3 class="qa-title">Sources</h3><ol class="qa-srcs">${web.sources.map((x) => `<li value="${x.n}"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a> <span class="muted small">${esc(new URL(x.url).hostname.replace(/^www\./, ""))}</span></li>`).join("")}</ol>` : "") : "";
     return `<section class="qa"><h3 class="qa-title">Quick answers</h3>
       ${row("?", "What is it?", q.what)}${row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', "When?", q.when)}${row("!", "Why?", q.why)}${row("⚙", "How?", q.how)}
       <div class="qa-pair">${row("▶", "What the video says", q.says)}
       <div class="qa-row actual${act.same ? " same" : ""}"><span class="qa-ico">✓</span><div><h4>What's actually true</h4><p>${esc(act.text)}</p>${act.items ? `<ul>${act.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div></div>
+      ${webMore}
     </section>`;
   }
   function breakdownHTML(v) {
@@ -445,7 +452,7 @@
       const r = await fetch(API + "/factcheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: v.url, uid: uid(), purpose: "bd" }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.verdict) throw new Error(d.message || d.error || "Breakdown failed.");
-      const keep = { qa: d.qa, score: d.score, summary: d.summary };
+      const keep = { qa: d.qa, score: d.score, summary: d.summary, web: d.web };
       if (!d.uncached) { const c = bdCache(); c[v.id] = keep; localStorage.setItem(BD_LS, JSON.stringify(c)); }
       if (tok === bdToken && !$("detailScreen").hidden) showBD(withAI(v, keep));
     } catch (e) {
@@ -462,7 +469,7 @@
     if (kind !== "bd") { $("detailBody").innerHTML = scoreHTML(v); $("detailBody").scrollTop = 0; return; }
     const cached = bdCache()[v.id];
     if (cached) return showBD(withAI(v, cached));
-    if (!v.breakdown && !v.qa && v.url && API) return loadBD(v);
+    if (v.url && API && !(v.ai || v.web)) return loadBD(v);
     showBD(v);
   }
   $("detailBody").addEventListener("click", (e) => {
@@ -918,4 +925,48 @@
     go(selected.size ? "feed" : "topics");
     handleShare();
   });
+})();
+
+// animated background: drifting glyph rain + slow grid, in the logo's red
+(() => {
+  const c = document.getElementById("bgfx");
+  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const x = c.getContext("2d"), G = "01アイウカキクサシスタチツナニハヒフマミムヤユラリルワ<>/{}[]#ΔΣλπ≡", FS = 15;
+  let W, H, drops, last = 0, t = 0;
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d;
+    x.setTransform(d, 0, 0, d, 0, 0); x.font = `600 ${FS}px ui-monospace, Menlo, monospace`;
+    drops = Array.from({ length: Math.ceil(W / (FS * 1.9)) }, (_, i) => ({ col: i, y: Math.random() * H * 1.4, v: 0.35 + Math.random() * 0.9, a: 0.08 + Math.random() * 0.22, len: 6 + (Math.random() * 12 | 0), seed: Math.random() * 1e4 | 0 }));
+  }
+  size(); addEventListener("resize", size);
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden || now - last < 50) return;
+    last = now; t++;
+    x.clearRect(0, 0, W, H);
+    x.strokeStyle = "rgba(255,60,80,.035)"; x.lineWidth = 1; x.beginPath();
+    const off = (t * 0.4) % 56;
+    for (let gx = 0; gx < W; gx += 56) { x.moveTo(gx + 0.5, 0); x.lineTo(gx + 0.5, H); }
+    for (let gy = off - 56; gy < H; gy += 56) { x.moveTo(0, gy + 0.5); x.lineTo(W, gy + 0.5); }
+    x.stroke();
+    const band = ((t * 1.2) % (H + 300)) - 150, g = x.createLinearGradient(0, band - 120, 0, band + 120);
+    g.addColorStop(0, "rgba(255,45,70,0)"); g.addColorStop(0.5, "rgba(255,45,70,.045)"); g.addColorStop(1, "rgba(255,45,70,0)");
+    x.fillStyle = g; x.fillRect(0, band - 120, W, 240);
+    for (const d of drops) {
+      d.y += d.v * 2.2;
+      if (d.y - d.len * FS > H) { d.y = -Math.random() * H * 0.5; d.v = 0.35 + Math.random() * 0.9; }
+      const px = d.col * FS * 1.9 + 4;
+      for (let k = 0; k < d.len; k++) {
+        const py = d.y - k * FS, cell = Math.floor(py / FS);
+        if (py < -FS || py > H + FS) continue;
+        const flick = k === 0 && Math.random() < 0.3 ? (Math.random() * G.length) | 0 : 0;
+        const ch = G[(d.seed + cell * 7 + flick) % G.length];
+        const al = d.a * (1 - k / d.len);
+        x.fillStyle = k === 0 ? `rgba(255,190,190,${Math.min(al * 2.2, 0.5)})` : `rgba(255,55,75,${al})`;
+        x.fillText(ch, px, py);
+      }
+    }
+  }
+  requestAnimationFrame(frame);
 })();
